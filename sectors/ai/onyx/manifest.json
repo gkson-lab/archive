@@ -7,22 +7,22 @@
  "repo": "gkson-lab/onyx",
  "kind": "demo",
  "first": "2026-10-22",
- "last": "2026-11-22",
- "commits": 64,
+ "last": "2026-11-30",
+ "commits": 65,
  "pulls": {
   "open": 0,
   "total": 1
  },
- "signature": "a363867484962ae6fe423d05e46408f65ab81857",
+ "signature": "565a603dfb53b28b1f817532f060b8b324ff1c35",
  "versions": [
   {
    "id": "demo",
    "branch": "main",
-   "head": "a7613d2",
-   "sha": "a7613d29a2a0feb0b9f6a090a5dcd1a8a89d764c",
-   "date": "2026-11-22",
-   "message": "uses claude to merge over items from figma to finsih development",
-   "commits": 60,
+   "head": "47657fd",
+   "sha": "47657fd1c5289c260f0b9b01bb0cf3330781b8a9",
+   "date": "2026-11-30",
+   "message": "The Onyx Agents demo, live on the website at /mac-demo/, and linked from the README",
+   "commits": 61,
    "files": [
     [
      "LICENSE",

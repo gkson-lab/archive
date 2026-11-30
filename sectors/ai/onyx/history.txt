@@ -1,5 +1,6 @@
+47657fd  2026-11-30  Claude  The Onyx Agents demo, live on the website at /mac-demo/, and linked from the README (HEAD -> main, origin/main, origin/gh-pages, origin/HEAD)
 f376c4f  2026-11-22  Claude  A demo of the app with no AI inside, in one HTML file for a Mac (origin/demo)
-a7613d2  2026-11-22  gkson  uses claude to merge over items from figma to finsih development (HEAD -> main, origin/main, origin/gh-pages, origin/HEAD)
+a7613d2  2026-11-22  gkson  uses claude to merge over items from figma to finsih development
 983f895  2026-11-22  Claude  Themes: Standard, Liquid glass and Black chrome, chosen in Settings (origin/themes)
 d804f9a  2026-11-22  Claude  Black chrome (beta 2): black liquid metal edges with hot chromatic fringes (origin/black-chrome)
 b6c3ca1  2026-11-22  Claude  Liquid glass everywhere: outward liquid edges, glass surfaces, chromatic accents, and glass that answers back (origin/glass)
