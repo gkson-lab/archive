@@ -1,0 +1,14 @@
+c5d5625  2026-12-02  gkson  Merge pull request #1 from gkson-lab/claude/amazing-lovelace-027do2 (origin/main)
+c8c23d9  2026-12-03  Claude  Engine: don't pass the access token on to the programs it starts (HEAD -> claude/amazing-lovelace-027do2, origin/claude/amazing-lovelace-027do2, origin/HEAD)
+fd47f94  2026-12-03  Claude  Website: keep the blue button's label readable on hover
+bdbb673  2026-12-03  Claude  Desktop app: keep the token out of the engine's arguments; keychain work off the main thread
+fb2b8df  2026-12-03  Claude  Desktop app: the Tauri shell, icons and installer builds
+aa3b0da  2026-12-03  Claude  One-click start files and the Tailscale guide
+a7e7d7c  2026-12-03  Claude  App: the interface, in the website's style
+f7102c3  2026-12-03  Claude  Engine: browser mode
+a6bda8b  2026-12-03  Claude  Engine: Tailscale support
+e90c524  2026-12-03  Claude  App: design notes, scaffold, icon set and bot faces
+59d5cb4  2026-12-03  Claude  Engine: chat loop, agents, memory, tools, connectors and the local API
+a258385  2026-12-03  Claude  Publish the website from main's docs/ folder
+8e9febb  2026-12-03  Claude  Start the engine package and the default model config
+1fdc00f  2026-12-03  Claude  Add the openbot website

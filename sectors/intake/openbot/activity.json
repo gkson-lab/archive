@@ -1,0 +1,123 @@
+{
+ "commits": [
+  {
+   "sha": "c5d562526815ed5cb0e38566fb9c5b75e72c63a9",
+   "date": "2026-12-02T23:29:29-05:00",
+   "author": "gkson",
+   "message": "Merge pull request #1 from gkson-lab/claude/amazing-lovelace-027do2",
+   "tips": [
+    "main"
+   ]
+  },
+  {
+   "sha": "c8c23d9324658fa89dc86e32acbc723cf5cedecf",
+   "date": "2026-12-03T03:52:11Z",
+   "author": "Claude",
+   "message": "Engine: don't pass the access token on to the programs it starts",
+   "tips": [
+    "claude/amazing-lovelace-027do2"
+   ]
+  },
+  {
+   "sha": "fd47f94b29da952cca770e953ac6cd476c79b026",
+   "date": "2026-12-03T03:49:57Z",
+   "author": "Claude",
+   "message": "Website: keep the blue button's label readable on hover",
+   "tips": []
+  },
+  {
+   "sha": "bdbb67320d68fa047ee8c43cb2256a91043ac4dd",
+   "date": "2026-12-03T03:48:19Z",
+   "author": "Claude",
+   "message": "Desktop app: keep the token out of the engine's arguments; keychain work off the main thread",
+   "tips": []
+  },
+  {
+   "sha": "fb2b8df2514f5744c066f7c2e8675ac91ed32016",
+   "date": "2026-12-03T03:38:49Z",
+   "author": "Claude",
+   "message": "Desktop app: the Tauri shell, icons and installer builds",
+   "tips": []
+  },
+  {
+   "sha": "aa3b0da5ad97849b3b6f64fadc5cb19823cbaafa",
+   "date": "2026-12-03T03:29:29Z",
+   "author": "Claude",
+   "message": "One-click start files and the Tailscale guide",
+   "tips": []
+  },
+  {
+   "sha": "a7e7d7c32838593bd06cf71b937a7bf080240806",
+   "date": "2026-12-03T03:29:29Z",
+   "author": "Claude",
+   "message": "App: the interface, in the website's style",
+   "tips": []
+  },
+  {
+   "sha": "f7102c3f102fffba7d3d072e3e4b2ff40e2103ab",
+   "date": "2026-12-03T03:29:29Z",
+   "author": "Claude",
+   "message": "Engine: browser mode",
+   "tips": []
+  },
+  {
+   "sha": "a6bda8b60b55aee4a787710c9803a80632586089",
+   "date": "2026-12-03T02:38:06Z",
+   "author": "Claude",
+   "message": "Engine: Tailscale support",
+   "tips": []
+  },
+  {
+   "sha": "e90c52410e8675e26d03cb7fb65becc57d95b0cb",
+   "date": "2026-12-03T01:46:33Z",
+   "author": "Claude",
+   "message": "App: design notes, scaffold, icon set and bot faces",
+   "tips": []
+  },
+  {
+   "sha": "59d5cb4d79aaed77c1d3ce4c285f8981723a52f2",
+   "date": "2026-12-03T01:12:55Z",
+   "author": "Claude",
+   "message": "Engine: chat loop, agents, memory, tools, connectors and the local API",
+   "tips": []
+  },
+  {
+   "sha": "a258385ef656dd5489f9b888dbb5061d354f4297",
+   "date": "2026-12-03T00:42:35Z",
+   "author": "Claude",
+   "message": "Publish the website from main's docs/ folder",
+   "tips": []
+  },
+  {
+   "sha": "8e9febbde45b95c9ddd06139e118d19d64b3f811",
+   "date": "2026-12-03T00:38:44Z",
+   "author": "Claude",
+   "message": "Start the engine package and the default model config",
+   "tips": []
+  },
+  {
+   "sha": "1fdc00fd7f8cfa3e7afa9d5a02ef9e0f03a3990e",
+   "date": "2026-12-03T00:25:58Z",
+   "author": "Claude",
+   "message": "Add the openbot website",
+   "tips": []
+  }
+ ],
+ "pulls": [
+  {
+   "number": 1,
+   "title": "openbot: engine, app, desktop installers, start files and Tailscale guide",
+   "state": "merged",
+   "draft": false,
+   "author": "gkson-lab",
+   "head": "claude/amazing-lovelace-027do2",
+   "base": "main",
+   "sha": "c8c23d9324658fa89dc86e32acbc723cf5cedecf",
+   "created": "2026-12-03T04:28:00Z",
+   "updated": "2026-12-03T04:29:30Z",
+   "closed": "2026-12-03T04:29:29Z",
+   "merged": "2026-12-03T04:29:29Z",
+   "url": "https://github.com/gkson-lab/openbot/pull/1"
+  }
+ ]
+}

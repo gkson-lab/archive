@@ -1,0 +1,54 @@
+# openbot's models.
+#
+# Local models run on your own graphics card through Ollama. Cloud models (GPT, Claude, OpenRouter's catalog) show up
+# in the model picker once you add that service's key in Connectors.
+#
+# To change this file, copy it to the config folder inside openbot's data folder and edit the copy.
+# Updates replace this file, never your copy.
+
+providers:
+  ollama:
+    name: Ollama (this PC)
+    api: openai-compatible
+    base_url: http://127.0.0.1:11434/v1
+    local: true
+  openai:
+    name: OpenAI
+    api: openai
+    base_url: https://api.openai.com/v1
+    key: openai
+  anthropic:
+    name: Anthropic
+    api: anthropic
+    base_url: https://api.anthropic.com
+    key: anthropic
+  openrouter:
+    name: OpenRouter
+    api: openai-compatible
+    base_url: https://openrouter.ai/api/v1
+    key: openrouter
+
+# The model a new chat starts with. Qwen3 4B Instruct answers at once and fits on almost any card.
+default: ollama/qwen3:4b-instruct
+
+# Reads attached images for models that can't see. Pulled on first use, like any other model.
+vision: ollama/gemma3:12b
+
+# Turns memories into vectors so recall finds meaning, not just matching words. Small (274 MB) and local.
+embeddings: ollama/nomic-embed-text
+
+# What "anthropic" or "openai" means in a role file: the model used when a role names only the service.
+service_defaults:
+  anthropic: claude-opus-5-5
+
+# Shown at the top of the model picker, in this order. Cloud entries appear only once their key is set.
+featured:
+  - ollama/qwen3:4b-instruct
+  - ollama/qwen3:8b
+  - ollama/gpt-oss:20b
+  - ollama/qwen3:14b
+  - ollama/qwen3:30b
+  - ollama/gemma3:12b
+  - anthropic/claude-opus-5-5
+  - anthropic/claude-sonnet-5-5
+  - anthropic/claude-haiku-5-5

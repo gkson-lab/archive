@@ -107,6 +107,14 @@
    "title": "bulkbot",
    "summary": "open source pokemon card scanner",
    "auto": true
+  },
+  {
+   "repo": "https://github.com/gkson-lab/openbot",
+   "sector": "intake",
+   "name": "openbot",
+   "title": "openbot",
+   "summary": "",
+   "auto": true
   }
  ]
 }

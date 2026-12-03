@@ -1,0 +1,27 @@
+{
+  "name": "openbot-engine",
+  "private": true,
+  "version": "0.1.0",
+  "description": "openbot's engine: models, roles, memory, tools and the local API the desktop app talks to.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "bun --watch src/main.ts",
+    "start": "bun src/main.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "build": "bun build src/main.ts --compile --minify --outfile dist/openbot-engine",
+    "sidecar": "bun scripts/sidecar.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "unpdf": "^2.2.3",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
+}
