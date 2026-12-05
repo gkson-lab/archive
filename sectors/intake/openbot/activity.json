@@ -1,132 +1,131 @@
 {
  "commits": [
   {
-   "sha": "b417ce2713ba2c1bbc9163d6ad9482004021c609",
-   "date": "2026-12-05T04:32:33Z",
-   "author": "Claude",
-   "message": "Website: black, white and orange, hands-on sections, and the BLUE blueprint",
+   "sha": "f8e99cb85e1c77e5f56423101d4ec7ed2773832b",
+   "date": "2026-12-05T04:58:32Z",
+   "author": "gkson-lab",
+   "message": "Publish the new website to docs/",
    "tips": [
+    "main",
     "claude/amazing-lovelace-027do2"
    ]
   },
   {
-   "sha": "73a5149d7caace53c9a4d625a88c8f22e7c2f6cc",
+   "sha": "8445fe5afb24c87f720b7723994548d29311c64e",
+   "date": "2026-12-05T04:32:33Z",
+   "author": "gkson-lab",
+   "message": "Website: black, white and orange, hands-on sections, and the BLUE blueprint",
+   "tips": []
+  },
+  {
+   "sha": "89b5a2e14c75025166d2534501b89a0a70464fed",
    "date": "2026-12-05T02:37:47Z",
-   "author": "Claude",
+   "author": "gkson-lab",
    "message": "Update from GitHub, asking when the app opens",
    "tips": []
   },
   {
-   "sha": "546b55239d123cba4d959d19290f0967e581c7bd",
+   "sha": "dc271615d3ca3dc01e6b240a223d02852aa23fda",
    "date": "2026-12-05T00:28:42Z",
-   "author": "Claude",
+   "author": "gkson-lab",
    "message": "App: calm workspace layout, command palette, shortcuts, compare, sign-in sheet, phone screen",
    "tips": []
   },
   {
-   "sha": "6c01424dd4eed2e488543fe8e4ff7d5d629d2945",
+   "sha": "53aa506a65710fb01036a474d5a882699082387e",
    "date": "2026-12-05T00:14:36Z",
-   "author": "Claude",
+   "author": "gkson-lab",
    "message": "Engine: pinned chats, search, export, model comparison and sign-in; new colors; desktop-only start",
    "tips": []
   },
   {
-   "sha": "c5d562526815ed5cb0e38566fb9c5b75e72c63a9",
-   "date": "2026-12-02T23:29:29-05:00",
-   "author": "gkson",
-   "message": "Merge pull request #1 from gkson-lab/claude/amazing-lovelace-027do2",
-   "tips": [
-    "main"
-   ]
-  },
-  {
-   "sha": "c8c23d9324658fa89dc86e32acbc723cf5cedecf",
+   "sha": "71a05f427643b6e69b271662981e4f3070877fe6",
    "date": "2026-12-03T03:52:11Z",
-   "author": "Claude",
+   "author": "gkson-lab",
    "message": "Engine: don't pass the access token on to the programs it starts",
    "tips": []
   },
   {
-   "sha": "fd47f94b29da952cca770e953ac6cd476c79b026",
+   "sha": "c7a1dd556beeb31648d9221d4039c1b00d74a1f3",
    "date": "2026-12-03T03:49:57Z",
-   "author": "Claude",
+   "author": "gkson-lab",
    "message": "Website: keep the blue button's label readable on hover",
    "tips": []
   },
   {
-   "sha": "bdbb67320d68fa047ee8c43cb2256a91043ac4dd",
+   "sha": "c910af466a768b9ce6350d59f3b15e2d36d47396",
    "date": "2026-12-03T03:48:19Z",
-   "author": "Claude",
+   "author": "gkson-lab",
    "message": "Desktop app: keep the token out of the engine's arguments; keychain work off the main thread",
    "tips": []
   },
   {
-   "sha": "fb2b8df2514f5744c066f7c2e8675ac91ed32016",
+   "sha": "650fe3f71c7cbb12e08d920fb521a94586ed0c65",
    "date": "2026-12-03T03:38:49Z",
-   "author": "Claude",
+   "author": "gkson-lab",
    "message": "Desktop app: the Tauri shell, icons and installer builds",
    "tips": []
   },
   {
-   "sha": "aa3b0da5ad97849b3b6f64fadc5cb19823cbaafa",
+   "sha": "6e60f4272e8e32fbee40348d50df9314dda587eb",
    "date": "2026-12-03T03:29:29Z",
-   "author": "Claude",
+   "author": "gkson-lab",
    "message": "One-click start files and the Tailscale guide",
    "tips": []
   },
   {
-   "sha": "a7e7d7c32838593bd06cf71b937a7bf080240806",
+   "sha": "562ea15855b0a3a9a5ac84190e6d19f33badb836",
    "date": "2026-12-03T03:29:29Z",
-   "author": "Claude",
+   "author": "gkson-lab",
    "message": "App: the interface, in the website's style",
    "tips": []
   },
   {
-   "sha": "f7102c3f102fffba7d3d072e3e4b2ff40e2103ab",
+   "sha": "8eab3af9e93c094c8e5cd1fc0f095dac5f3bf33d",
    "date": "2026-12-03T03:29:29Z",
-   "author": "Claude",
+   "author": "gkson-lab",
    "message": "Engine: browser mode",
    "tips": []
   },
   {
-   "sha": "a6bda8b60b55aee4a787710c9803a80632586089",
+   "sha": "bde075fbe1cfe393137018f197eb75ea2b31c3d2",
    "date": "2026-12-03T02:38:06Z",
-   "author": "Claude",
+   "author": "gkson-lab",
    "message": "Engine: Tailscale support",
    "tips": []
   },
   {
-   "sha": "e90c52410e8675e26d03cb7fb65becc57d95b0cb",
+   "sha": "e08590a81bf3de1dc69bfe2bfcbccd5214bf86a2",
    "date": "2026-12-03T01:46:33Z",
-   "author": "Claude",
+   "author": "gkson-lab",
    "message": "App: design notes, scaffold, icon set and bot faces",
    "tips": []
   },
   {
-   "sha": "59d5cb4d79aaed77c1d3ce4c285f8981723a52f2",
+   "sha": "d61b0751cd52423a1c622ffbce4982e662863a2e",
    "date": "2026-12-03T01:12:55Z",
-   "author": "Claude",
+   "author": "gkson-lab",
    "message": "Engine: chat loop, agents, memory, tools, connectors and the local API",
    "tips": []
   },
   {
-   "sha": "a258385ef656dd5489f9b888dbb5061d354f4297",
+   "sha": "11aa80173c69dfddd66032976e8d6f13a33cf20d",
    "date": "2026-12-03T00:42:35Z",
-   "author": "Claude",
+   "author": "gkson-lab",
    "message": "Publish the website from main's docs/ folder",
    "tips": []
   },
   {
-   "sha": "8e9febbde45b95c9ddd06139e118d19d64b3f811",
+   "sha": "4601ef7d381ba07e952a7e07379752f81eef333b",
    "date": "2026-12-03T00:38:44Z",
-   "author": "Claude",
+   "author": "gkson-lab",
    "message": "Start the engine package and the default model config",
    "tips": []
   },
   {
-   "sha": "1fdc00fd7f8cfa3e7afa9d5a02ef9e0f03a3990e",
+   "sha": "ae4712abc0fcb0f53bfe0360307deb1f6284eb7f",
    "date": "2026-12-03T00:25:58Z",
-   "author": "Claude",
+   "author": "gkson-lab",
    "message": "Add the openbot website",
    "tips": []
   }
