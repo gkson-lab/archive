@@ -3,21 +3,21 @@
 @import '@fontsource-variable/geist-mono/index.css';
 
 :root {
-  /* openbot's own palette: graphite, frost and one electric blue. */
-  --bg: #08090c;
-  --bg-2: #0e1015;
-  --bg-3: #161920;
-  --ink: #eef1f6;
-  --muted: #8b93a5;
-  --line: rgb(238 241 246 / 0.12);
-  --line-2: rgb(238 241 246 / 0.22);
-  --accent: #4466ff; /* fills: buttons, panels, the wipe */
-  --accent-ink: #ffffff; /* text on the accent */
-  --accent-text: #8199ff; /* the accent as text or light on dark */
-  --paper: #ecf0f6;
-  --paper-ink: #0b0e15;
-  --paper-muted: #5a6275;
-  --paper-line: rgb(11 14 21 / 0.14);
+  /* Three colors: pitch black, white and one orange. Nothing in between is used as a surface. */
+  --bg: #000;
+  --bg-2: #000;
+  --bg-3: #000;
+  --ink: #fff;
+  --muted: rgb(255 255 255 / 0.7);
+  --line: rgb(255 255 255 / 0.18);
+  --line-2: rgb(255 255 255 / 0.4);
+  --accent: #ff8000; /* fills: buttons, panels, the wipe */
+  --accent-ink: #000; /* text on the accent */
+  --accent-text: #ff8a1f; /* the accent as text or light on black */
+  --paper: #fff;
+  --paper-ink: #000;
+  --paper-muted: rgb(0 0 0 / 0.66);
+  --paper-line: rgb(0 0 0 / 0.18);
   --display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
   --body: 'Geist Variable', 'Geist', system-ui, sans-serif;
   --mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, monospace;
@@ -345,7 +345,7 @@ button {
   width: 34px;
   height: 34px;
   margin: -17px 0 0 -17px;
-  background: rgb(68 102 255 / 0.3);
+  background: rgb(255 128 0 / 0.3);
   backdrop-filter: invert(1);
 }
 .cursor.is-label {
@@ -683,7 +683,7 @@ button {
 .split-off .label,
 .split-off .split-lede,
 .split-off .model-list em {
-  color: rgb(255 255 255 / 0.72);
+  color: rgb(0 0 0 / 0.72);
 }
 .split-title {
   font-family: var(--display);
@@ -711,7 +711,7 @@ button {
   align-items: baseline;
   padding: 13px 0;
   border-top: 1px solid currentColor;
-  border-color: rgb(127 127 127 / 0.28);
+  border-color: rgb(255 255 255 / 0.18);
 }
 .model-list b {
   font-family: var(--display);
@@ -975,7 +975,7 @@ button {
   border-color: currentColor;
 }
 .field select option {
-  color: #111;
+  color: #000;
 }
 .chips {
   display: flex;
@@ -1057,10 +1057,18 @@ button {
   transition: left 0.45s var(--ease), width 0.45s var(--ease), background 0.3s;
 }
 .seg[data-v='allow'] .seg-thumb {
-  background: #2f7d3b;
+  background: var(--accent);
+}
+.seg[data-v='allow'] button[aria-pressed='true'] {
+  color: #000;
 }
 .seg[data-v='deny'] .seg-thumb {
-  background: #b3261e;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #000;
+}
+.seg[data-v='deny'] button[aria-pressed='true'] {
+  color: #000;
+  text-decoration: line-through;
 }
 .build-preview {
   position: sticky;
@@ -1069,7 +1077,7 @@ button {
   justify-items: center;
   text-align: center;
   border-radius: 32px;
-  background: #e1e6ee;
+  background: var(--accent);
   padding: 10px 24px 28px;
 }
 .build-bot {
@@ -1156,7 +1164,7 @@ button {
   position: absolute;
   inset: 8%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(255 214 110 / var(--glow, 0)), transparent);
+  background: radial-gradient(closest-side, rgb(255 128 0 / var(--glow, 0)), transparent);
   z-index: -1;
 }
 .orbit-bot {
@@ -1188,8 +1196,8 @@ button {
   transition: background 0.4s, color 0.4s;
 }
 .orbit-notes span.is-shared {
-  background: #d4a843;
-  color: #1c1405;
+  background: var(--accent);
+  color: #000;
 }
 @media (max-width: 960px) {
   .memory-pin {
@@ -1211,8 +1219,8 @@ button {
 .app-window {
   margin: 60px var(--gutter) 0;
   border-radius: 24px;
-  background: #0d0f14;
-  box-shadow: inset 0 0 0 1px var(--line), 0 40px 120px -40px rgb(68 102 255 / 0.3);
+  background: #000;
+  box-shadow: inset 0 0 0 1px var(--line-2), 0 40px 120px -40px rgb(255 128 0 / 0.35);
   overflow: hidden;
   max-width: 1300px;
 }
@@ -1492,16 +1500,17 @@ button {
   border-radius: 999px;
 }
 .fit-where[data-w='gpu'] {
-  background: #2f7d3b;
-  color: #fff;
+  background: var(--accent);
+  color: #000;
 }
 .fit-where[data-w='split'] {
-  background: #d9a322;
-  color: #1a1404;
+  background: #000;
+  color: #fff;
 }
 .fit-where[data-w='cpu'] {
-  background: #cdd3dd;
-  color: #222;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px #000;
+  color: #000;
 }
 .fit-where[data-w='no'] {
   background: transparent;
@@ -1871,7 +1880,8 @@ button {
   color: var(--accent-text);
 }
 .av-perm[data-v='deny'] b {
-  color: #ff6b5e;
+  color: var(--ink);
+  text-decoration: line-through;
 }
 .av-mem {
   list-style: none;
@@ -1890,8 +1900,8 @@ button {
 }
 .av-run {
   border-radius: 24px;
-  background: #0d0f14;
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: #000;
+  box-shadow: inset 0 0 0 1px var(--line-2);
   padding: 24px;
   display: grid;
   gap: 14px;

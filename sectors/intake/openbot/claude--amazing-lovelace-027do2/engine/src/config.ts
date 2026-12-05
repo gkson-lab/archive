@@ -32,8 +32,8 @@ export type ModelsFile = z.infer<typeof ModelsFile>;
 export const Perm = z.enum(['allow', 'ask', 'deny']);
 export const Look = z.object({
   body: z.string().default('#16181d'),
-  eyes: z.string().default('#8199ff'),
-  accent: z.string().default('#4466ff'),
+  eyes: z.string().default('#47c7fc'),
+  accent: z.string().default('#ff8000'),
   finish: z.string().default('gloss'),
   gear: z.string().default('antenna'),
 });

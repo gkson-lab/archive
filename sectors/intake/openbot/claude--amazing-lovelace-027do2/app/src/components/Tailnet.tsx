@@ -3,7 +3,7 @@
 // there. It is openbot's own drawing in the spirit of a network of devices, not Tailscale's logo.
 import { useEffect, useRef, useState } from 'react';
 import { cx } from '../lib/format.ts';
-import { setState, useApp } from '../lib/store.ts';
+import { useApp } from '../lib/store.ts';
 
 /** True for addresses and names on a tailnet: 100.64.0.0/10, MagicDNS names. */
 export function isTailnetUrl(u: string | null | undefined): boolean {
@@ -52,26 +52,4 @@ export function useBurst(active: boolean): number {
     was.current = active;
   }, [active]);
   return n;
-}
-
-/** The sidebar's tailnet light: shown only while Tailscale is in use. */
-export function TailnetBadge({ folded }: { folded: boolean }) {
-  const { active, reasons } = useTailnet();
-  const burst = useBurst(active);
-  if (!active) return null;
-  const label = 'On your tailnet';
-  return (
-    <button
-      type="button"
-      onClick={() => setState({ view: 'settings' })}
-      title={`${label}\n${reasons.join('\n')}`}
-      aria-label={`${label}. ${reasons.join(' ')}`}
-      className={cx('flex items-center gap-3 rounded-full text-[13.5px] text-muted transition-colors hover:bg-surface-2/60 hover:text-ink', folded ? 'size-10 justify-center' : 'h-9 w-full px-3.5')}
-    >
-      <span className="grid size-[17px] place-items-center text-accent-text">
-        <TailnetDots key={burst} size={folded ? 19 : 16} />
-      </span>
-      {!folded && <span className="flex-1 truncate text-left">{label}</span>}
-    </button>
-  );
 }

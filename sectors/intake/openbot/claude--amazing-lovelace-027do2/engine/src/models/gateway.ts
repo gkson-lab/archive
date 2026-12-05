@@ -50,6 +50,12 @@ export interface CompleteResult extends ChatResult {
 
 type Call = (req: ChatRequest) => Promise<ChatResult>;
 
+/** OpenAI lists every model it has, speech and images included: only the chat models are shown, newest names first. */
+function chatModels(p: Provider, ids: string[]): string[] {
+  const chatty = p.api === 'openai' ? ids.filter((i) => /^(gpt-|o\d|chatgpt-)/.test(i) && !/audio|realtime|transcribe|tts|image|embedding|search|moderation|instruct|codex/.test(i)) : ids;
+  return chatty.sort().reverse();
+}
+
 export class Gateway {
   private readonly lanes = new Map<string, Lane>();
   private cloudCache = new Map<string, { at: number; models: { id: string; label: string }[] }>();
@@ -176,12 +182,29 @@ export class Gateway {
     if (p.api === 'anthropic') models = await listClaudeModels(p.base_url, key, this.d.fetch);
     else {
       const ids = await listModels(p.base_url, key, this.d.fetch as never);
-      // OpenAI lists every model it has, speech and images included: only the chat models are shown.
-      const chatty = p.api === 'openai' ? ids.filter((i) => /^(gpt-|o\d|chatgpt-)/.test(i) && !/audio|realtime|transcribe|tts|image|embedding|search|moderation|instruct|codex/.test(i)) : ids;
-      models = chatty.sort().reverse().map((i) => ({ id: i, label: i }));
+      models = chatModels(p, ids).map((i) => ({ id: i, label: i }));
     }
     this.cloudCache.set(name, { at: Date.now(), models });
     return models;
+  }
+
+  /**
+   * Tries a key before it is kept, by listing the service's models with it. Returns the models it unlocks; throws
+   * with the service's reason when the key doesn't work.
+   */
+  async checkKey(name: string, key: string): Promise<string[]> {
+    const p = this.d.config.provider(name);
+    if (!p || p.local || !p.key) throw new Error(`${name} doesn't take a key.`);
+    if (p.api === 'anthropic') return (await listClaudeModels(p.base_url, key, this.d.fetch)).map((m) => m.label);
+    if (name === 'openrouter') {
+      // OpenRouter lists its models to anyone, so the key is checked on its own endpoint.
+      const f = (this.d.fetch ?? fetch) as typeof fetch;
+      const res = await f(`${p.base_url}/key`, { headers: { authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(10000) }).catch((e: Error) => {
+        throw new Error(`couldn't reach OpenRouter: ${e.message}`);
+      });
+      if (!res.ok) throw new Error(res.status === 401 ? 'the key was refused (401)' : `HTTP ${res.status}`);
+    }
+    return chatModels(p, await listModels(p.base_url, key, this.d.fetch as never));
   }
 
   /** The model picker's list: featured first, then local models, then each cloud provider's. */

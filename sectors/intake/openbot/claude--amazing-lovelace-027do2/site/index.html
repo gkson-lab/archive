@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>openbot: the open-source AI that lives on your PC</title>
     <meta name="description" content="openbot is a free, open-source chatbot that runs Qwen, gpt-oss and other open models on your own PC. Give agents jobs, permissions and their own memory. Connect GPT, Claude and hundreds of services when you choose." />
-    <meta name="theme-color" content="#08090c" />
+    <meta name="theme-color" content="#000000" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   </head>
   <body>
@@ -35,27 +35,32 @@
 
     <header class="nav">
       <a class="nav-logo" href="#top" data-link aria-label="openbot, back to top">
-        <svg viewBox="0 0 120 100" width="30" height="25" aria-hidden="true"><rect x="6" y="12" width="108" height="80" rx="30" fill="currentColor" /><rect x="24" y="28" width="72" height="48" rx="16" fill="#05060a" /><rect x="42" y="40" width="10" height="22" rx="5" fill="var(--accent-text)" /><rect x="68" y="40" width="10" height="22" rx="5" fill="var(--accent-text)" /></svg>
+        <svg viewBox="0 0 120 100" width="30" height="25" aria-hidden="true"><rect x="6" y="12" width="108" height="80" rx="30" fill="currentColor" /><rect x="24" y="28" width="72" height="48" rx="16" fill="#000" /><rect x="42" y="40" width="10" height="22" rx="5" fill="var(--accent-text)" /><rect x="68" y="40" width="10" height="22" rx="5" fill="var(--accent-text)" /></svg>
         <span>openbot</span>
       </a>
       <nav class="nav-links" aria-label="Sections">
+        <a href="#try" data-link>Try it</a>
         <a href="#agents" data-link>Agents</a>
         <a href="#build" data-link>Build one</a>
         <a href="#models" data-link>Models</a>
-        <a href="#connectors" data-link>Connectors</a>
+        <a href="#phone" data-link>Phone</a>
       </nav>
+      <button type="button" class="nav-k" data-palette aria-label="Jump to (Ctrl K)"><kbd>Ctrl</kbd><kbd>K</kbd></button>
       <a class="btn btn-accent nav-cta" href="#download" data-link data-magnetic><span>Download</span></a>
       <button class="nav-menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menu</span></button>
     </header>
 
     <div class="menu" id="menu" hidden>
       <nav aria-label="Menu">
-        <a href="#agents" data-link><small>01</small>Agents</a>
-        <a href="#build" data-link><small>02</small>Build one</a>
-        <a href="#models" data-link><small>03</small>Models</a>
-        <a href="#memory" data-link><small>04</small>Memory</a>
-        <a href="#connectors" data-link><small>05</small>Connectors</a>
-        <a href="#download" data-link><small>06</small>Download</a>
+        <a href="#try" data-link><small>01</small>Try it</a>
+        <a href="#agents" data-link><small>02</small>Agents</a>
+        <a href="#build" data-link><small>03</small>Build one</a>
+        <a href="#models" data-link><small>04</small>Models</a>
+        <a href="#memory" data-link><small>05</small>Memory</a>
+        <a href="#permissions" data-link><small>06</small>Permissions</a>
+        <a href="#phone" data-link><small>07</small>Phone</a>
+        <a href="#connectors" data-link><small>08</small>Connectors</a>
+        <a href="#download" data-link><small>09</small>Download</a>
       </nav>
     </div>
 
@@ -89,11 +94,46 @@
         </p>
       </section>
 
+      <!-- Try it: a working copy of the chat with scripted answers -->
+      <section class="play-sec" id="try" aria-labelledby="try-title">
+        <div class="section-head">
+          <p class="label">(02) Try it</p>
+          <h2 class="h2" id="try-title" data-split>Talk to it <em>here.</em></h2>
+          <p class="section-lede">A working copy of openbot’s chat with scripted answers. Pick an agent, switch Think and DeepSearch, type @ to hand a message off, or say “remember that…” and watch it land in memory.</p>
+        </div>
+        <div class="play">
+          <aside class="play-side">
+            <div class="play-avatar" data-bot="openbot" data-greet="none" data-cursor="Hi"></div>
+            <p class="play-name" data-play-name></p>
+            <p class="play-job" data-play-job></p>
+            <p class="label">Agents</p>
+            <div class="play-agents" role="tablist" aria-label="Agent"></div>
+            <p class="label">Memory</p>
+            <ul class="play-mem"><li class="play-mem-empty">Say “remember that…”</li></ul>
+          </aside>
+          <div class="play-main">
+            <div class="play-top"><span data-play-stat>New chat</span><button type="button" class="link" data-play-clear>Clear</button></div>
+            <div class="play-log" aria-live="polite"></div>
+            <div class="play-suggest"></div>
+            <form class="play-form" autocomplete="off">
+              <div class="play-mention" hidden></div>
+              <textarea class="play-input" rows="2" placeholder="Ask anything. @ hands it to an agent" aria-label="Message"></textarea>
+              <div class="play-tools">
+                <button type="button" class="pchip" data-play-think aria-pressed="true">Think</button>
+                <button type="button" class="pchip" data-play-search aria-pressed="false">DeepSearch</button>
+                <label class="play-model"><span class="sr">Model</span><select data-play-model></select></label>
+                <button type="submit" class="play-send" aria-label="Send">↑</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
       <!-- 4. On your PC / In the cloud -->
       <section class="split" id="models" aria-labelledby="models-title">
         <h2 class="sr" id="models-title">Models</h2>
         <article class="split-half split-on" tabindex="0">
-          <p class="label">(02) On your PC</p>
+          <p class="label">(03) On your PC</p>
           <h3 class="split-title">On<br />device</h3>
           <p class="split-lede">Open models run on your graphics card through Ollama. No account, no per-message cost, nothing leaves the machine.</p>
           <ul class="model-list">
@@ -107,7 +147,7 @@
           <a class="link" href="#fit" data-link>What fits on my card? →</a>
         </article>
         <article class="split-half split-off" tabindex="0">
-          <p class="label">(03) When you choose</p>
+          <p class="label">(04) When you choose</p>
           <h3 class="split-title">Off<br />device</h3>
           <p class="split-lede">Add a key and the cloud joins the model picker. Your key, your bill, switched off until you turn it on.</p>
           <ul class="model-list">
@@ -124,7 +164,7 @@
       <!-- 5. Agent Hall of Fame -->
       <section class="hall" id="agents" aria-labelledby="hall-title">
         <div class="section-head">
-          <p class="label">(04) The team</p>
+          <p class="label">(05) The team</p>
           <h2 class="h2" id="hall-title" data-split>Agent <em>hall</em> of fame</h2>
           <p class="section-lede">Every agent is a role: a job, a model, a personality, its own permissions and its own memory. Use these, or build your own.</p>
         </div>
@@ -137,7 +177,7 @@
       <!-- 6. Build your agent -->
       <section class="build paper" id="build" aria-labelledby="build-title">
         <div class="section-head">
-          <p class="label">(05) Make one</p>
+          <p class="label">(06) Make one</p>
           <h2 class="h2" id="build-title" data-split>Build your <em>agent</em></h2>
         </div>
         <div class="build-grid">
@@ -169,7 +209,7 @@
       <section class="memory" id="memory" aria-labelledby="memory-title">
         <div class="memory-pin">
           <div class="section-head">
-            <p class="label">(06) Memory</p>
+            <p class="label">(07) Memory</p>
             <h2 class="h2" id="memory-title" data-split>Each one <em>remembers.</em><br />All of them share.</h2>
             <p class="section-lede">Every agent keeps a private memory of its own. Promote anything to shared memory and the whole team knows it. You can read, edit and delete every line.</p>
           </div>
@@ -183,7 +223,7 @@
       <!-- 8. Think + DeepSearch -->
       <section class="think" id="think" aria-labelledby="think-title">
         <div class="section-head">
-          <p class="label">(07) Modes</p>
+          <p class="label">(08) Modes</p>
           <h2 class="h2" id="think-title" data-split><em>Think.</em> Then search.</h2>
           <p class="section-lede">Think shows the model's reasoning as it works. DeepSearch plans the queries, reads the pages and answers with numbered sources.</p>
         </div>
@@ -204,10 +244,27 @@
         </div>
       </section>
 
+      <!-- Permissions, live -->
+      <section class="board-sec" id="permissions" aria-labelledby="board-title">
+        <div class="section-head">
+          <p class="label">(09) Permissions</p>
+          <h2 class="h2" id="board-title" data-split>You hold the <em>switches.</em></h2>
+          <p class="section-lede">Coder has a job: fix a failing test and tell the team. Set its switches, press Run, and see what it’s allowed to do. Anything on ask waits for your answer.</p>
+        </div>
+        <div class="board">
+          <div class="board-left">
+            <div class="board-agent"><div class="board-bot" data-bot="coder" data-greet="wink"></div><div><b>Coder</b><small>Fix the failing test, then post a summary to #dev.</small></div></div>
+            <div class="board-switches"></div>
+            <button type="button" class="btn btn-accent" data-board-run data-magnetic><span>Run the task</span></button>
+          </div>
+          <ol class="board-log" aria-live="polite"><li class="bl-empty">Set the switches, then press <b>Run the task</b>.</li></ol>
+        </div>
+      </section>
+
       <!-- 9. Personalities -->
       <section class="persona" id="personalities" aria-labelledby="persona-title">
         <div class="section-head">
-          <p class="label">(08) Personalities</p>
+          <p class="label">(10) Personalities</p>
           <h2 class="h2" id="persona-title" data-split>Same brain. <em>Different</em> mood.</h2>
         </div>
         <div class="persona-grid">
@@ -223,7 +280,7 @@
       <!-- 10. GPU fit -->
       <section class="fit paper" id="fit" aria-labelledby="fit-title">
         <div class="section-head">
-          <p class="label">(09) Your PC</p>
+          <p class="label">(11) Your PC</p>
           <h2 class="h2" id="fit-title" data-split>What fits on your <em>card?</em></h2>
           <p class="section-lede">Arithmetic, not marketing: each model's weights plus its context cache, against your graphics card and then your system memory. Speed comes from memory bandwidth. Expect ±40%.</p>
         </div>
@@ -234,10 +291,44 @@
         <ul class="fit-list" aria-live="polite"></ul>
       </section>
 
+      <!-- Phone & other PCs -->
+      <section class="phone-sec" id="phone" aria-labelledby="phone-title">
+        <div class="section-head">
+          <p class="label">(12) Phone &amp; other PCs</p>
+          <h2 class="h2" id="phone-title" data-split>Your PC, <em>in your pocket.</em></h2>
+          <p class="section-lede">openbot keeps running on your PC and opens on your phone over Tailscale, a private network between your own devices. Flip the switch, pair the phone, then ask it something.</p>
+        </div>
+        <div class="phone">
+          <div class="ph-pc">
+            <p class="ph-pc-bar"><i></i><i></i><i></i><span>openbot · Phone &amp; other PCs</span></p>
+            <ol class="ph-steps"><li class="is-done">Tailscale is on this PC</li><li>Use openbot on other devices</li><li>Pair your phone</li></ol>
+            <div class="ph-switch-row"><span>Use openbot on other devices</span><button type="button" role="switch" aria-checked="false" class="ph-switch" data-phone-switch aria-label="Use openbot on other devices"><i></i></button></div>
+            <dl class="ph-facts"><div><dt>Address</dt><dd data-pc-addr>Off</dd></div><div><dt>Pairing code</dt><dd data-pc-code>— — —</dd></div></dl>
+            <ul class="ph-pc-log" aria-live="polite"></ul>
+          </div>
+          <div class="ph-link" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="ph-device"><div class="ph-notch"></div><div class="ph-screen"></div></div>
+        </div>
+        <p class="fine ph-note">A demo. The real setup takes about ten minutes: <a class="link" href="https://github.com/gkson-lab/openbot/blob/main/guides/tailscale.md">read the Tailscale guide</a>.</p>
+      </section>
+
+      <!-- Power tools -->
+      <section class="keys-sec paper" id="shortcuts" aria-labelledby="keys-title">
+        <div class="section-head">
+          <p class="label">(13) Power tools</p>
+          <h2 class="h2" id="keys-title" data-split>Hands on the <em>keys.</em></h2>
+          <p class="section-lede">One table of shortcuts runs the whole app. Press them here and the keyboard lights up, or click one to see it. Ctrl K (or /) opens this site’s own palette, too.</p>
+        </div>
+        <div class="keys">
+          <div class="kb" aria-hidden="true"></div>
+          <div class="keys-side"><p class="keys-said" data-keys-said aria-live="polite">Press a shortcut</p><ul class="keys-list"></ul></div>
+        </div>
+      </section>
+
       <!-- 11. Connectors -->
       <section class="connectors" id="connectors" aria-labelledby="conn-title">
         <div class="section-head">
-          <p class="label">(10) Connectors</p>
+          <p class="label">(14) Connectors</p>
           <h2 class="h2" id="conn-title" data-split>Plugs into <em>everything.</em></h2>
           <p class="section-lede">Connectors speak MCP, the open standard for giving AI tools. openbot's catalog comes from the public MCP registry, so new ones show up without an update. Every connector starts off, and every agent needs your permission to use one.</p>
         </div>
@@ -253,7 +344,7 @@
       <!-- 12. Download -->
       <section class="download" id="download" aria-labelledby="dl-title">
         <div class="section-head">
-          <p class="label">(11) Get it</p>
+          <p class="label">(15) Get it</p>
           <h2 class="h2" id="dl-title" data-split>Up and running in <em>three</em> steps</h2>
         </div>
         <ol class="steps">
@@ -275,6 +366,9 @@
           <details><summary>What PC do I need?</summary><p>Any recent PC runs the small models. A graphics card with 8 GB or more makes them quick, and 16 GB runs gpt-oss 20B comfortably. Try the checker above.</p></details>
           <details><summary>Where does my data go?</summary><p>Nowhere. Chats and memories live in one file on your PC, and keys sit in your system's keychain. Delete the file and it is all gone.</p></details>
           <details><summary>What are roles and permissions?</summary><p>A role is an agent's job, model and personality. Each role has its own switches for the web, your files, the shell, each connector and memory: allow, ask or deny. The app checks them before every single action.</p></details>
+          <details><summary>Can I use it on my phone?</summary><p>Yes. openbot runs on your PC and opens on your phone or laptop over Tailscale, a private network between your own devices. Turn it on in the app and pair with a code. It never sits on the open internet.</p></details>
+          <details><summary>How does it update?</summary><p>When it opens, openbot asks GitHub whether there’s a newer version, shows what changed and asks first. Your chats, memory and keys stay. You can switch the check off in Settings.</p></details>
+          <details><summary>Can agents do things without asking?</summary><p>Only what you allow. Every action an agent takes is checked against its switches first, and anything set to ask waits for your yes. Try the switchboard above.</p></details>
         </div>
       </section>
     </main>
@@ -297,7 +391,7 @@
           <li><a class="link" href="#top" data-link>Back to top ↑</a></li>
         </ul>
       </div>
-      <p class="footer-egg fine">Psst: ↑ ↑ ↓ ↓ ← → ← → B A</p>
+      <p class="footer-egg fine">Psst: ↑ ↑ ↓ ↓ ← → ← → B A. And there’s something <i>blue</i> under this page.</p>
     </footer>
 
     <div class="toast" role="status" aria-live="polite" hidden></div>

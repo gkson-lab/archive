@@ -50,6 +50,11 @@ export function onEngine(event: 'engine-ready' | 'engine-exit', f: (payload: unk
   };
 }
 
+/** Closes openbot (after an update, once the start file is on its way to reopen it). */
+export async function quitApp(): Promise<void> {
+  if (inTauri) await invoke('quit');
+}
+
 export async function restartEngine(): Promise<void> {
   if (inTauri) await invoke('restart_engine');
 }

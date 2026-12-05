@@ -29,30 +29,30 @@ New tailnets have MagicDNS on, which gives every device a name like `laptop.tail
 
 On the PC that runs openbot:
 
-1. Open **Settings**, then **Use openbot from your other devices**.
+1. Open **Phone & other PCs**: the phone icon near the bottom of the rail on the left.
 2. **Tailscale on this PC** should say **Connected**. If it doesn't, see [If something doesn't work](#if-something-doesnt-work).
 3. Switch on **Let my other devices use openbot**.
 
-openbot now listens on this PC's Tailscale address, on port 4848. Settings shows the addresses to open (the name first, then the `100.x` address) and an **access key**. The sidebar shows **On your tailnet**, and its dots light up once.
+openbot now listens on this PC's Tailscale address, on port 4848. The screen shows the addresses to open (the name first, then the `100.x` address) and an **access key**. The phone icon in the rail gets a small grid of dots, which lights up once.
 
 The first time, the system may ask about network access:
 
-- **Windows:** it may ask whether openbot (or `bun.exe`, when you started openbot with `start.bat`) may use the network. Choose **Allow**.
+- **Windows:** it may ask whether openbot's engine (`openbot-engine`) may use the network. Choose **Allow**.
 - **macOS:** if the firewall is on, it asks whether to accept incoming connections. Choose **Allow**.
 
 ## 3. Pair your phone or laptop
 
 **With the camera (easiest):**
 
-1. In openbot's Settings, press **Show the pairing code**.
+1. On **Phone & other PCs**, press **Show the pairing code**.
 2. Scan it with the other device's camera.
 3. openbot opens in the browser, already paired.
 
 The key travels after the `#` in the address, so the browser never sends it over the network. The page keeps it on that device and removes it from the address bar.
 
-**By hand:** on the other device, type one of the addresses from Settings into the browser, like `http://laptop.tail1234.ts.net:4848`. When it asks, paste the access key.
+**By hand:** on the other device, type one of the addresses from **Phone & other PCs** into the browser, like `http://laptop.tail1234.ts.net:4848`. When it asks, paste the access key.
 
-Each device pairs once. To unpair one, open openbot on it and press **Forget this device** in Settings.
+Each device pairs once. To unpair one, open openbot on it and press **Forget this device** on its **Phone & other PCs** screen.
 
 ## 4. Run the models on another PC (optional)
 
@@ -107,7 +107,7 @@ Use this when another PC has the better graphics card. Chats, memory and keys st
 
 You can also type the address yourself, like `http://desktop.tail1234.ts.net:11434`, then press **Check** and **Use it**.
 
-The top of Models then says where the models run, and the sidebar shows **On your tailnet**. To go back, press **Use this PC** in the same section.
+The top of Models then says where the models run, and the phone icon in the rail shows its grid of dots. To go back, press **Use this PC** in the same section.
 
 ## Why plain http is fine here
 
@@ -121,7 +121,7 @@ The addresses start with `http://`, not `https://`. That's fine on a tailnet:
 ## Keeping it safe
 
 - **Keep the access key to yourself.** Anyone who has it and is on your tailnet can use your openbot.
-- **Lost a phone, or shared the key by mistake?** Press **New key** in Settings. Every paired device is shut out until you pair it again.
+- **Lost a phone, or shared the key by mistake?** Press **New key** on **Phone & other PCs**. Every paired device is shut out until you pair it again.
 - **Sharing your tailnet** (Tailscale's device sharing, or inviting people) lets those people reach your PC's address. They still need the key.
 - **To stop all of it**, switch off **Let my other devices use openbot**. openbot stops listening on the Tailscale address at once.
 
@@ -139,10 +139,10 @@ Open the Tailscale app and sign in, or connect.
 - On Windows, check Windows Security → Firewall & network protection → **Allow an app through firewall**, and make sure openbot (or `bun.exe`) is allowed.
 
 **The page says "Open openbot by its Tailscale address or name."**
-You used another address, like the PC's home-network IP. Use one of the addresses shown in Settings.
+You used another address, like the PC's home-network IP. Use one of the addresses shown on **Phone & other PCs**.
 
-**Settings says "Port 4848 is used by another program"**
-Pick another port in Settings, under **Port**.
+**openbot says "Port 4848 is used by another program"**
+Pick another port on **Phone & other PCs**, under **Port**.
 
 **Find on my tailnet finds nothing**
 - On the PC with the graphics card, Ollama still answers only itself (see [step 4](#4-run-the-models-on-another-pc-optional)), or its firewall blocks port 11434.

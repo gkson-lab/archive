@@ -1,9 +1,14 @@
 // The interface's shared state: one small store, read with useApp(selector) so a screen only redraws for what it uses.
 import { useSyncExternalStore } from 'react';
 import { api, ApiError } from './api.ts';
+import type { TurnView } from './turns.ts';
+import type { UpdateCheck } from './types.ts';
 import type { Chat, Connector, Health, ModelList, Persona, Pull, RemoteStatus, Role, Settings, Think } from './types.ts';
 
-export type View = 'chat' | 'agents' | 'memory' | 'connectors' | 'models' | 'settings';
+export type View = 'chat' | 'compare' | 'agents' | 'memory' | 'connectors' | 'models' | 'remote' | 'settings';
+export type PanelTab = 'sources' | 'steps' | 'files' | 'memory';
+/** What the connect sheet opens on: the choice of services, or one of them. */
+export type ConnectStep = 'pick' | 'openrouter' | 'openai' | 'anthropic';
 
 export interface Toast {
   id: number;
@@ -38,6 +43,22 @@ export interface AppState {
   confirm: Confirm | null;
   /** Remote access over Tailscale; null until known, or on another device (where it can't be read). */
   remote: RemoteStatus | null;
+  /** The chat list beside the rail (folded with Ctrl B); on a phone, the drawer holding rail and list. */
+  list: boolean;
+  drawer: boolean;
+  /** The side panel and its tab, or null when it's closed. */
+  panel: PanelTab | null;
+  palette: boolean;
+  shortcuts: boolean;
+  connect: ConnectStep | null;
+  /** Bumped to put the cursor in the chat list's search field (Ctrl Shift F). */
+  searchAt: number;
+  /** The open comparison. */
+  compareGroup: string | null;
+  /** A newer openbot on GitHub, shown in the update dialog while set. */
+  update: UpdateCheck | null;
+  /** The open chat's turns, for the side panel and the shortcuts. */
+  turns: TurnView[];
   /** What the next new chat starts with. */
   draft: { roleId: string; personaId: string | null; model: string | null; think: Think; deepSearch: boolean };
 }
@@ -55,6 +76,8 @@ const EMPTY_SETTINGS: Settings = {
   'ollama.url': null,
   'remote.enabled': null,
   'remote.port': null,
+  'checklist.dismissed': null,
+  'update.check': null,
 };
 
 let state: AppState = {
@@ -73,6 +96,16 @@ let state: AppState = {
   toasts: [],
   confirm: null,
   remote: null,
+  list: localStorage.getItem('openbot.list') !== 'folded',
+  drawer: false,
+  panel: null,
+  palette: false,
+  shortcuts: false,
+  connect: null,
+  searchAt: 0,
+  compareGroup: null,
+  update: null,
+  turns: [],
   draft: { roleId: 'openbot', personaId: null, model: null, think: 'off', deepSearch: false },
 };
 const listeners = new Set<() => void>();
@@ -169,7 +202,11 @@ export async function saveSetting<K extends keyof Settings>(key: K, value: Setti
 }
 
 export function openChat(id: string | null): void {
-  setState({ view: 'chat', chatId: id });
+  setState({ view: 'chat', chatId: id, drawer: false });
+}
+
+export function openView(view: View): void {
+  setState({ view, drawer: false });
 }
 
 export const roleById = (id: string | null | undefined) => state.roles.find((r) => r.id === id);

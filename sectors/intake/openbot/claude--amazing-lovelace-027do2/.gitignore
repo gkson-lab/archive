@@ -10,3 +10,8 @@ app/src-tauri/binaries/
 target/
 # Tauri writes its permission schemas here on every build.
 app/src-tauri/gen/
+
+# Written by the updater (engine/src/update.ts).
+.openbot-commit
+.openbot-updated
+update.log

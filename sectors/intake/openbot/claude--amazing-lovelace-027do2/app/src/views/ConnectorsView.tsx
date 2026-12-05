@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '../lib/api.ts';
 import { cx } from '../lib/format.ts';
-import { ask, fail, refreshConnectors, refreshModels, toast, useApp } from '../lib/store.ts';
+import { ask, fail, refreshConnectors, refreshModels, setState, toast, useApp } from '../lib/store.ts';
 import { inTauri, openUrl, pickFile, pickFolder, setSecret } from '../lib/tauri.ts';
 import type { CatalogEntry, Connector, ConnectorStatus } from '../lib/types.ts';
 import { Glyph } from '../components/icons.tsx';
@@ -433,7 +433,15 @@ export function ConnectorsView() {
       meta={`${connectors.filter((c) => c.enabled && c.status === 'ready').length} connected · ${KEYS.filter((k) => secrets.includes(k.name)).length} of ${KEYS.length} keys set`}
       sub="Model keys unlock GPT, Claude and OpenRouter. Connectors give agents tools from other services through MCP."
     >
-      <Section title="Model keys" sub="Kept in the OS keychain of the PC running openbot, and sent only to their own service.">
+      <Section
+        title="GPT, Claude and more"
+        sub="Sign in with OpenRouter, or add a key. Keys are kept in the OS keychain of the PC running openbot, and sent only to their own service."
+        actions={
+          <Button kind="primary" size="sm" icon="key" onClick={() => setState({ connect: 'pick' })}>
+            Connect GPT or Claude
+          </Button>
+        }
+      >
         <div className={rowsCls}>
           {KEYS.map((k) => (
             <KeyRow

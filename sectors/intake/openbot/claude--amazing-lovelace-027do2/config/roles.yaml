@@ -19,7 +19,7 @@ roles:
     job: The default assistant. Answers, thinks, searches and hands work to the other agents.
     # No model of its own: it uses the default model (Settings, or models.yaml).
     persona: default
-    look: { body: "#16181d", eyes: "#8199ff", accent: "#4466ff", finish: gloss, gear: antenna }
+    look: { body: "#1b1e22", eyes: "#47c7fc", accent: "#ff8000", finish: gloss, gear: antenna }
     permissions: { web: allow, files: ask, shell: ask, connectors: ask, memory: allow }
     prompt: |
       You are openbot, a general assistant that runs on the person's own computer. Answer what you can directly.

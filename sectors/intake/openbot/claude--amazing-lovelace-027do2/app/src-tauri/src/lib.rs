@@ -243,6 +243,12 @@ fn restart_engine(app: AppHandle) -> Result<(), String> {
     start(&app)
 }
 
+/// Closes openbot, after an update: the engine has already started the start file, which rebuilds and reopens it.
+#[tauri::command]
+fn quit(app: AppHandle) {
+    app.exit(0);
+}
+
 /// Asks where to save, then writes the file. The path never comes from the pages, so they can't write anywhere else.
 #[tauri::command]
 async fn save_text(app: AppHandle, name: String, contents: String) -> Result<bool, String> {
@@ -262,7 +268,7 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .manage(Shared::default())
-        .invoke_handler(tauri::generate_handler![engine_info, restart_engine, save_text])
+        .invoke_handler(tauri::generate_handler![engine_info, restart_engine, save_text, quit])
         .setup(|app| {
             app.manage(Keeper::start(app.handle().clone()));
             if let Err(e) = start(app.handle()) {

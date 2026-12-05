@@ -233,11 +233,101 @@ export class Chats {
 
   /* ---------- chats ---------- */
 
-  create(input: { roleId?: string; personaId?: string; model?: string } = {}): ChatRow {
+  create(input: { roleId?: string; personaId?: string; model?: string; compare?: string } = {}): ChatRow {
     const role = this.role(input.roleId ?? this.settings.defaultRole);
     const personaId = input.personaId && this.d.config.personas.some((p) => p.id === input.personaId) ? input.personaId : role.persona;
     const model = input.model ?? this.d.gateway.resolve(role.model) ?? this.settings.defaultModel;
-    return this.d.store.createChat({ id: newId(), title: 'New chat', role_id: role.id, persona_id: personaId, model, system: this.system(role, personaId) });
+    return this.d.store.createChat({ id: newId(), title: 'New chat', role_id: role.id, persona_id: personaId, model, system: this.system(role, personaId), compare: input.compare });
+  }
+
+  pin(id: string, pinned: boolean): ChatRow {
+    if (!this.d.store.chat(id)) throw new InputError('There is no such chat.');
+    this.d.store.setPinned(id, pinned);
+    return this.d.store.chat(id)!;
+  }
+
+  /* ---------- comparing models ---------- */
+
+  /**
+   * Sends one message to two or three models side by side. Each model answers in its own copy of the chat (or in a new
+   * chat), and these copies stay out of the chat list until one of them is kept.
+   */
+  compare(input: SendInput & { models: string[]; chatId?: string; roleId?: string; personaId?: string }): { group: string; chats: ChatRow[] } {
+    const models = [...new Set(input.models)];
+    if (models.length < 2 || models.length > 3) throw new InputError('Pick two or three different models to compare.');
+    if (!input.text.trim() && !input.attachments?.length) throw new InputError('The message is empty.');
+    const src = input.chatId ? this.d.store.chat(input.chatId) : null;
+    if (input.chatId && !src) throw new InputError('There is no such chat.');
+    if (src && this.turns.has(src.id)) throw new BusyError('This chat is still answering. Stop it or wait.');
+    const group = newId();
+    const chats = models.map((model) => {
+      if (!src) return this.create({ roleId: input.roleId, personaId: input.personaId, model, compare: group });
+      const c = this.d.store.createChat({ id: newId(), title: src.title, role_id: src.role_id, persona_id: src.persona_id, model, system: src.system, compare: group });
+      this.d.store.copyMessages(src.id, c.id);
+      return c;
+    });
+    try {
+      for (const c of chats) this.send(c.id, input);
+    } catch (e) {
+      this.discard(group);
+      throw e;
+    }
+    return { group, chats };
+  }
+
+  comparison(group: string): ChatRow[] {
+    return this.d.store.compareChats(group);
+  }
+
+  /**
+   * Keeps one answer of a comparison as an ordinary chat and deletes the others. With `replace`, the kept chat also
+   * takes the place of the chat the comparison started from: its title and pin carry over, and the old chat goes.
+   */
+  keep(group: string, chatId: string, replace?: string): ChatRow {
+    const all = this.d.store.compareChats(group);
+    if (!all.some((c) => c.id === chatId)) throw new InputError('That answer isn’t part of this comparison.');
+    if (this.turns.has(chatId)) throw new BusyError('Wait for this answer to finish, or stop it, before keeping it.');
+    for (const c of all) if (c.id !== chatId) this.remove(c.id);
+    this.d.store.keepCompared(chatId);
+    const old = replace ? this.d.store.chat(replace) : null;
+    if (old && old.compare === null && !this.turns.has(old.id)) {
+      this.d.store.updateChat(chatId, { title: old.title });
+      this.d.store.setPinned(chatId, old.pinned === 1);
+      this.remove(old.id);
+    }
+    return this.d.store.chat(chatId)!;
+  }
+
+  /**
+   * The chat as a Markdown file: each message under who said it, reasoning folded away, tool calls left out, and the
+   * sources DeepSearch read listed after the question they were for.
+   */
+  exportMarkdown(id: string): { name: string; text: string } {
+    const chat = this.d.store.chat(id);
+    if (!chat) throw new InputError('There is no such chat.');
+    const role = this.d.roles.get(chat.role_id);
+    const out = [`# ${chat.title}`, '', `${role?.name ?? 'openbot'} · ${chat.model} · ${chat.created_at.slice(0, 10)}`, ''];
+    for (const m of this.d.store.messages(id).map(view)) {
+      if (m.role === 'user') {
+        out.push('## You', '', m.content.trim(), '');
+        const files = this.d.store.filesFor([m.id]);
+        if (files.length) out.push(`Attached: ${files.map((f) => f.name).join(', ')}`, '');
+        const sources = (m.meta.sources as { n: number; title: string; url: string }[] | undefined) ?? [];
+        if (sources.length) out.push('Sources read:', '', ...sources.map((x) => `${x.n}. [${x.title.replace(/[[\]]/g, '')}](${x.url})`), '');
+      } else if (m.role === 'assistant' && (m.content.trim() || m.reasoning)) {
+        const who = typeof m.meta.model === 'string' ? `${role?.name ?? 'openbot'} (${m.meta.model})` : (role?.name ?? 'openbot');
+        out.push(`## ${who}`, '');
+        if (m.reasoning?.trim()) out.push('<details><summary>Reasoning</summary>', '', m.reasoning.trim(), '', '</details>', '');
+        if (m.content.trim()) out.push(m.content.trim(), '');
+      }
+    }
+    const name = `${chat.title.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').trim().slice(0, 80) || 'chat'}.md`;
+    return { name, text: out.join('\n') };
+  }
+
+  /** Throws a comparison away, stopping any answer still running. */
+  discard(group: string): void {
+    for (const c of this.d.store.compareChats(group)) this.remove(c.id);
   }
 
   list(): (ChatRow & { running: boolean })[] {

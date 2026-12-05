@@ -1,6 +1,36 @@
 {
  "commits": [
   {
+   "sha": "b417ce2713ba2c1bbc9163d6ad9482004021c609",
+   "date": "2026-12-05T04:32:33Z",
+   "author": "Claude",
+   "message": "Website: black, white and orange, hands-on sections, and the BLUE blueprint",
+   "tips": [
+    "claude/amazing-lovelace-027do2"
+   ]
+  },
+  {
+   "sha": "73a5149d7caace53c9a4d625a88c8f22e7c2f6cc",
+   "date": "2026-12-05T02:37:47Z",
+   "author": "Claude",
+   "message": "Update from GitHub, asking when the app opens",
+   "tips": []
+  },
+  {
+   "sha": "546b55239d123cba4d959d19290f0967e581c7bd",
+   "date": "2026-12-05T00:28:42Z",
+   "author": "Claude",
+   "message": "App: calm workspace layout, command palette, shortcuts, compare, sign-in sheet, phone screen",
+   "tips": []
+  },
+  {
+   "sha": "6c01424dd4eed2e488543fe8e4ff7d5d629d2945",
+   "date": "2026-12-05T00:14:36Z",
+   "author": "Claude",
+   "message": "Engine: pinned chats, search, export, model comparison and sign-in; new colors; desktop-only start",
+   "tips": []
+  },
+  {
    "sha": "c5d562526815ed5cb0e38566fb9c5b75e72c63a9",
    "date": "2026-12-02T23:29:29-05:00",
    "author": "gkson",
@@ -14,9 +44,7 @@
    "date": "2026-12-03T03:52:11Z",
    "author": "Claude",
    "message": "Engine: don't pass the access token on to the programs it starts",
-   "tips": [
-    "claude/amazing-lovelace-027do2"
-   ]
+   "tips": []
   },
   {
    "sha": "fd47f94b29da952cca770e953ac6cd476c79b026",

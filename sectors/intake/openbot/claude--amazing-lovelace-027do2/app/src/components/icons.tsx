@@ -39,7 +39,7 @@ const GEAR = gear();
 
 export const ICONS = {
   chat: {
-    color: '#4466ff',
+    color: '#ff8000',
     body: <path d="M9 5h14a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5h-8l-6 5v-5.2A5 5 0 0 1 4 18v-8a5 5 0 0 1 5-5z" />,
     detail: (
       <g fill={W}>
@@ -295,7 +295,7 @@ export const ICONS = {
     ),
   },
   shield: {
-    color: '#4466ff',
+    color: '#ff8000',
     body: <path d="M16 3.5l10 4v7.5c0 6.3-4.2 10.6-10 13-5.8-2.4-10-6.7-10-13V7.5z" />,
     detail: <path d="M11.5 15.5l3.2 3.2 6-6.4" stroke="#fff" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />,
   },
@@ -376,6 +376,7 @@ const GLYPHS = {
   check: 'M5 12.5l4.5 4.5L19 7.5',
   chevronDown: 'M6 9l6 6 6-6',
   chevronRight: 'M9 6l6 6-6 6',
+  chevronLeft: 'M15 6l-6 6 6 6',
   send: 'M12 19V5M5.5 11.5L12 5l6.5 6.5',
   stop: 'M7 7h10v10H7z',
   menu: 'M4 7h16M4 12h16M4 17h16',
@@ -390,6 +391,13 @@ const GLYPHS = {
   external: 'M14 5h5v5M19 5l-8 8M17 14v5H5V7h5',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',
   sidebar: 'M4 5h16v14H4zM9 5v14',
+  panel: 'M4 5h16v14H4zM15 5v14',
+  chats: 'M5 6h14M5 12h14M5 18h9',
+  pin: 'M9 4h6l-1 6 3 3H7l3-3zM12 13v7',
+  columns: 'M4 5h16v14H4zM12 5v14',
+  command: 'M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z',
+  keyboard: 'M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M8 14h8',
+  phone: 'M8 3h8v18H8zM11 18h2',
   dot: 'M12 12h.01',
   warning: 'M12 4l9 16H3zM12 10v4M12 17h.01',
   info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',
@@ -400,7 +408,7 @@ const GLYPHS = {
   attach: 'M20 11.5l-7.8 7.8a4.6 4.6 0 0 1-6.5-6.5l8.2-8.2a3 3 0 0 1 4.3 4.3l-8.2 8.2a1.5 1.5 0 0 1-2.1-2.1l7.4-7.4',
   key: 'M10.5 12.5L20 3M16 7l3 3M14 9l2 2M8 19a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
   globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3.5 9h17M3.5 15h17M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3z',
-  // The sidebar's screens, drawn as outlines.
+  // The rail's screens, drawn as outlines.
   agents: 'M5 8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM10 10.5v3M14 10.5v3',
   memory: 'M12 4l8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4',
   connectors: 'M9 3v4M15 3v4M7 7h10v4a5 5 0 0 1-10 0zM12 16v5',

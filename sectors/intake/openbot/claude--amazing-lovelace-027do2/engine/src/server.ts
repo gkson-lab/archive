@@ -17,7 +17,7 @@ import { THINK } from './types.ts';
 import { KEY_SECRET, RemoteControl } from './remote.ts';
 import { findOllama, testOllama } from './tailscale.ts';
 import { InputError } from './util.ts';
-import { serveWeb, type WebFiles } from './web.ts';
+import type { WebFiles } from './web.ts';
 
 export const ORIGINS = ['tauri://localhost', 'http://tauri.localhost', 'https://tauri.localhost', 'http://localhost:1420', 'http://127.0.0.1:1420'];
 
@@ -46,6 +46,10 @@ const SETTINGS = {
   'ollama.url': z.string().max(300).refine((v) => v === '' || /^https?:\/\/[^\s/?#]+(\/[^\s?#]*)?$/.test(v), 'Use an address like http://100.101.102.103:11434'),
   'remote.enabled': z.boolean(),
   'remote.port': z.number().int().min(1024).max(65535),
+  // The first-run checklist on the empty chat screen was put away.
+  'checklist.dismissed': z.boolean(),
+  // Look for a newer openbot on GitHub when the app opens.
+  'update.check': z.boolean(),
 } as const;
 
 /** Whether a request came from this PC or from another device on the tailnet. */
@@ -62,6 +66,16 @@ export interface Route {
   open?: boolean;
   /** Only answered on this PC. */
   local?: boolean;
+}
+
+const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/** The page a browser lands on after signing in. `text` must already be escaped. */
+function callbackPage(title: string, text: string, status = 200): Response {
+  return new Response(
+    `<!doctype html><meta charset="utf-8"><title>${escapeHtml(title)}</title><body style="font:16px system-ui;background:#0f1012;color:#f2f3f5;display:grid;place-items:center;height:100vh;margin:0"><div style="max-width:28rem;text-align:center"><h1 style="font-size:1.4rem">${escapeHtml(title)}</h1><p style="color:#9aa0a8">${text}</p></div>`,
+    { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } },
+  );
 }
 
 const json = (data: unknown, status = 200) => Response.json(data, { status });
@@ -207,9 +221,40 @@ export function routes(engine: Engine): Route[] {
   });
 
   add('PATCH', '/chats/:id', async (req, p) => {
-    const b = await body(req, z.object({ title: z.string().max(200).optional(), roleId: z.string().optional(), personaId: z.string().optional(), model: z.string().optional() }));
+    const b = await body(req, z.object({ title: z.string().max(200).optional(), roleId: z.string().optional(), personaId: z.string().optional(), model: z.string().optional(), pinned: z.boolean().optional() }));
     if (!engine.store.chat(p.id!)) throw notFound('That chat');
-    return json(engine.chats.update(p.id!, b));
+    const { pinned, ...rest } = b;
+    if (pinned !== undefined) engine.chats.pin(p.id!, pinned);
+    return json(engine.chats.update(p.id!, rest));
+  });
+
+  add('GET', '/chats/:id/export', (_req, p) => {
+    if (!engine.store.chat(p.id!)) throw notFound('That chat');
+    return json(engine.chats.exportMarkdown(p.id!));
+  });
+
+  // Every chat, searched by what was said in it and by title.
+  add('GET', '/search', (_req, _p, url) => json({ results: engine.store.search(url.searchParams.get('q') ?? '') }));
+
+  /* ---------- comparing models ---------- */
+
+  add('POST', '/compare', async (req) => {
+    const b = await body(req, SendBody.extend({ models: z.array(z.string().min(1)).min(2).max(3), chatId: z.string().optional(), roleId: z.string().optional(), personaId: z.string().optional() }));
+    const { group, chats } = engine.chats.compare(b);
+    return json({ group, chats }, 201);
+  });
+  add('GET', '/compare/:group', (_req, p) => {
+    const chats = engine.chats.comparison(p.group!);
+    if (!chats.length) throw notFound('That comparison');
+    return json({ group: p.group, chats: chats.map((c) => ({ ...c, running: !!engine.chats.running(c.id) })) });
+  });
+  add('POST', '/compare/:group/keep', async (req, p) => {
+    const b = await body(req, z.object({ chatId: z.string(), replace: z.string().optional() }));
+    return json(engine.chats.keep(p.group!, b.chatId, b.replace));
+  });
+  add('DELETE', '/compare/:group', (_req, p) => {
+    engine.chats.discard(p.group!);
+    return json({ ok: true });
   });
 
   add('DELETE', '/chats/:id', (_req, p) => {
@@ -369,12 +414,8 @@ export function routes(engine: Engine): Route[] {
     'GET',
     '/oauth/callback',
     async (_req, _p, url) => {
-      const page = (title: string, text: string, status = 200) =>
-        new Response(
-          `<!doctype html><meta charset="utf-8"><title>${title}</title><body style="font:16px system-ui;background:#0b0c10;color:#eceae4;display:grid;place-items:center;height:100vh;margin:0"><div style="max-width:28rem;text-align:center"><h1 style="font-size:1.4rem">${title}</h1><p style="color:#a7a9b0">${text}</p></div>`,
-          { status, headers: { 'content-type': 'text/html; charset=utf-8' } },
-        );
-      const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+      const page = callbackPage;
+      const esc = escapeHtml;
       const error = url.searchParams.get('error');
       if (error) return page('Not signed in', esc(url.searchParams.get('error_description') ?? error), 400);
       const code = url.searchParams.get('code');
@@ -385,6 +426,74 @@ export function routes(engine: Engine): Route[] {
         return page(`Signed in to ${esc(name)}`, 'You can close this tab and go back to openbot.');
       } catch (e) {
         return page('Not signed in', esc((e as Error).message), 400);
+      }
+    },
+    { open: true },
+  );
+
+  /* ---------- connecting GPT, Claude and OpenRouter ---------- */
+
+  // Tries a key against its service before keeping it, and lists what it unlocks.
+  add('POST', '/providers/:id/check', async (req, p) => {
+    const b = await body(req, z.object({ key: z.string().trim().min(8).max(1000), save: z.boolean().default(true) }));
+    let models: string[];
+    try {
+      models = await engine.gateway.checkKey(p.id!, b.key);
+    } catch (e) {
+      throw new HttpError(400, `That key didn’t work: ${(e as Error).message}`);
+    }
+    if (b.save) engine.persistSecret(engine.config.provider(p.id!)!.key!, b.key);
+    return json({ ok: true, models: models.slice(0, 200) });
+  });
+
+  /* ---------- updates from GitHub ---------- */
+
+  // Only from this PC: updating replaces openbot's files and restarts it.
+  add('GET', '/update', async () => json(await engine.updater.check()), { local: true });
+  add(
+    'POST',
+    '/update/apply',
+    async () => {
+      try {
+        return json(await engine.updater.apply());
+      } catch (e) {
+        throw new HttpError(409, (e as Error).message);
+      }
+    },
+    { local: true },
+  );
+  add(
+    'POST',
+    '/update/restart',
+    () => {
+      engine.updater.restart();
+      return json({ ok: true });
+    },
+    { local: true },
+  );
+
+  // OpenRouter sends the browser back to this PC, so signing in only works here.
+  add(
+    'POST',
+    '/providers/openrouter/sign-in',
+    () => json({ url: engine.openrouter.start(`http://localhost:${engine.port}`).url }),
+    { local: true },
+  );
+
+  add(
+    'GET',
+    '/oauth/openrouter/:state',
+    async (_req, p, url) => {
+      const code = url.searchParams.get('code');
+      if (!code) return callbackPage('Not signed in', 'OpenRouter came back without a code. Try again from openbot.', 400);
+      try {
+        const key = await engine.openrouter.finish(p.state!, code);
+        engine.persistSecret('openrouter', key);
+        engine.emit({ type: 'provider', provider: 'openrouter', connected: true });
+        return callbackPage('Signed in to OpenRouter', 'GPT, Claude and the rest of OpenRouter’s models are now in openbot’s model picker. You can close this tab.');
+      } catch (e) {
+        engine.emit({ type: 'provider', provider: 'openrouter', connected: false, error: (e as Error).message });
+        return callbackPage('Not signed in', escapeHtml((e as Error).message), 400);
       }
     },
     { open: true },
@@ -489,8 +598,6 @@ export interface ServeOptions {
   web?: WebFiles | null;
   /** Where remote access listens instead of this PC's Tailscale address (tests). */
   remoteHostname?: string;
-  /** Also serve the app's pages on this PC, with the API under /api: openbot in a browser, no desktop shell. */
-  pages?: boolean;
 }
 
 export interface HandlerOptions {
@@ -499,8 +606,6 @@ export interface HandlerOptions {
   origins?: string[];
   /** Answering another device on the tailnet: same-origin requests only, and no open or local routes. */
   remote?: boolean;
-  /** Also accept requests from the API's own address (the app's pages served next to it). */
-  sameOrigin?: boolean;
 }
 
 /** Answers one API request. `path` replaces the URL's path (remote access serves the API under /api). */
@@ -531,7 +636,7 @@ export function handler(engine: Engine, o: HandlerOptions, table: Route[] = rout
     let cors: Record<string, string> = {};
     if (origin) {
       // Where the app's pages and the API share one address, a browser's request carries the page's own origin.
-      const same = (o.remote || o.sameOrigin) && sameHost(origin, url);
+      const same = o.remote && sameHost(origin, url);
       const listed = !o.remote && origins.includes(origin);
       if (!same && !listed) return new Response('Origin not allowed', { status: 403 });
       if (listed) cors = { 'access-control-allow-origin': origin, vary: 'origin' };
@@ -564,17 +669,8 @@ export function handler(engine: Engine, o: HandlerOptions, table: Route[] = rout
 /** Serves the API on this PC, and sets up remote access (engine.remote) to serve it over Tailscale when switched on. */
 export function serve(engine: Engine, o: ServeOptions) {
   const table = routes(engine);
-  const local = handler(engine, { ...o, sameOrigin: o.pages }, table);
+  const local = handler(engine, o, table);
   const overTailnet = handler(engine, { token: () => engine.secrets.get(KEY_SECRET), remote: true }, table);
   engine.remote = new RemoteControl({ engine, api: (req, path) => overTailnet(req, path), web: o.web ?? null, hostname: o.remoteHostname });
-  const withPages = async (req: Request) => {
-    const url = new URL(req.url);
-    if (url.pathname === '/api' || url.pathname.startsWith('/api/')) return local(req, url.pathname.slice(4) || '/');
-    // The OAuth sign-in comes back to the API's own address.
-    if (url.pathname === '/oauth/callback') return local(req);
-    if (!['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)) return new Response('Open openbot at http://127.0.0.1', { status: 421 });
-    if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
-    return serveWeb(o.web ?? null, url.pathname);
-  };
-  return Bun.serve({ port: o.port, hostname: o.hostname ?? '127.0.0.1', idleTimeout: 0, fetch: o.pages ? withPages : (req) => local(req) });
+  return Bun.serve({ port: o.port, hostname: o.hostname ?? '127.0.0.1', idleTimeout: 0, fetch: (req) => local(req) });
 }

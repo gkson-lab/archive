@@ -23,7 +23,7 @@ const GEARS = ['antenna', 'headset', 'hardhat', 'monocle', 'beret', 'partyhat', 
 const GEAR_NAMES: Record<string, string> = { antenna: 'Antenna', headset: 'Headset', hardhat: 'Hard hat', monocle: 'Monocle', beret: 'Beret', partyhat: 'Party hat', gradcap: 'Grad cap', crown: 'Crown', prototype: 'Prototype' };
 
 const PRESETS: Look[] = [
-  { body: '#16181d', eyes: '#8199ff', accent: '#4466ff', finish: 'gloss', gear: 'antenna' },
+  { body: '#1b1e22', eyes: '#47c7fc', accent: '#ff8000', finish: 'gloss', gear: 'antenna' },
   { body: '#141b33', eyes: '#ffb547', accent: '#ffb547', finish: 'glitter', gear: 'headset' },
   { body: '#eef0ea', eyes: '#2c5cff', accent: '#ff6a2c', finish: 'porcelain', gear: 'hardhat' },
   { body: '#c9ccd2', eyes: '#3fd7ff', accent: '#e8c46a', finish: 'chrome', gear: 'monocle' },

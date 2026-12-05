@@ -4,12 +4,12 @@
 import { memo, useEffect, useRef, useState, type Ref } from 'react';
 import { api, fileUrl } from '../lib/api.ts';
 import { bytes, codeSpans, count, cx, domain, modelLabel, seconds, tense } from '../lib/format.ts';
-import { fail, roleById, toast, useApp } from '../lib/store.ts';
+import { fail, roleById, setState, toast, useApp } from '../lib/store.ts';
 import { openUrl } from '../lib/tauri.ts';
 import type { Approval, Message, Source } from '../lib/types.ts';
 import type { Item, TurnView } from '../lib/turns.ts';
 import { BotFace } from './BotFace.tsx';
-import { OPENBOT_LOOK } from './Sidebar.tsx';
+import { OPENBOT_LOOK } from '../lib/look.ts';
 import { Glyph } from './icons.tsx';
 import { Markdown } from './Markdown.tsx';
 import { Button, IconButton, Spinner, useCopy } from './ui.tsx';
@@ -141,7 +141,7 @@ function StepLine({ it, turnAgent }: { it: Extract<Item, { kind: 'step' }>; turn
   );
 }
 
-function WorkItem({ it, turnAgent, running }: { it: Item; turnAgent: string | null; running: boolean }) {
+export function WorkItem({ it, turnAgent, running }: { it: Item; turnAgent: string | null; running: boolean }) {
   if (it.kind === 'thought') return <Thought it={it} />;
   if (it.kind === 'step') return <StepLine it={it} turnAgent={turnAgent} />;
   if (it.kind === 'text')
@@ -242,21 +242,31 @@ function ApprovalCard({ a }: { a: Approval }) {
   );
 }
 
-/** The pages an answer cites, as the website's small cards: number and site in the accent, then the title. */
+/** The pages an answer cites: one line of sites here; the side panel lists them in full. */
 function Sources({ sources }: { sources: Source[] }) {
+  const sites = [...new Set(sources.map((s) => domain(s.url)))];
   return (
-    <ul className="mb-5 flex flex-wrap gap-2.5" aria-label="Sources">
-      {sources.map((s) => (
-        <li key={s.n}>
-          <button type="button" onClick={() => void openUrl(s.url)} className="grid max-w-[240px] gap-0.5 rounded-[14px] bg-surface-2 px-3.5 py-2.5 text-left transition-colors hover:bg-raised hover:shadow-[inset_0_0_0_1px_var(--line-2)]" title={s.url}>
-            <span className="truncate font-mono text-[11px] text-accent-text">
-              [{s.n}] {domain(s.url)}
-            </span>
-            <span className="line-clamp-2 text-[13px] leading-snug">{s.title || domain(s.url)}</span>
-          </button>
-        </li>
-      ))}
-    </ul>
+    <button
+      type="button"
+      onClick={() => setState({ panel: 'sources' })}
+      className="mb-5 flex max-w-full items-center gap-2 rounded-[10px] px-3 py-2 text-left text-[13px] text-muted shadow-[inset_0_0_0_1px_var(--line)] transition-colors hover:text-ink hover:shadow-[inset_0_0_0_1px_var(--line-2)]"
+    >
+      <Glyph name="globe" size={14} className="shrink-0 text-sky" />
+      <span className="shrink-0 font-medium text-ink">{count(sources.length, 'source')}</span>
+      <span className="min-w-0 truncate">{sites.slice(0, 4).join(' · ')}{sites.length > 4 ? ` · ${sites.length - 4} more` : ''}</span>
+    </button>
+  );
+}
+
+/** One source as a row in the side panel: number and site, then the title. */
+export function SourceRow({ s }: { s: Source }) {
+  return (
+    <button type="button" onClick={() => void openUrl(s.url)} className="grid w-full gap-0.5 rounded-[10px] px-3 py-2 text-left transition-colors hover:bg-surface-2" title={s.url}>
+      <span className="truncate font-mono text-[11px] text-sky">
+        [{s.n}] {domain(s.url)}
+      </span>
+      <span className="line-clamp-2 text-[13px] leading-snug text-ink">{s.title || domain(s.url)}</span>
+    </button>
   );
 }
 

@@ -124,8 +124,8 @@ const FINISHES: [Finish, string][] = [
   ['disco', 'Disco'],
   ['gold', 'Gold'],
 ];
-const BODIES = ['#16181d', '#eef0ea', '#c9ccd2', '#2c5cff', '#ff6a2c', '#ff4fae', '#2f6b4c', '#7b3fe4', '#d4a843', '#141b33'];
-const EYES = ['#8199ff', '#3fd7ff', '#ffb547', '#ff8a7a', '#ffffff', '#ffe27a', '#b98cff', '#ff2a2a'];
+const BODIES = ['#ff8000', '#050505', '#ffffff', '#c9ccd2', '#2c5cff', '#ff6a2c', '#ff4fae', '#2f6b4c', '#7b3fe4', '#d4a843'];
+const EYES = ['#ff8a1f', '#3fd7ff', '#ffb547', '#ff8a7a', '#ffffff', '#ffe27a', '#b98cff', '#ff2a2a'];
 const PERSONAS = ['Default', 'Fun', 'Tutor', 'Concise'];
 const MODEL_IDS: Record<string, string> = {
   'Qwen3 4B': 'qwen3:4b-instruct',
@@ -166,7 +166,7 @@ export function builder(stage: Stage, reduced: boolean) {
     permissions: { ...a.permissions },
   });
   let d: Draft = fromAgent(AGENTS[2]!);
-  d.look = { body: '#2c5cff', eyes: '#ffffff', accent: '#ffffff', finish: 'gloss', gear: 'antenna' };
+  d.look = { body: '#ffffff', eyes: '#ff8a1f', accent: '#000000', finish: 'gloss', gear: 'antenna' };
 
   const chips = (group: string, items: [string, string][], current: () => string, set: (v: string) => void) => {
     const box = $(`[data-group="${group}"]`, form);
@@ -476,7 +476,7 @@ const PERSONA_LOOK: Record<string, Look> = {
   Default: MASCOT.look,
   Fun: AGENTS.find((a) => a.id === 'fun')!.look,
   Tutor: AGENTS.find((a) => a.id === 'tutor')!.look,
-  Concise: { body: '#e9ebe4', eyes: '#111311', accent: '#111311', finish: 'porcelain', gear: 'antenna' },
+  Concise: { body: '#ffffff', eyes: '#000000', accent: '#000000', finish: 'porcelain', gear: 'antenna' },
 };
 const PERSONA_ANSWER: Record<string, string> = {
   Default: 'If you build tools, servers or anything where speed and safety matter, yes. Expect a hard first month while the borrow checker teaches you how memory works. Start with the Rust Book and a small command-line tool.',

@@ -1,4 +1,6 @@
 import './styles.css';
+import './play.css';
+import './blueprint.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
@@ -8,6 +10,8 @@ import { byId, MASCOT, SECRET, type Agent } from './agents';
 import { $, $$, cursor, magnetic, marquees, nav, refreshCursor, scrubWords, splits, toast } from './ui';
 import { builder, connectors, gpuFit, hall, memory, personas, think } from './sections';
 import { renderAgent } from './agentView';
+import { keyboard, phone, playground, sitePalette, switchboard } from './play';
+import { blueprint } from './blueprint';
 
 document.documentElement.classList.remove('no-js');
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -56,7 +60,26 @@ think(reduced);
 personas(stage, reduced);
 gpuFit();
 connectors();
+const play = playground(stage, reduced);
+switchboard(reduced);
+phone(reduced);
+keyboard(reduced);
 stage.scan();
+const goTo = (sel: string) => {
+  if (view === 'agent') {
+    history.pushState(null, '', sel);
+    void transition(() => showHome(sel));
+  } else scrollToEl(document.querySelector(sel));
+};
+const palette = sitePalette(goTo, [
+  { label: 'Ask the playground about Rust', hint: 'Try it', run: () => (goTo('#try'), setTimeout(() => play.ask('Should I learn Rust?'), 900)) },
+  { label: 'Shuffle a new agent', hint: 'Build one', run: () => (goTo('#build'), setTimeout(() => $<HTMLButtonElement>('[data-shuffle]').click(), 900)) },
+  { label: 'Run Coder’s task', hint: 'Permissions', run: () => (goTo('#permissions'), setTimeout(() => $<HTMLButtonElement>('[data-board-run]').click(), 900)) },
+  { label: 'Download openbot', hint: 'Get it', run: () => goTo('#download') },
+  { label: 'Open the GitHub repository', hint: 'Source', run: () => void open('https://github.com/gkson-lab/openbot', '_blank', 'noopener') },
+]);
+$('[data-palette]').addEventListener('click', () => palette.open());
+blueprint({ reduced, pause: () => lenis?.stop(), resume: () => lenis?.start() });
 
 // ---------- hero ----------
 const heroBot = $('.hero-bot');

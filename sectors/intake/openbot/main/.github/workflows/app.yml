@@ -1,0 +1,157 @@
+# The engine and the desktop app.
+#
+# - check: the engine's tests and type check, and the app's type check and build.
+# - shell: the desktop shell (Rust) compiles on Windows, macOS and Linux.
+# - installers: builds the installers. A pushed tag like v0.1.0 drafts a release with them attached; running the
+#   workflow by hand (Actions, App, Run workflow) keeps them as downloadable artifacts of the run.
+#
+# The installers aren't code-signed yet, so Windows SmartScreen and macOS Gatekeeper warn before the first open.
+name: App
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+    paths: ['app/**', 'engine/**', 'config/**', 'scripts/**', '.github/workflows/app.yml']
+  pull_request:
+    paths: ['app/**', 'engine/**', 'config/**', 'scripts/**', '.github/workflows/app.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Engine tests and type check
+        working-directory: engine
+        run: |
+          bun install --frozen-lockfile
+          bun test
+          bun run typecheck
+      - name: App type check and build
+        working-directory: app
+        run: |
+          npm ci
+          npm run build
+
+  shell:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Linux libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libdbus-1-dev patchelf
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: app/src-tauri -> target
+      - name: App pages (the shell embeds them)
+        working-directory: app
+        run: |
+          npm ci
+          npm run build
+      - name: Stand-in engine (the real one is built for the installers)
+        shell: bash
+        run: |
+          triple=$(rustc -vV | sed -n 's/^host: //p')
+          ext=$([ "$RUNNER_OS" = Windows ] && echo .exe || true)
+          mkdir -p app/src-tauri/binaries
+          touch "app/src-tauri/binaries/openbot-engine-$triple$ext"
+      - name: Compile the shell
+        working-directory: app/src-tauri
+        run: cargo check --locked
+
+  installers:
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    needs: [check, shell]
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+          - os: macos-latest
+            target: aarch64-apple-darwin
+          - os: macos-latest
+            target: x86_64-apple-darwin
+          - os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Linux libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libdbus-1-dev patchelf
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: app/src-tauri -> target
+          key: ${{ matrix.target }}
+      - name: Packages
+        run: |
+          cd engine && bun install --frozen-lockfile
+          cd ../app && npm ci
+      # tauri build runs the app build and then the engine build (beforeBuildCommand); the engine is compiled with
+      # Bun for the same target.
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: app
+          args: --target ${{ matrix.target }}
+          tagName: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
+          releaseName: ${{ startsWith(github.ref, 'refs/tags/v') && format('openbot {0}', github.ref_name) || '' }}
+          releaseBody: Installers for Windows, macOS and Linux. They aren't code-signed yet, so the system warns before the first open.
+          releaseDraft: true
+          prerelease: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openbot-${{ matrix.target }}
+          path: |
+            app/src-tauri/target/${{ matrix.target }}/release/bundle/**/*.msi
+            app/src-tauri/target/${{ matrix.target }}/release/bundle/**/*.exe
+            app/src-tauri/target/${{ matrix.target }}/release/bundle/**/*.dmg
+            app/src-tauri/target/${{ matrix.target }}/release/bundle/**/*.deb
+            app/src-tauri/target/${{ matrix.target }}/release/bundle/**/*.rpm
+            app/src-tauri/target/${{ matrix.target }}/release/bundle/**/*.AppImage
+          if-no-files-found: error

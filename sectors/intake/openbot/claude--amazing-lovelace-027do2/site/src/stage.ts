@@ -93,7 +93,7 @@ export class Stage {
     key.position.set(3, 4, 6);
     const rim = new THREE.DirectionalLight(l.eyes, 1.6);
     rim.position.set(-5, 3, -4);
-    const fill = new THREE.DirectionalLight('#a9b8ff', 0.5);
+    const fill = new THREE.DirectionalLight('#ffd2a6', 0.5);
     fill.position.set(-4, -2, 5);
     scene.add(key, rim, fill, bot.root);
     const camera = new THREE.PerspectiveCamera(24, 1, 0.1, 50);

@@ -1,20 +1,31 @@
-// The app: finds the engine, loads what it knows, then shows the sidebar and the open screen. It follows the engine's
-// own events (downloads, connectors), applies the theme, and listens for a few keys (Ctrl/Cmd+N for a new chat).
+// The app: finds the engine, loads what it knows, then lays out the workspace: the rail, the chat list, the open
+// screen and, beside a chat, the side panel. On a phone the rail and list become a drawer. It follows the engine's own
+// events (downloads, connectors, sign-ins), applies the theme, and handles the keyboard shortcuts (lib/keys.ts).
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ApiError, connect, engineEvents } from './lib/api.ts';
-import { fail, getState, loadAll, openChat, refreshConnectors, refreshHealth, refreshModels, saveSetting, setState, toast, useApp } from './lib/store.ts';
+import { fail, getState, loadAll, refreshConnectors, refreshHealth, refreshModels, saveSetting, setState, toast, useApp } from './lib/store.ts';
 import { inTauri, onEngine, openUrl, restartEngine, saveKey, webMode } from './lib/tauri.ts';
 import type { Pull } from './lib/types.ts';
 import { BotFace } from './components/BotFace.tsx';
-import { isMac, OPENBOT_LOOK, Sidebar } from './components/Sidebar.tsx';
+import { ChatList } from './components/ChatList.tsx';
+import { ConnectSheet } from './components/ConnectSheet.tsx';
+import { Palette } from './components/Palette.tsx';
+import { UpdateDialog, useUpdateCheck } from './components/UpdateDialog.tsx';
+import { Rail } from './components/Rail.tsx';
+import { ShortcutsSheet } from './components/ShortcutsSheet.tsx';
+import { SidePanel } from './components/SidePanel.tsx';
+import { escapeIsFree, match } from './lib/keys.ts';
+import { OPENBOT_LOOK, useNarrow } from './lib/look.ts';
 import { TailnetDots } from './components/Tailnet.tsx';
 import { Glyph } from './components/icons.tsx';
 import { Button, ConfirmDialog, inputCls, Spinner, Toasts } from './components/ui.tsx';
 import { AgentsView } from './views/AgentsView.tsx';
 import { ChatView } from './views/ChatView.tsx';
+import { CompareView } from './views/CompareView.tsx';
 import { ConnectorsView } from './views/ConnectorsView.tsx';
 import { MemoryView } from './views/MemoryView.tsx';
 import { ModelsView } from './views/ModelsView.tsx';
+import { RemoteView } from './views/RemoteView.tsx';
 import { SettingsView } from './views/SettingsView.tsx';
 
 const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
@@ -46,9 +57,12 @@ function useKeys() {
   useEffect(() => {
     let at = 0;
     const on = (e: KeyboardEvent) => {
-      if ((isMac ? e.metaKey : e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'n') {
+      const s = match(e);
+      const typing = e.target instanceof HTMLElement && !!e.target.closest('input, textarea, select, [contenteditable="true"]');
+      if (s && getState().engine === 'ready' && (s.inFields || !typing) && (s.id !== 'stop' || escapeIsFree())) {
+        if (s.id === 'stop' && !getState().turns.at(-1)?.running) return;
         e.preventDefault();
-        openChat(null);
+        s.run();
         return;
       }
       // The old code from the arcade unlocks the Prototype look, here as on the website.
@@ -72,7 +86,7 @@ function Splash({ error, onRetry }: { error: string | null; onRetry: () => void 
         <BotFace look={OPENBOT_LOOK} size={72} />
         {error ? (
           <>
-            <p className="display text-[44px]">openbot couldn’t start</p>
+            <p className="title text-[28px]">openbot couldn’t start</p>
             <p className="text-[14px] leading-relaxed text-muted">{error}</p>
             <Button kind="primary" onClick={onRetry}>
               Try again
@@ -95,12 +109,12 @@ function Pairing({ onDone }: { onDone: () => void }) {
   return (
     <div className="grid h-screen place-items-center bg-bg px-6 text-ink">
       <div className="flex w-full max-w-[460px] flex-col items-center gap-5 text-center">
-        <TailnetDots size={44} className="text-accent-text" />
-        <h1 className="display text-[clamp(44px,9vw,64px)]">{local ? 'Start openbot again' : 'Pair this device'}</h1>
+        <TailnetDots size={44} className="text-sky" />
+        <h1 className="title text-[32px]">{local ? 'Start openbot again' : 'Pair this device'}</h1>
         <p className="text-[15px] leading-relaxed text-muted">
           {local
             ? 'This page needs the key openbot opens it with. Close it and start openbot with its start file; a fresh page opens.'
-            : 'On the PC running openbot, open Settings, “Use openbot from your other devices”, and scan the code with this device’s camera. Or paste the access key here.'}
+            : 'On the PC running openbot, open “Phone & other PCs” in the rail, and scan the code with this device’s camera. Or paste the access key here.'}
         </p>
         {!local && (
           <form
@@ -188,7 +202,13 @@ export function App() {
           else if (p.error !== 'Cancelled.') toast(`${p.name} didn’t download: ${p.error}`, 'error');
         }
       } else if (e.type === 'connector') void refreshConnectors().catch(() => {});
-      else if (e.type === 'connector_sign_in' && typeof e.url === 'string') {
+      else if (e.type === 'provider') {
+        void refreshModels().catch(() => {});
+        if (e.connected) {
+          setState({ connect: null });
+          toast('Signed in to OpenRouter. Its models are in the model picker.');
+        } else toast(`OpenRouter sign-in didn’t finish: ${e.error ?? 'unknown error'}`, 'error');
+      } else if (e.type === 'connector_sign_in' && typeof e.url === 'string') {
         const url = e.url;
         toast('A connector wants you to sign in.', 'info', { label: 'Sign in', run: () => void openUrl(url) });
       }
@@ -210,6 +230,7 @@ export function App() {
 
   useLook(loaded);
   useKeys();
+  useUpdateCheck();
 
   if (pair) return <Pairing onDone={() => void start()} />;
   if (!loaded) return <Splash error={error} onRetry={() => void start()} />;
@@ -223,20 +244,59 @@ export function App() {
     }
   };
 
+  return <Workspace lost={engine === 'lost'} onRestart={() => void restart()} view={view} />;
+}
+
+function Workspace({ lost, onRestart, view }: { lost: boolean; onRestart: () => void; view: string }) {
+  const list = useApp((s) => s.list);
+  const drawer = useApp((s) => s.drawer);
+  const narrow = useNarrow();
+  const sheet = useRef<HTMLDivElement>(null);
+  // The drawer: focus moves into it and Escape closes it.
+  useEffect(() => {
+    if (!narrow || !drawer) return;
+    sheet.current?.querySelector<HTMLElement>('button')?.focus();
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && setState({ drawer: false });
+    document.addEventListener('keydown', key);
+    return () => document.removeEventListener('keydown', key);
+  }, [drawer, narrow]);
+
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-bg text-ink">
-      {engine === 'lost' && <LostBanner onRestart={() => void restart()} />}
+      {lost && <LostBanner onRestart={onRestart} />}
       <div className="flex min-h-0 flex-1">
-        <Sidebar />
+        {!narrow && <Rail />}
+        {!narrow && list && <ChatList />}
         <main className="relative min-w-0 flex-1">
+          {narrow && view !== 'chat' && (
+            <button type="button" onClick={() => setState({ drawer: true })} aria-label="Open the menu" className="fixed left-3 top-3 z-30 grid size-11 place-items-center rounded-full bg-surface shadow-float">
+              <Glyph name="menu" size={18} />
+            </button>
+          )}
           {view === 'chat' && <ChatView />}
+          {view === 'compare' && <CompareView />}
           {view === 'agents' && <AgentsView />}
           {view === 'memory' && <MemoryView />}
           {view === 'connectors' && <ConnectorsView />}
           {view === 'models' && <ModelsView />}
+          {view === 'remote' && <RemoteView />}
           {view === 'settings' && <SettingsView />}
         </main>
+        {view === 'chat' && <SidePanel />}
       </div>
+      {narrow && drawer && (
+        <>
+          <button type="button" aria-label="Close the menu" tabIndex={-1} className="fixed inset-0 z-40 bg-black/55" onClick={() => setState({ drawer: false })} />
+          <div ref={sheet} role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-y-0 left-0 z-50 flex max-w-[92vw] shadow-float">
+            <Rail />
+            <ChatList className="w-[min(280px,calc(92vw-56px))]" />
+          </div>
+        </>
+      )}
+      <Palette />
+      <ShortcutsSheet />
+      <ConnectSheet />
+      <UpdateDialog />
       <Toasts />
       <ConfirmDialog />
     </div>

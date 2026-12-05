@@ -44,6 +44,8 @@ export interface Chat {
   system: string;
   created_at: string;
   updated_at: string;
+  pinned?: number;
+  compare?: string | null;
   running?: boolean;
 }
 
@@ -272,9 +274,23 @@ export interface Settings {
   'ollama.url': string | null;
   'remote.enabled': boolean | null;
   'remote.port': number | null;
+  'checklist.dismissed': boolean | null;
+  'update.check': boolean | null;
 }
 
 export interface EngineEvent {
   type: string;
   [k: string]: any;
+}
+
+/** GET /update: whether a newer openbot is on GitHub. */
+export interface UpdateCheck {
+  mode: 'git' | 'download' | 'installer';
+  available: boolean;
+  current: string;
+  latest: string | null;
+  behind: number;
+  changes: string[];
+  url: string;
+  error?: string;
 }

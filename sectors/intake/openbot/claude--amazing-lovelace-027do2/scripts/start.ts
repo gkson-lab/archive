@@ -1,15 +1,20 @@
-// One-click start, run by start.bat (Windows), start.command (Mac) and start.sh (Linux).
+// One-click start from the source code, run by start.bat (Windows), start.command (Mac) and start.sh (Linux). It opens
+// the openbot desktop app, in its own window.
 //
-//   1. Installs the engine's and the app's packages the first time, and again when they change. Bun is all it needs.
-//   2. Builds the app's pages when they're missing or older than their source.
+//   1. Installs the engine's and the app's packages the first time, and again when they change.
+//   2. Builds the desktop app when it's missing or older than its source: the app's pages, the engine beside it, and
+//      the window around them (Rust). The first build takes several minutes; later starts skip it.
 //   3. Starts Ollama if it's installed but not running, or says where to get it.
-//   4. Starts openbot and opens it in the browser at http://127.0.0.1:4747.
+//   4. Opens openbot.
 //
-// Arguments go on to the engine, for example `./start.sh --port 4800`.
+// After openbot updated itself from GitHub (engine/src/update.ts), it starts this script again and quits. A flag
+// file says so: the script waits a moment for the old window to close, then reinstalls and rebuilds everything.
+//
+// The installers (Releases on GitHub) need none of this.
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dir, '..');
 const engineDir = join(root, 'engine');
@@ -36,12 +41,22 @@ function newest(path: string): number {
   return m;
 }
 
-// Bun 1.3 brought the keychain access (Bun.secrets) that browser mode keeps keys with.
+// The engine is compiled with Bun 1.3 or newer.
 if (Bun.semver.order(Bun.version, '1.3.0') < 0) {
   say(`Bun ${Bun.version} is too old for openbot. Updating it...`);
   run(['upgrade'], root, 'Updating Bun');
   const again = spawnSync(bun, [import.meta.path, ...process.argv.slice(2)], { stdio: 'inherit' });
   process.exit(again.status ?? 1);
+}
+
+// Just updated: let the old app finish quitting (on Windows its files stay locked until then), and redo every step.
+const updatedFlag = join(root, '.openbot-updated');
+const justUpdated = existsSync(updatedFlag);
+if (justUpdated) {
+  say('openbot was updated. Rebuilding it; this takes a few minutes.');
+  rmSync(updatedFlag, { force: true });
+  await Bun.sleep(2500);
+  for (const dir of [engineDir, appDir]) rmSync(join(dir, 'node_modules', '.openbot-installed'), { force: true });
 }
 
 /** Installs a folder's packages when they're missing or its package.json or lockfile changed since. */
@@ -58,12 +73,71 @@ packages(engineDir, "the engine's", []);
 // The app keeps an npm lockfile; --no-save reads it without writing a second one.
 packages(appDir, "the app's", ['--no-save']);
 
-const sources = ['src', 'public', 'index.html', 'vite.config.ts', 'package.json'].map((p) => newest(join(appDir, p)));
-const built = newest(join(appDir, 'dist', 'index.html'));
-if (!built || Math.max(...sources) > built) {
-  say(built ? 'the app changed; rebuilding its pages...' : 'building the app pages (only the first time)...');
+/* ---------- the desktop app ---------- */
+
+const tauriDir = join(appDir, 'src-tauri');
+const exe = process.platform === 'win32' ? '.exe' : '';
+const app = join(tauriDir, 'target', 'release', `openbot${exe}`);
+
+/** Cargo, Rust's build tool: on the PATH, or where rustup puts it. */
+function cargo(): string | null {
+  return Bun.which('cargo') ?? [join(homedir(), '.cargo', 'bin', `cargo${exe}`)].find((p) => existsSync(p)) ?? null;
+}
+
+/** Installs Rust with rustup, after asking. */
+async function installRust(): Promise<string | null> {
+  say('Building the desktop app needs Rust, which isn\'t installed. It installs to your user folder with rustup (https://rustup.rs).');
+  if (process.platform === 'win32') say('On Windows, rustup also offers to install the Visual Studio C++ build tools Rust needs. Say yes to that.');
+  const answer = prompt('openbot: Install Rust now? [y/N]')?.trim().toLowerCase();
+  if (answer !== 'y' && answer !== 'yes') return null;
+  if (process.platform === 'win32') {
+    const setup = join(process.env.TEMP ?? homedir(), 'rustup-init.exe');
+    const res = await fetch('https://win.rustup.rs/x86_64');
+    if (!res.ok) return null;
+    await Bun.write(setup, res);
+    spawnSync(setup, ['-y', '--profile', 'minimal'], { stdio: 'inherit' });
+  } else {
+    spawnSync('sh', ['-c', "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal"], { stdio: 'inherit' });
+  }
+  return cargo();
+}
+
+/** On Linux the window needs WebKitGTK and a few libraries, from the system's package manager. */
+function linuxLibrariesMissing(): boolean {
+  if (process.platform !== 'linux') return false;
+  const r = spawnSync('pkg-config', ['--exists', 'webkit2gtk-4.1', 'javascriptcoregtk-4.1', 'libsoup-3.0', 'librsvg-2.0'], { stdio: 'ignore' });
+  return r.status !== 0;
+}
+
+const sources = Math.max(
+  ...['src', 'public', 'index.html', 'vite.config.ts', 'package.json'].map((p) => newest(join(appDir, p))),
+  ...['src', 'Cargo.toml', 'Cargo.lock', 'tauri.conf.json', 'capabilities', 'icons', 'build.rs'].map((p) => newest(join(tauriDir, p))),
+  newest(join(engineDir, 'src')),
+  newest(join(engineDir, 'package.json')),
+);
+const built = newest(app);
+if (!built || sources > built || justUpdated) {
+  say(built ? 'openbot changed; rebuilding the desktop app...' : 'building the desktop app. The first time takes several minutes; later starts are quick.');
+  if (linuxLibrariesMissing()) {
+    say('The desktop app needs some system libraries first. Install them, then start openbot again:');
+    console.log('\n  sudo apt install libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libssl-dev build-essential pkg-config\n');
+    say('(Fedora: sudo dnf install webkit2gtk4.1-devel librsvg2-devel openssl-devel; Arch: sudo pacman -S webkit2gtk-4.1 librsvg base-devel)');
+    process.exit(1);
+  }
+  const rust = cargo() ?? (await installRust());
+  if (!rust) {
+    say('Rust is needed to build openbot from source. Or install openbot instead: https://github.com/gkson-lab/openbot/releases');
+    process.exit(1);
+  }
   // --bun runs the build tools on Bun, so Node doesn't have to be installed.
   run(['--bun', 'run', 'build:web'], appDir, 'Building the app pages');
+  run(['scripts/sidecar.ts'], engineDir, 'Building the engine');
+  // Cargo builds the window and packs the pages into it (custom-protocol), with the engine copied beside it.
+  const r = spawnSync(rust, ['build', '--release', '--features', 'tauri/custom-protocol'], { cwd: tauriDir, stdio: 'inherit' });
+  if (r.status !== 0 || !existsSync(app)) {
+    console.error("\nopenbot: Building the desktop app didn't work. The reason is above; fix it and start openbot again.");
+    process.exit(1);
+  }
 }
 
 /* ---------- Ollama ---------- */
@@ -129,8 +203,10 @@ if (!(await ollamaUp())) {
 
 /* ---------- openbot ---------- */
 
-// Browser mode: the engine serves the app's pages itself and opens them. It runs until this window closes.
-if (!process.argv.includes('--open')) process.argv.push('--open');
-// With no desktop app on the other end of standard input, the engine shouldn't stop when that input closes.
-process.env.OPENBOT_KEEP_ALIVE = '1';
-await import('../engine/src/main.ts');
+say('opening openbot.');
+const child = spawn(app, process.argv.slice(2), { cwd: dirname(app), stdio: 'ignore', detached: true, windowsHide: false });
+child.on('error', (e) => {
+  console.error(`openbot: couldn't open the app: ${e.message}`);
+  process.exit(1);
+});
+child.unref();

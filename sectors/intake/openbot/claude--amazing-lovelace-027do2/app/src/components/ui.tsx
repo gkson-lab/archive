@@ -1,6 +1,6 @@
 // openbot's small building blocks, in the website's language: pill buttons whose fill wipes up on hover, chips with
 // a hairline, a segmented switch with a sliding thumb, underlined fields, hairline rows instead of boxed cards, mono
-// labels and condensed display titles. The accent marks the one main action on a screen; permission colors appear
+// labels and plain semibold titles. The accent marks the one main action on a screen; permission colors appear
 // only on permission switches. See DESIGN.md.
 import { forwardRef, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
@@ -317,18 +317,18 @@ export function ConfirmDialog() {
 
 /* ---------- screens ---------- */
 
-/** A screen: a mono line of real facts, a condensed display title, one line of what it is for, then its sections. */
+/** A screen: a mono line of real facts, a title, one line of what it is for, then its sections. */
 export function Screen({ title, meta, sub, actions, children, width = 940 }: { title: string; meta?: ReactNode; sub?: ReactNode; actions?: ReactNode; children: ReactNode; width?: number }) {
   return (
     <div className="h-full overflow-y-auto">
-      <div className="mx-auto px-5 pb-24 pt-16 sm:px-10 sm:pt-12" style={{ maxWidth: width }}>
-        <header className="mb-12">
+      <div className="mx-auto px-5 pb-24 pt-16 sm:px-10 sm:pt-10" style={{ maxWidth: width }}>
+        <header className="mb-10">
           {meta && <p className="label mb-4">{meta}</p>}
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-5">
-            <h1 className="display text-[clamp(46px,6.4vw,76px)]">{title}</h1>
+            <h1 className="title text-[32px]">{title}</h1>
             {actions && <div className="flex flex-wrap gap-2 sm:pb-1.5">{actions}</div>}
           </div>
-          {sub && <p className="mt-5 max-w-[600px] text-[16px] leading-relaxed text-muted">{sub}</p>}
+          {sub && <p className="mt-3 max-w-[600px] text-[15px] leading-relaxed text-muted">{sub}</p>}
         </header>
         {children}
       </div>
@@ -338,10 +338,10 @@ export function Screen({ title, meta, sub, actions, children, width = 940 }: { t
 
 export function Section({ title, sub, actions, children, className }: { title: string; sub?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={cx('mb-16', className)}>
+    <section className={cx('mb-14', className)}>
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="title text-[24px]">{title}</h2>
+          <h2 className="title text-[20px]">{title}</h2>
           {sub && <p className="mt-1.5 max-w-[620px] text-[13.5px] leading-relaxed text-muted">{sub}</p>}
         </div>
         {actions && <div className="flex flex-wrap gap-2">{actions}</div>}

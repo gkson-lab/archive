@@ -2,9 +2,11 @@
 
 The open-source AI that lives on your PC.
 
-openbot is a chatbot that runs open models (Qwen3, gpt-oss and others) on your own graphics card through Ollama. It only calls GPT, Claude or other services when you add a key for them. Every agent has a job, its own permissions and its own memory, and all of them share one memory.
+openbot is a desktop chatbot that runs open models (Qwen3, gpt-oss and others) on your own graphics card through Ollama. It only calls GPT, Claude or other services when you connect them: sign in with OpenRouter, or add an OpenAI or Anthropic key. Every agent has a job, its own permissions and its own memory, and all of them share one memory.
 
-**Status: early development.** The engine and the app run today: start them with one of the start files below, and openbot opens in your browser. The desktop app (Tauri) builds and runs on Linux. Its Windows and macOS installers are built by CI but haven't been tried on those systems yet.
+**Use it on your phone:** openbot runs on your PC and opens on your phone or laptop over Tailscale. [The guide](guides/tailscale.md) takes about ten minutes; it's also built into the app, under **Phone & other PCs**.
+
+**Status: early development.** openbot is a desktop app (Tauri): the start files below build it and open its window. It builds and runs on Linux. Its Windows and macOS builds come from CI but haven't been tried on those systems yet.
 
 ## Start openbot
 
@@ -18,11 +20,11 @@ The first start does the setup:
 
 - It installs [Bun](https://bun.sh), if it's missing, after asking.
 - It installs openbot's packages.
-- It builds the app's pages.
+- It builds the desktop app. That needs [Rust](https://rustup.rs), which it offers to install, and on Linux a few system libraries, which it names along with the command to install them. The first build takes several minutes.
 
-Later starts skip all of that and open in seconds.
+Later starts skip all of that and open in seconds. The start file builds the app again when its source changes.
 
-Each start then checks for [Ollama](https://ollama.com/download), which runs the local models. If Ollama is installed but not running, the start file starts it. If it isn't installed, it says where to get it. openbot then opens at http://127.0.0.1:4747. Closing the window stops it.
+Each start then checks for [Ollama](https://ollama.com/download), which runs the local models. If Ollama is installed but not running, the start file starts it. If it isn't installed, it says where to get it. Then openbot opens in its own window. Closing the window stops it.
 
 Your chats, memory and settings are kept in your user folder:
 - Windows: `%APPDATA%\openbot`
@@ -31,17 +33,26 @@ Your chats, memory and settings are kept in your user folder:
 
 Keys go in the system keychain.
 
-To pass options to the engine, add them after the start file, for example `./start.sh --port 4800`.
+## Updates
+
+Each time openbot opens, it asks GitHub whether there's a newer openbot. If there is, it shows you what changed and asks whether to update. Your chats, memory, settings and keys aren't touched.
+
+- **A git clone** pulls the new commits with git, moving forward only. If you've edited openbot's files yourself, it won't update and tells you why, so nothing of yours is overwritten.
+- **A downloaded copy** (the ZIP from GitHub) downloads the newest source and unpacks it over itself.
+- **An installer build** opens the new release's page so you can download the installer.
+
+After an update, **Restart now** closes openbot and runs the start file again. The start file rebuilds the app in its own window and opens it. Turn the check off, or check by hand, under **Settings → Updates**. "Check for updates" is also in the command palette (Ctrl K).
 
 ## Use it from your phone, or run models on another PC
 
 openbot works over [Tailscale](https://tailscale.com), a private network between your own devices. It can open on your phone or laptop while it runs on your PC, and it can use the graphics card of another PC on your tailnet.
 
-**[Read the Tailscale guide](guides/tailscale.md)** for setup, pairing and safety.
+**[Read the Tailscale guide](guides/tailscale.md)** for setup, pairing and safety. The same guide is in the app, on the **Phone & other PCs** screen, beside the switch and the pairing code.
 
 ## What it does
 
-- **Models.** Local models run through Ollama, with a check of what fits on your graphics card. GPT, Claude, OpenRouter or any OpenAI-compatible server work with your own key.
+- **Models.** Local models run through Ollama, with a check of what fits on your graphics card. For GPT and Claude, sign in with OpenRouter (no key to copy), or add an OpenAI or Anthropic key: openbot opens the page where you make one and checks it before keeping it. OpenAI and Anthropic don't let other apps use a ChatGPT or Claude subscription login, so a key or OpenRouter is the way in.
+- **Workspace.** A command palette (Ctrl K, ⌘ K on a Mac), keyboard shortcuts for everything (Ctrl /), pinned chats, search through every chat's questions and answers, saving a chat as Markdown, and comparing two or three models side by side on the same message.
 - **Agents.** Coder, Planner, Researcher and Writer come built in, and you can make your own. Each one has allow / ask / deny permissions and a private memory, and all of them share one memory.
 - **Modes.** Think and DeepSearch modes, personalities, and image and file attachments.
 - **Connectors.** Connectors use MCP and come from the public MCP registry.
@@ -86,7 +97,7 @@ npm install
 npm run dev
 ```
 
-`npm run build` type-checks the app and writes its pages to `app/dist`. `bun ../engine/src/main.ts --open` serves those pages and opens them, as the start files do.
+`npm run dev` serves the pages at http://localhost:1420 for a browser during development; they talk to an engine started as above (`VITE_ENGINE_URL` and `VITE_ENGINE_TOKEN` point them at another one). `npm run build` type-checks the app and writes its pages to `app/dist`.
 
 **Desktop app**, from `app/`. It needs [Rust](https://rustup.rs) and, on Linux, the [Tauri system libraries](https://v2.tauri.app/start/prerequisites/). First build the engine it runs beside it:
 

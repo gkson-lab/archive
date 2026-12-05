@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Starts openbot on Linux (and on a Mac, through start.command): installs Bun the first time if it's missing, then
-# runs scripts/start.ts, which sets up the rest and opens openbot in the browser.
-# Usage: ./start.sh            (arguments go to the engine, for example ./start.sh --port 4800)
+# runs scripts/start.ts, which builds the desktop app the first time and opens it in its own window.
+# Usage: ./start.sh
 cd "$(dirname "$0")" || exit 1
 
 pause() {

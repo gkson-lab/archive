@@ -1,7 +1,6 @@
 @echo off
 rem Double-click to start openbot on Windows. It installs Bun the first time if it's missing, then runs
-rem scripts\start.ts, which sets up the rest and opens openbot in the browser. Closing this window stops openbot.
-rem Arguments go to the engine, for example: start.bat --port 4800
+rem scripts\start.ts, which builds the desktop app the first time and opens it in its own window.
 setlocal
 title openbot
 cd /d "%~dp0"

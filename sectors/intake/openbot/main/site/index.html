@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>openbot: the open-source AI that lives on your PC</title>
+    <meta name="description" content="openbot is a free, open-source chatbot that runs Qwen, gpt-oss and other open models on your own PC. Give agents jobs, permissions and their own memory. Connect GPT, Claude and hundreds of services when you choose." />
+    <meta name="theme-color" content="#08090c" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- Loader: the mark draws, a counter runs, then the panel lifts. -->
+    <div class="loader" aria-hidden="true">
+      <div class="loader-mark">
+        <svg viewBox="0 0 120 100" width="120" height="100">
+          <rect class="lm-head" x="6" y="12" width="108" height="80" rx="30" />
+          <rect class="lm-face" x="24" y="28" width="72" height="48" rx="16" />
+          <rect class="lm-eye" x="42" y="40" width="10" height="22" rx="5" />
+          <rect class="lm-eye" x="68" y="40" width="10" height="22" rx="5" />
+        </svg>
+      </div>
+      <div class="loader-count"><span data-count>0</span></div>
+      <div class="loader-word">openbot</div>
+    </div>
+
+    <!-- The page wipe used between views. -->
+    <div class="wipe" aria-hidden="true"><span class="wipe-word">openbot</span></div>
+
+    <!-- Every bot on the page is drawn on this one canvas. -->
+    <canvas class="stage" aria-hidden="true"></canvas>
+
+    <div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
+
+    <header class="nav">
+      <a class="nav-logo" href="#top" data-link aria-label="openbot, back to top">
+        <svg viewBox="0 0 120 100" width="30" height="25" aria-hidden="true"><rect x="6" y="12" width="108" height="80" rx="30" fill="currentColor" /><rect x="24" y="28" width="72" height="48" rx="16" fill="#05060a" /><rect x="42" y="40" width="10" height="22" rx="5" fill="var(--accent-text)" /><rect x="68" y="40" width="10" height="22" rx="5" fill="var(--accent-text)" /></svg>
+        <span>openbot</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#agents" data-link>Agents</a>
+        <a href="#build" data-link>Build one</a>
+        <a href="#models" data-link>Models</a>
+        <a href="#connectors" data-link>Connectors</a>
+      </nav>
+      <a class="btn btn-accent nav-cta" href="#download" data-link data-magnetic><span>Download</span></a>
+      <button class="nav-menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menu</span></button>
+    </header>
+
+    <div class="menu" id="menu" hidden>
+      <nav aria-label="Menu">
+        <a href="#agents" data-link><small>01</small>Agents</a>
+        <a href="#build" data-link><small>02</small>Build one</a>
+        <a href="#models" data-link><small>03</small>Models</a>
+        <a href="#memory" data-link><small>04</small>Memory</a>
+        <a href="#connectors" data-link><small>05</small>Connectors</a>
+        <a href="#download" data-link><small>06</small>Download</a>
+      </nav>
+    </div>
+
+    <main id="main">
+      <!-- 1. Hero -->
+      <section class="hero" id="top" aria-label="openbot">
+        <h1 class="hero-word" aria-label="openbot"><span>o</span><span>p</span><span>e</span><span>n</span><span>b</span><span>o</span><span>t</span></h1>
+        <div class="hero-bot" data-bot="openbot" data-zoom="1" data-greet="none" data-cursor="Say hi"></div>
+        <div class="hero-foot">
+          <p class="hero-lede">The open-source AI<br />that lives on your PC.</p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="#download" data-link data-magnetic><span>Download free</span></a>
+            <a class="btn btn-ghost" href="#agents" data-link data-magnetic><span>Meet the agents</span></a>
+          </div>
+          <p class="hero-scroll"><span>Scroll</span><i></i></p>
+        </div>
+      </section>
+
+      <!-- 2. Marquee -->
+      <div class="marquee marquee-accent" aria-hidden="true">
+        <div class="marquee-track" data-marquee>
+          <span>on your PC</span><b>✦</b><span>open source</span><b>✦</b><span>any model</span><b>✦</b><span>your rules</span><b>✦</b><span>no subscription</span><b>✦</b>
+        </div>
+      </div>
+
+      <!-- 3. Statement, lit word by word as you scroll -->
+      <section class="statement" id="about" aria-label="What openbot is">
+        <p class="label">(01) What it is</p>
+        <p class="statement-text" data-scrub-words>
+          openbot is a chatbot you own. It runs Qwen, gpt-oss and other open models on your own graphics card, gives every agent a job, permissions and a memory of its own, and only calls GPT, Claude or anything else when you say so.
+        </p>
+      </section>
+
+      <!-- 4. On your PC / In the cloud -->
+      <section class="split" id="models" aria-labelledby="models-title">
+        <h2 class="sr" id="models-title">Models</h2>
+        <article class="split-half split-on" tabindex="0">
+          <p class="label">(02) On your PC</p>
+          <h3 class="split-title">On<br />device</h3>
+          <p class="split-lede">Open models run on your graphics card through Ollama. No account, no per-message cost, nothing leaves the machine.</p>
+          <ul class="model-list">
+            <li><b>Qwen3 4B</b><span>2.5 GB</span><em>quick replies</em></li>
+            <li><b>Qwen3 8B</b><span>5.2 GB</span><em>everyday chat</em></li>
+            <li><b>gpt-oss 20B</b><span>13 GB</span><em>reasoning and tools</em></li>
+            <li><b>Qwen3 14B</b><span>9.3 GB</span><em>code</em></li>
+            <li><b>Qwen3 30B</b><span>19 GB</span><em>thinks hard</em></li>
+            <li><b>Gemma 3 12B</b><span>8.1 GB</span><em>reads images</em></li>
+          </ul>
+          <a class="link" href="#fit" data-link>What fits on my card? →</a>
+        </article>
+        <article class="split-half split-off" tabindex="0">
+          <p class="label">(03) When you choose</p>
+          <h3 class="split-title">Off<br />device</h3>
+          <p class="split-lede">Add a key and the cloud joins the model picker. Your key, your bill, switched off until you turn it on.</p>
+          <ul class="model-list">
+            <li><b>GPT</b><span>OpenAI key</span><em>ChatGPT's models</em></li>
+            <li><b>Claude</b><span>Anthropic key</span><em>Opus, Sonnet, Haiku</em></li>
+            <li><b>OpenRouter</b><span>one key</span><em>hundreds of models</em></li>
+            <li><b>Your server</b><span>any URL</span><em>LM Studio, llama.cpp</em></li>
+            <li><b>MCP</b><span>connectors</span><em>GitHub, Notion, Gmail…</em></li>
+          </ul>
+          <a class="link" href="#connectors" data-link>See the connectors →</a>
+        </article>
+      </section>
+
+      <!-- 5. Agent Hall of Fame -->
+      <section class="hall" id="agents" aria-labelledby="hall-title">
+        <div class="section-head">
+          <p class="label">(04) The team</p>
+          <h2 class="h2" id="hall-title" data-split>Agent <em>hall</em> of fame</h2>
+          <p class="section-lede">Every agent is a role: a job, a model, a personality, its own permissions and its own memory. Use these, or build your own.</p>
+        </div>
+        <div class="hall-rail" data-clip>
+          <ol class="hall-track" data-drag></ol>
+        </div>
+        <div class="hall-hint"><span>Drag</span><i></i><span data-hall-count></span></div>
+      </section>
+
+      <!-- 6. Build your agent -->
+      <section class="build paper" id="build" aria-labelledby="build-title">
+        <div class="section-head">
+          <p class="label">(05) Make one</p>
+          <h2 class="h2" id="build-title" data-split>Build your <em>agent</em></h2>
+        </div>
+        <div class="build-grid">
+          <form class="build-form" autocomplete="off" onsubmit="return false">
+            <label class="field"><span>Name</span><input name="name" value="Scout" maxlength="18" /></label>
+            <fieldset class="field"><legend>Job</legend><div class="chips" data-group="job"></div></fieldset>
+            <fieldset class="field"><legend>Gear</legend><div class="chips" data-group="gear"></div></fieldset>
+            <fieldset class="field"><legend>Finish</legend><div class="chips" data-group="finish"></div></fieldset>
+            <fieldset class="field"><legend>Colour</legend><div class="swatches" data-group="body"></div></fieldset>
+            <fieldset class="field"><legend>Eyes</legend><div class="swatches" data-group="eyes"></div></fieldset>
+            <fieldset class="field"><legend>Personality</legend><div class="chips" data-group="persona"></div></fieldset>
+            <fieldset class="field"><legend>Model</legend><div class="chips" data-group="model"></div></fieldset>
+            <fieldset class="field"><legend>Permissions</legend><div class="perms" data-group="perms"></div></fieldset>
+          </form>
+          <div class="build-preview">
+            <div class="build-bot" data-bot="openbot" data-greet="wave" data-zoom="0.92" data-cursor="Wink"></div>
+            <p class="build-name" data-build-name>Scout</p>
+            <p class="build-sub" data-build-sub></p>
+            <div class="build-actions">
+              <button class="btn btn-dark" type="button" data-export data-magnetic><span>Export role.yaml</span></button>
+              <button class="btn btn-ghost-dark" type="button" data-shuffle data-magnetic><span>Shuffle</span></button>
+            </div>
+            <p class="fine">Open the file in openbot (Agents, Import) and your agent joins the team.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Shared memory -->
+      <section class="memory" id="memory" aria-labelledby="memory-title">
+        <div class="memory-pin">
+          <div class="section-head">
+            <p class="label">(06) Memory</p>
+            <h2 class="h2" id="memory-title" data-split>Each one <em>remembers.</em><br />All of them share.</h2>
+            <p class="section-lede">Every agent keeps a private memory of its own. Promote anything to shared memory and the whole team knows it. You can read, edit and delete every line.</p>
+          </div>
+          <div class="memory-orbit">
+            <svg class="memory-lines" viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+            <div class="memory-core" data-bot="core" data-zoom="1.05" data-greet="wink"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Think + DeepSearch -->
+      <section class="think" id="think" aria-labelledby="think-title">
+        <div class="section-head">
+          <p class="label">(07) Modes</p>
+          <h2 class="h2" id="think-title" data-split><em>Think.</em> Then search.</h2>
+          <p class="section-lede">Think shows the model's reasoning as it works. DeepSearch plans the queries, reads the pages and answers with numbered sources.</p>
+        </div>
+        <div class="app-window" aria-label="Example of openbot answering with DeepSearch">
+          <div class="app-bar"><i></i><i></i><i></i><span>openbot · Researcher · Qwen3 8B</span><em>Example</em></div>
+          <div class="app-body">
+            <div class="app-side"><div class="app-side-bot" data-bot="researcher" data-greet="wink"></div><p>Researcher</p><small>DeepSearch on</small></div>
+            <div class="app-chat">
+              <p class="msg-user">Is gpt-oss 20B good at tool calls?</p>
+              <details class="think-block" open>
+                <summary><span class="dot"></span><span data-think-label>Thinking</span></summary>
+                <ol class="think-steps"></ol>
+              </details>
+              <div class="sources"></div>
+              <p class="msg-bot" data-answer></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Personalities -->
+      <section class="persona" id="personalities" aria-labelledby="persona-title">
+        <div class="section-head">
+          <p class="label">(08) Personalities</p>
+          <h2 class="h2" id="persona-title" data-split>Same brain. <em>Different</em> mood.</h2>
+        </div>
+        <div class="persona-grid">
+          <div class="persona-bot" data-bot="openbot" data-greet="wink" data-zoom="0.95"></div>
+          <div class="persona-side">
+            <div class="persona-tabs" role="tablist" aria-label="Personality"></div>
+            <p class="persona-q">“Should I learn Rust?”</p>
+            <p class="persona-a" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. GPU fit -->
+      <section class="fit paper" id="fit" aria-labelledby="fit-title">
+        <div class="section-head">
+          <p class="label">(09) Your PC</p>
+          <h2 class="h2" id="fit-title" data-split>What fits on your <em>card?</em></h2>
+          <p class="section-lede">Arithmetic, not marketing: each model's weights plus its context cache, against your graphics card and then your system memory. Speed comes from memory bandwidth. Expect ±40%.</p>
+        </div>
+        <div class="fit-controls">
+          <label class="field"><span>Graphics card</span><select data-gpu></select></label>
+          <label class="field"><span>System memory</span><select data-ram><option>16</option><option selected>32</option><option>64</option><option>128</option></select></label>
+        </div>
+        <ul class="fit-list" aria-live="polite"></ul>
+      </section>
+
+      <!-- 11. Connectors -->
+      <section class="connectors" id="connectors" aria-labelledby="conn-title">
+        <div class="section-head">
+          <p class="label">(10) Connectors</p>
+          <h2 class="h2" id="conn-title" data-split>Plugs into <em>everything.</em></h2>
+          <p class="section-lede">Connectors speak MCP, the open standard for giving AI tools. openbot's catalog comes from the public MCP registry, so new ones show up without an update. Every connector starts off, and every agent needs your permission to use one.</p>
+        </div>
+        <div class="marquee" aria-hidden="true"><div class="marquee-track" data-marquee data-conn-row="0"></div></div>
+        <div class="marquee marquee-rev" aria-hidden="true"><div class="marquee-track" data-marquee data-conn-row="1"></div></div>
+        <div class="conn-search">
+          <label class="field"><span>Find a service</span><input type="search" placeholder="Try “notion” or “calendar”" data-conn-search /></label>
+          <ul class="conn-results" aria-live="polite"></ul>
+          <p class="fine">A sample. Each service's connector is its own MCP server, official or from the community; the app lists what the registry has today and labels the ones we have tested.</p>
+        </div>
+      </section>
+
+      <!-- 12. Download -->
+      <section class="download" id="download" aria-labelledby="dl-title">
+        <div class="section-head">
+          <p class="label">(11) Get it</p>
+          <h2 class="h2" id="dl-title" data-split>Up and running in <em>three</em> steps</h2>
+        </div>
+        <ol class="steps">
+          <li><b>01</b><h3>Download</h3><p>One installer for Windows, macOS or Linux.</p></li>
+          <li><b>02</b><h3>Pick a model</h3><p>openbot checks your PC and suggests what fits. One click downloads it.</p></li>
+          <li><b>03</b><h3>Say hi</h3><p>Chat, or give an agent a job. Add keys and connectors whenever you like.</p></li>
+        </ol>
+        <div class="dl-buttons">
+          <a class="btn btn-accent btn-xl" href="https://github.com/gkson-lab/openbot/releases" data-magnetic data-os="win"><span>Windows</span></a>
+          <a class="btn btn-ghost btn-xl" href="https://github.com/gkson-lab/openbot/releases" data-magnetic data-os="mac"><span>macOS</span></a>
+          <a class="btn btn-ghost btn-xl" href="https://github.com/gkson-lab/openbot/releases" data-magnetic data-os="linux"><span>Linux</span></a>
+        </div>
+        <p class="fine dl-note">openbot is in early development. Builds appear on the GitHub releases page once they pass their tests. Source: <a class="link" href="https://github.com/gkson-lab/openbot">github.com/gkson-lab/openbot</a></p>
+
+        <div class="faq">
+          <h3 class="faq-title">Questions</h3>
+          <details><summary>Is it really free?</summary><p>Yes. openbot is open source under the MIT license. Local models cost nothing per message. If you add a cloud key, that service bills you directly; openbot never sits in the middle.</p></details>
+          <details><summary>Does it need the internet?</summary><p>Not to chat with a local model. Web search, page reading and cloud connectors go online only when an agent's permissions allow it, and an agent set to “ask” waits for your yes first.</p></details>
+          <details><summary>What PC do I need?</summary><p>Any recent PC runs the small models. A graphics card with 8 GB or more makes them quick, and 16 GB runs gpt-oss 20B comfortably. Try the checker above.</p></details>
+          <details><summary>Where does my data go?</summary><p>Nowhere. Chats and memories live in one file on your PC, and keys sit in your system's keychain. Delete the file and it is all gone.</p></details>
+          <details><summary>What are roles and permissions?</summary><p>A role is an agent's job, model and personality. Each role has its own switches for the web, your files, the shell, each connector and memory: allow, ask or deny. The app checks them before every single action.</p></details>
+        </div>
+      </section>
+    </main>
+
+    <!-- The agent page, shown in place of the home page when you open an agent. -->
+    <main id="agent-view" class="agent-view" hidden aria-live="polite"></main>
+
+    <footer class="footer">
+      <div class="marquee" aria-hidden="true"><div class="marquee-track" data-marquee><span>make it yours</span><b>✦</b><span>make it yours</span><b>✦</b><span>make it yours</span><b>✦</b></div></div>
+      <div class="footer-grid">
+        <div class="footer-bot" data-bot="openbot" data-greet="wave" data-zoom="0.9"></div>
+        <div>
+          <p class="footer-big">Bye for now.</p>
+          <p class="fine">A GK Labs project from Austin, TX. Free and open source.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a class="link" href="https://github.com/gkson-lab/openbot">GitHub</a></li>
+          <li><a class="link" href="https://github.com/gkson-lab/openbot/releases">Releases</a></li>
+          <li><a class="link" href="https://github.com/gkson-lab/openbot/blob/main/LICENSE">MIT license</a></li>
+          <li><a class="link" href="#top" data-link>Back to top ↑</a></li>
+        </ul>
+      </div>
+      <p class="footer-egg fine">Psst: ↑ ↑ ↓ ↓ ← → ← → B A</p>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

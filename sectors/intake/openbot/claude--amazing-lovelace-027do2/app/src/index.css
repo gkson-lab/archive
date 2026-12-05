@@ -19,6 +19,8 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-text: var(--accent-text);
+  /* The second color: icon outlines, links and the tailnet light. Never a fill. */
+  --color-sky: var(--sky);
   /* Permission states, as text (readable on the theme) and as fills (the switch's thumb, as on the website). */
   --color-allow: var(--allow);
   --color-ask: var(--ask);
@@ -38,18 +40,19 @@
 
 :root,
 :root[data-theme='dark'] {
-  --bg: #08090c;
-  --surface: #0e1015;
-  --surface-2: #161920;
-  --raised: #14171d;
-  --ink: #eef1f6;
-  --muted: #8b93a5;
-  --faint: #7a8295;
-  --line: rgb(238 241 246 / 0.12);
-  --line-2: rgb(238 241 246 / 0.22);
-  --accent: #4466ff;
-  --accent-ink: #ffffff;
-  --accent-text: #8199ff;
+  --bg: #0f1012;
+  --surface: #16181b;
+  --surface-2: #202327;
+  --raised: #1b1e22;
+  --ink: #f2f3f5;
+  --muted: #9aa0a8;
+  --faint: #8a9099;
+  --line: rgb(242 243 245 / 0.1);
+  --line-2: rgb(242 243 245 / 0.18);
+  --accent: #ff8000;
+  --accent-ink: #0f1012;
+  --accent-text: #ff9a33;
+  --sky: #47c7fc;
   --allow: #5cc26e;
   --ask: #e5b53a;
   --deny: #f0645c;
@@ -57,22 +60,23 @@
   color-scheme: dark;
 }
 :root[data-theme='light'] {
-  --bg: #ecf0f6;
-  --surface: #f6f8fb;
-  --surface-2: #dfe4ec;
+  --bg: #f4f4f2;
+  --surface: #fafaf9;
+  --surface-2: #e6e6e3;
   --raised: #ffffff;
-  --ink: #0b0e15;
-  --muted: #5a6275;
-  --faint: #646c7e;
-  --line: rgb(11 14 21 / 0.14);
-  --line-2: rgb(11 14 21 / 0.26);
-  --accent: #3355ee;
-  --accent-ink: #ffffff;
-  --accent-text: #2c48d6;
+  --ink: #15171a;
+  --muted: #5b6068;
+  --faint: #5c6169;
+  --line: rgb(21 23 26 / 0.12);
+  --line-2: rgb(21 23 26 / 0.24);
+  --accent: #ff8000;
+  --accent-ink: #15171a;
+  --accent-text: #9e4a00;
+  --sky: #006591;
   --allow: #276b32;
   --ask: #8a6400;
   --deny: #b3261e;
-  --shadow: 0 24px 60px -28px rgb(20 30 60 / 0.4);
+  --shadow: 0 24px 60px -28px rgb(20 20 20 / 0.35);
   color-scheme: light;
 }
 
@@ -126,7 +130,7 @@ button:disabled {
 
   /* ---------- type ---------- */
 
-  /* The website's display cut: Bricolage, condensed and tight. */
+  /* The display cut, Bricolage condensed and tight: only for the greeting on an empty chat. */
   .display {
     font-family: var(--font-display);
     font-weight: 700;
@@ -139,12 +143,12 @@ button:disabled {
     font-weight: 300;
     color: var(--accent-text);
   }
+  /* Screen and section titles: Geist, semibold, a little tight. */
   .title {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     font-weight: 600;
-    font-variation-settings: 'opsz' 48, 'wdth' 90;
-    letter-spacing: -0.025em;
-    line-height: 1.1;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
   }
   /* Small mono labels, as on the website: "(07) Modes". */
   .label {

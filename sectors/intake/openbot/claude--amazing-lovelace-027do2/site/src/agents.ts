@@ -40,7 +40,7 @@ export const MASCOT: Agent = {
   persona: 'Default',
   permissions: { web: 'allow', files: 'ask', shell: 'ask', connectors: 'ask', memory: 'allow' },
   memories: [],
-  look: { body: '#16181d', eyes: '#8199ff', accent: '#4466ff', finish: 'gloss', gear: 'antenna' },
+  look: { body: '#050505', eyes: '#ff8a1f', accent: '#ff8000', finish: 'gloss', gear: 'antenna' },
   run: { prompt: 'Hi!', steps: [], answer: 'Hi. I run on your PC.' },
 };
 

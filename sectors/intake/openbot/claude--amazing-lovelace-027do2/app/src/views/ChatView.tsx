@@ -1,18 +1,21 @@
-// The chat screen. An empty chat puts one big composer under the greeting in the middle of the screen; after the
-// first message it slides to the bottom and stays there. A turn streams in from the engine and, when it's done, is
-// replaced by what the engine saved, so what you see is always what the agent will remember.
+// The chat screen: a header bar (the title, which renames on click, then pin, compare, save and the side panel), the
+// conversation in one column, and the composer docked at the bottom, the same size whether the chat is empty or not.
+// An empty chat shows the greeting, a short first-run checklist and ideas to start with. A turn streams in from the
+// engine and, when it's done, is replaced by what the engine saved, so what you see is what the agent will remember.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { exportChat, renameChat, setPinned, toggleList, togglePanel } from '../lib/actions.ts';
 import { api, fileUrl, stream } from '../lib/api.ts';
 import { cx, greeting, resolveRef } from '../lib/format.ts';
-import { ask, fail, getState, openChat, refreshChats, refreshRoles, setState, useApp } from '../lib/store.ts';
+import { keysFor } from '../lib/keys.ts';
+import { OPENBOT_LOOK, useNarrow } from '../lib/look.ts';
+import { ask, fail, getState, openChat, openView, refreshChats, refreshRoles, saveSetting, setState, useApp } from '../lib/store.ts';
 import { LiveTurn, turnsFrom, type TurnView } from '../lib/turns.ts';
 import type { Chat, EngineEvent, Message } from '../lib/types.ts';
 import { BotFace } from '../components/BotFace.tsx';
 import { Composer, fileKind, type ComposerHandle } from '../components/Composer.tsx';
 import { Glyph } from '../components/icons.tsx';
-import { OPENBOT_LOOK, useNarrow } from '../components/Sidebar.tsx';
 import { Turn } from '../components/Turn.tsx';
-import { IconButton, Spinner } from '../components/ui.tsx';
+import { IconButton, inputCls, Spinner } from '../components/ui.tsx';
 
 interface ChatData {
   chat: Chat;
@@ -66,6 +69,89 @@ function optimistic(text: string, files: File[]): Message {
   };
 }
 
+/** The chat's title; a click turns it into a field to rename the chat. */
+function Title({ chat }: { chat: Chat | null }) {
+  const [editing, setEditing] = useState(false);
+  const [title, setTitle] = useState('');
+  if (!chat) return <h1 className="min-w-0 flex-1 truncate text-[14px] font-medium text-muted">New chat</h1>;
+  if (editing) {
+    const save = () => {
+      setEditing(false);
+      const t = title.trim();
+      if (t && t !== chat.title) void renameChat(chat.id, t);
+    };
+    return (
+      <input
+        autoFocus
+        aria-label="Chat name"
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+        onBlur={save}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') save();
+          if (e.key === 'Escape') {
+            e.stopPropagation();
+            setEditing(false);
+          }
+        }}
+        className={cx(inputCls, 'h-9 min-w-0 max-w-[480px] flex-1 text-[14px]')}
+      />
+    );
+  }
+  return (
+    <h1 className="min-w-0 flex-1">
+      <button
+        type="button"
+        title="Rename"
+        onClick={() => {
+          setTitle(chat.title);
+          setEditing(true);
+        }}
+        className="max-w-full truncate rounded-[8px] px-2 py-1 text-left text-[14px] font-medium transition-colors hover:bg-surface-2"
+      >
+        {chat.title}
+      </button>
+    </h1>
+  );
+}
+
+/** First steps on an empty chat: a local model, GPT or Claude, the phone. Each opens where it's done and ticks itself. */
+function Checklist() {
+  const models = useApp((s) => s.models);
+  const remoteOn = useApp((s) => !!s.settings['remote.enabled'] || !!s.health?.viaTailnet);
+  const dismissed = useApp((s) => !!s.settings['checklist.dismissed']);
+  const items = [
+    { label: 'Get a local model', sub: 'Runs on this PC; nothing leaves it.', done: !!models?.models.some((m) => m.local && m.ready), run: () => openView('models') },
+    { label: 'Connect GPT or Claude', sub: 'Sign in with OpenRouter, or add an OpenAI or Anthropic key.', done: !!models?.models.some((m) => !m.local && m.ready), run: () => setState({ connect: 'pick' }) },
+    { label: 'Use openbot on your phone', sub: 'Over Tailscale, step by step.', done: remoteOn, run: () => openView('remote') },
+  ];
+  if (dismissed || !models || items.every((i) => i.done)) return null;
+  return (
+    <section aria-label="Get started" className="mt-10 w-full text-left">
+      <div className="flex items-center justify-between pb-2">
+        <h2 className="label">Get started</h2>
+        <button type="button" onClick={() => void saveSetting('checklist.dismissed', true).catch(fail)} className="text-[12px] text-faint transition-colors hover:text-ink">
+          Hide
+        </button>
+      </div>
+      <ul className="border-t border-line">
+        {items.map((it) => (
+          <li key={it.label} className="border-b border-line">
+            <button type="button" onClick={it.run} className="group flex w-full items-center gap-3.5 px-1 py-3 text-left">
+              <span className={cx('grid size-5 shrink-0 place-items-center rounded-full', it.done ? 'bg-accent text-accent-ink' : 'shadow-[inset_0_0_0_1.5px_var(--line-2)]')}>{it.done && <Glyph name="check" size={12} strokeWidth={2.4} />}</span>
+              <span className="min-w-0 flex-1">
+                <span className={cx('block text-[14.5px]', it.done ? 'text-muted line-through decoration-line-2' : 'text-ink')}>{it.label}</span>
+                {!it.done && <span className="block text-[12.5px] text-muted">{it.sub}</span>}
+              </span>
+              {!it.done && <Glyph name="chevronRight" size={15} className="shrink-0 text-faint transition-colors group-hover:text-ink" />}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 const reducedMotion = () => document.documentElement.dataset.motion === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function ChatView() {
@@ -83,8 +169,6 @@ export function ChatView() {
   const [away, setAway] = useState(false);
   const composer = useRef<ComposerHandle>(null);
   const scroller = useRef<HTMLDivElement>(null);
-  const box = useRef<HTMLDivElement>(null);
-  const lastTop = useRef<number | null>(null);
   const stick = useRef(true);
   const ctl = useRef<AbortController | null>(null);
   const own = useRef<string | null>(null);
@@ -92,10 +176,13 @@ export function ChatView() {
   const drags = useRef(0);
 
   const busy = !!live?.running;
-  const roleId = data?.chat.role_id ?? draft.roleId;
+  // The list holds the latest title, pin, agent and model, whoever changed them (the palette, the list's menu).
+  const listed = useApp((s) => (data ? s.chats.find((c) => c.id === data.chat.id) : undefined));
+  const chat = data ? { ...data.chat, ...(listed ? { title: listed.title, pinned: listed.pinned, role_id: listed.role_id, persona_id: listed.persona_id, model: listed.model } : {}) } : null;
+  const roleId = chat?.role_id ?? draft.roleId;
   const role = roles.find((r) => r.id === roleId);
-  const personaId = data?.chat.persona_id ?? draft.personaId ?? role?.persona ?? 'default';
-  const model = data?.chat.model ?? draft.model ?? resolveRef(role?.model, models) ?? defaultModel ?? models?.default ?? null;
+  const personaId = chat?.persona_id ?? draft.personaId ?? role?.persona ?? 'default';
+  const model = chat?.model ?? draft.model ?? resolveRef(role?.model, models) ?? defaultModel ?? models?.default ?? null;
   const centered = !chatId && !data && !live;
   const narrow = useNarrow();
 
@@ -304,27 +391,18 @@ export function ChatView() {
     const msgs = data ? (cut ? data.messages.filter((m) => m.id < cut) : data.messages) : [];
     return turnsFrom(msgs);
   }, [data, cut]);
-  const all = live ? [...turns, live] : turns;
+  const all = useMemo(() => (live ? [...turns, live] : turns), [turns, live]);
+  const panel = useApp((s) => s.panel);
+
+  // The side panel and the shortcuts read the open chat's turns.
+  useEffect(() => setState({ turns: all }), [all]);
+  useEffect(() => () => setState({ turns: [] }), []);
 
   // Stay at the bottom while an answer streams, unless the person scrolled up to read.
   useLayoutEffect(() => {
     const el = scroller.current;
     if (el && stick.current && !centered) el.scrollTop = el.scrollHeight;
   }, [live, data, centered]);
-
-  // The composer slides from the middle to the bottom (FLIP).
-  useLayoutEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    const top = el.getBoundingClientRect().top;
-    if (lastTop.current !== null && Math.abs(lastTop.current - top) > 4 && !reducedMotion()) {
-      el.animate([{ transform: `translateY(${lastTop.current - top}px)` }, { transform: 'translateY(0)' }], {
-        duration: 320,
-        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-      });
-    }
-    lastTop.current = top;
-  });
 
   const onScroll = () => {
     const el = scroller.current;
@@ -337,7 +415,7 @@ export function ChatView() {
 
   return (
     <div
-      className={cx('relative flex h-full flex-col', centered && 'overflow-y-auto')}
+      className="relative flex h-full flex-col"
       onDragEnter={(e) => {
         if (!hasFiles(e)) return;
         e.preventDefault();
@@ -360,48 +438,62 @@ export function ChatView() {
         composer.current?.addFiles([...e.dataTransfer.files]);
       }}
     >
-      {!centered && (
-        <header className="flex h-14 shrink-0 items-center gap-2 border-b border-line px-5">
-          <h1 className="min-w-0 flex-1 truncate pl-12 text-[14px] font-medium min-[761px]:pl-0">{data?.chat.title ?? 'New chat'}</h1>
-          {loading && <Spinner className="text-muted" />}
-        </header>
-      )}
+      <header className="flex h-12 shrink-0 items-center gap-1 border-b border-line px-2 sm:px-3">
+        {narrow && <IconButton icon="menu" label="Open the menu" size={36} onClick={toggleList} />}
+        <Title chat={chat} />
+        {loading && <Spinner className="mx-2 text-muted" />}
+        {chat && (
+          <>
+            <IconButton icon="pin" label={`${chat.pinned ? 'Unpin' : 'Pin'} (${keysFor('pin')})`} active={!!chat.pinned} size={34} onClick={() => void setPinned(chat.id, !chat.pinned)} />
+            <IconButton icon="columns" label="Compare models on the next message" size={34} disabled={busy} onClick={() => setState({ view: 'compare', compareGroup: null })} />
+            <IconButton icon="download" label="Save as Markdown" size={34} onClick={() => void exportChat(chat.id)} />
+          </>
+        )}
+        {!chat && <IconButton icon="columns" label="Compare models" size={34} onClick={() => setState({ view: 'compare', compareGroup: null })} />}
+        <IconButton icon="panel" label={`Side panel (${keysFor('panel')})`} active={!!panel} size={34} onClick={() => togglePanel()} />
+      </header>
 
-      <div ref={scroller} onScroll={onScroll} className={cx(centered ? 'mt-auto flex-none pt-16' : 'min-h-0 flex-1 overflow-y-auto')}>
+      <div ref={scroller} onScroll={onScroll} className="min-h-0 flex-1 overflow-y-auto">
         {centered ? (
-          <div className="mx-auto mb-10 flex max-w-[800px] flex-col items-center px-6 text-center">
-            <BotFace look={role?.look ?? OPENBOT_LOOK} size={narrow ? 72 : 96} tilt title={role?.name} />
-            <h1 className="display mt-8 text-[clamp(46px,6.4vw,84px)]">
+          <div className="mx-auto flex min-h-full max-w-[640px] flex-col items-center justify-center px-6 py-10 text-center">
+            <BotFace look={role?.look ?? OPENBOT_LOOK} size={narrow ? 56 : 72} tilt title={role?.name} />
+            <h1 className="display mt-6 text-[clamp(36px,5vw,56px)]">
               <em>{greeting(userName)}.</em> {!role || role.id === 'openbot' ? 'What’s next?' : `Ask ${role.name}.`}
             </h1>
-            <p className="mt-5 max-w-[540px] text-[16px] leading-relaxed text-muted">
+            <p className="mt-4 max-w-[500px] text-[15px] leading-relaxed text-muted">
               {!role || role.id === 'openbot' ? 'Local models keep everything on this PC. Type @ to hand a message to another agent.' : role.job}
             </p>
+            <Checklist />
+            <ol className="mt-8 w-full border-t border-line text-left" aria-label="Ideas to start with">
+              {(STARTERS[roleId] ?? STARTERS.openbot!).map((s, i) => (
+                <li key={s} className="border-b border-line">
+                  <button type="button" onClick={() => composer.current?.setText(s)} className="group flex w-full items-center gap-4 px-1 py-3 text-left text-[14px] text-muted transition-colors hover:text-ink">
+                    <span className="w-6 shrink-0 font-mono text-[11px] text-faint">0{i + 1}</span>
+                    <span className="min-w-0 flex-1 truncate">{s}</span>
+                    <Glyph name="plus" size={14} className="shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
+                  </button>
+                </li>
+              ))}
+            </ol>
           </div>
         ) : (
-          <div className="mx-auto max-w-[780px] space-y-10 px-4 pb-10 pt-8 sm:px-6">
+          <div className="mx-auto max-w-[760px] space-y-10 px-4 pb-10 pt-8 sm:px-6">
             {all.map((t, i) => (
               <Turn key={t.key} t={t} last={i === all.length - 1} onRetry={!busy ? retry : undefined} onEdit={!busy ? edit : undefined} />
             ))}
-            {!loading && data && !all.length && (
-              <p className="pt-10 text-center text-[13.5px] text-muted">This chat has no messages yet. Write one below to start it.</p>
-            )}
+            {!loading && data && !all.length && <p className="pt-10 text-center text-[13.5px] text-muted">This chat has no messages yet. Write one below to start it.</p>}
           </div>
         )}
       </div>
 
-      {/* Centered by auto margins, so a short window scrolls instead of cutting the greeting off. */}
-      <div className={cx('relative shrink-0 px-3 sm:px-6', centered ? 'mb-auto pb-[10vh]' : 'pb-3 sm:pb-5')}>
+      <div className="relative shrink-0 px-3 pb-3 sm:px-6 sm:pb-4">
         {away && !centered && (
           <button
             type="button"
             onClick={() => {
               stick.current = true;
               setAway(false);
-              scroller.current?.scrollTo({
-                top: scroller.current.scrollHeight,
-                behavior: reducedMotion() ? 'auto' : 'smooth',
-              });
+              scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: reducedMotion() ? 'auto' : 'smooth' });
             }}
             className="rise absolute -top-12 left-1/2 flex size-9 -translate-x-1/2 items-center justify-center rounded-full bg-raised text-muted shadow-float hover:text-ink"
             aria-label="Jump to the latest"
@@ -409,7 +501,7 @@ export function ChatView() {
             <Glyph name="chevronDown" size={16} />
           </button>
         )}
-        <div ref={box} className="mx-auto max-w-[780px]">
+        <div className="mx-auto max-w-[760px]">
           {early && (
             <div role="alert" className="mb-3 flex items-start gap-3 rounded-[14px] bg-surface px-4 py-3 text-[13.5px] shadow-[inset_0_0_0_1px_var(--line)]">
               <Glyph name="warning" size={16} className="mt-0.5 shrink-0 text-deny" />
@@ -417,36 +509,8 @@ export function ChatView() {
               <IconButton icon="close" label="Dismiss" size={24} glyph={13} onClick={() => setEarly(null)} />
             </div>
           )}
-          <Composer
-            ref={composer}
-            centered={centered}
-            running={busy}
-            roleId={roleId}
-            personaId={personaId}
-            model={model}
-            onSend={send}
-            onStop={stop}
-            onChange={change}
-          />
-          {centered ? (
-            <ol className="mt-6 border-t border-line" aria-label="Ideas to start with">
-              {(STARTERS[roleId] ?? STARTERS.openbot!).map((s, i) => (
-                <li key={s} className="border-b border-line">
-                  <button
-                    type="button"
-                    onClick={() => composer.current?.setText(s)}
-                    className="group flex w-full items-center gap-4 px-1 py-3 text-left text-[14.5px] text-muted transition-colors hover:text-ink"
-                  >
-                    <span className="w-6 shrink-0 font-mono text-[11.5px] text-faint">0{i + 1}</span>
-                    <span className="min-w-0 flex-1 truncate">{s}</span>
-                    <Glyph name="plus" size={14} className="shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
-                  </button>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <p className="mt-2.5 text-center text-[11.5px] text-faint">Agents can be wrong. Check what matters.</p>
-          )}
+          <Composer ref={composer} centered={false} running={busy} roleId={roleId} personaId={personaId} model={model} onSend={send} onStop={stop} onChange={change} />
+          <p className="mt-2 text-center text-[11.5px] text-faint">Agents can be wrong. Check what matters.</p>
         </div>
       </div>
 

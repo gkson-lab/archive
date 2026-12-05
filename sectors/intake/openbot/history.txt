@@ -1,5 +1,9 @@
+b417ce2  2026-12-05  Claude  Website: black, white and orange, hands-on sections, and the BLUE blueprint (HEAD -> claude/amazing-lovelace-027do2, origin/claude/amazing-lovelace-027do2, origin/HEAD)
+73a5149  2026-12-05  Claude  Update from GitHub, asking when the app opens
+546b552  2026-12-05  Claude  App: calm workspace layout, command palette, shortcuts, compare, sign-in sheet, phone screen
+6c01424  2026-12-05  Claude  Engine: pinned chats, search, export, model comparison and sign-in; new colors; desktop-only start
 c5d5625  2026-12-02  gkson  Merge pull request #1 from gkson-lab/claude/amazing-lovelace-027do2 (origin/main)
-c8c23d9  2026-12-03  Claude  Engine: don't pass the access token on to the programs it starts (HEAD -> claude/amazing-lovelace-027do2, origin/claude/amazing-lovelace-027do2, origin/HEAD)
+c8c23d9  2026-12-03  Claude  Engine: don't pass the access token on to the programs it starts
 fd47f94  2026-12-03  Claude  Website: keep the blue button's label readable on hover
 bdbb673  2026-12-03  Claude  Desktop app: keep the token out of the engine's arguments; keychain work off the main thread
 fb2b8df  2026-12-03  Claude  Desktop app: the Tauri shell, icons and installer builds

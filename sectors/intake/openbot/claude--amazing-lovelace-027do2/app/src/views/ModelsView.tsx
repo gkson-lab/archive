@@ -3,13 +3,12 @@
 import { useEffect, useState } from 'react';
 import { api } from '../lib/api.ts';
 import { cx } from '../lib/format.ts';
-import { ask, fail, pullModel, refreshHealth, refreshModels, saveSetting, setState, toast, useApp } from '../lib/store.ts';
+import { ask, fail, openView, pullModel, refreshHealth, refreshModels, saveSetting, setState, toast, useApp } from '../lib/store.ts';
 import { openUrl } from '../lib/tauri.ts';
 import type { Hardware, ModelInfo, TailnetDevice } from '../lib/types.ts';
 import { Glyph } from '../components/icons.tsx';
 import { isTailnetUrl, TailnetDots } from '../components/Tailnet.tsx';
 import { Button, IconButton, inputCls, Notice, rowsCls, Screen, Section, Spinner } from '../components/ui.tsx';
-import { GUIDE_URL } from './SettingsView.tsx';
 
 type Found = { device: TailnetDevice; url: string; version: string; models: number };
 
@@ -70,14 +69,14 @@ function OllamaAddress() {
       title="Where the models run"
       sub="This PC, or another PC on your tailnet with a bigger graphics card. Chats, memory and keys stay here either way; only the model’s work moves."
       actions={
-        <Button size="sm" kind="ghost" icon="external" onClick={() => void openUrl(GUIDE_URL)} className="-mr-3">
+        <Button size="sm" kind="ghost" onClick={() => openView('remote')} className="-mr-3">
           Setup guide
         </Button>
       }
     >
       <div>
         <div className="flex flex-wrap items-center gap-4 border-y border-line py-4">
-          <span className="grid size-5 place-items-center text-accent-text">{remote && isTailnetUrl(health?.ollama.url) ? <TailnetDots size={18} /> : <Glyph name="models" size={19} />}</span>
+          <span className="grid size-5 place-items-center text-sky">{remote && isTailnetUrl(health?.ollama.url) ? <TailnetDots size={18} /> : <Glyph name="models" size={19} />}</span>
           <div className="min-w-0 flex-1">
             <div className="text-[15px] font-medium">{remote ? 'Another PC' : 'This PC'}</div>
             <div className="truncate font-mono text-[12px] text-faint">{health?.ollama.url ?? '…'}</div>

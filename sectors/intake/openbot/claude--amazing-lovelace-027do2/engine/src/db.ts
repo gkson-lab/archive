@@ -14,6 +14,10 @@ export interface ChatRow {
   system: string;
   created_at: string;
   updated_at: string;
+  /** 1 when pinned to the top of the chat list. */
+  pinned: number;
+  /** While two models answer side by side: the comparison's id. Such chats stay out of the list until one is kept. */
+  compare: string | null;
 }
 export interface MessageRow {
   id: number;
@@ -80,6 +84,30 @@ export class Store {
     this.db = new Database(path, { create: true });
     this.db.exec('pragma journal_mode = wal; pragma foreign_keys = on; pragma busy_timeout = 3000;');
     this.db.exec(SCHEMA);
+    this.migrate();
+  }
+
+  /** Brings a data file from an older openbot up to date. Each step is safe to run again. */
+  private migrate(): void {
+    const cols = new Set(this.db.query<{ name: string }, []>('pragma table_info(chats)').all().map((c) => c.name));
+    if (!cols.has('pinned')) this.db.exec('alter table chats add column pinned integer not null default 0');
+    if (!cols.has('compare')) this.db.exec('alter table chats add column compare text');
+    // Full-text search over what people wrote and what the models answered. Triggers keep it in step with the
+    // messages, deleted chats included (their messages go by cascade, which fires the delete trigger).
+    const fresh = !this.db.query("select name from sqlite_master where name = 'search'").get();
+    this.db.exec(`
+create virtual table if not exists search using fts5(text, chat_id unindexed, tokenize = 'unicode61 remove_diacritics 2');
+create trigger if not exists search_add after insert on messages when new.role in ('user', 'assistant') and new.content <> '' begin
+  insert into search (rowid, text, chat_id) values (new.id, new.content, new.chat_id);
+end;
+create trigger if not exists search_remove after delete on messages begin
+  delete from search where rowid = old.id;
+end;
+create trigger if not exists search_change after update of content on messages begin
+  delete from search where rowid = old.id;
+  insert into search (rowid, text, chat_id) select new.id, new.content, new.chat_id where new.role in ('user', 'assistant') and new.content <> '';
+end;`);
+    if (fresh) this.db.exec("insert into search (rowid, text, chat_id) select id, content, chat_id from messages where role in ('user', 'assistant') and content <> ''");
   }
 
   close(): void {
@@ -88,17 +116,59 @@ export class Store {
 
   /* ---------- chats ---------- */
 
-  createChat(c: Omit<ChatRow, 'created_at' | 'updated_at'>): ChatRow {
+  createChat(c: Omit<ChatRow, 'created_at' | 'updated_at' | 'pinned' | 'compare'> & { compare?: string | null }): ChatRow {
     const at = now();
-    const row = { ...c, created_at: at, updated_at: at };
-    this.db.query('insert into chats values ($id, $title, $role_id, $persona_id, $model, $system, $created_at, $updated_at)').run(prefix(row));
+    const row: ChatRow = { ...c, compare: c.compare ?? null, pinned: 0, created_at: at, updated_at: at };
+    this.db
+      .query('insert into chats (id, title, role_id, persona_id, model, system, created_at, updated_at, pinned, compare) values ($id, $title, $role_id, $persona_id, $model, $system, $created_at, $updated_at, $pinned, $compare)')
+      .run(prefix({ ...row }));
     return row;
   }
   chat(id: string): ChatRow | null {
     return this.db.query<ChatRow, [string]>('select * from chats where id = ?').get(id);
   }
+  /** The chat list: pinned first, then the most recent. Chats in an unfinished comparison stay out. */
   chats(): ChatRow[] {
-    return this.db.query<ChatRow, []>('select * from chats order by updated_at desc').all();
+    return this.db.query<ChatRow, []>('select * from chats where compare is null order by pinned desc, updated_at desc').all();
+  }
+  compareChats(group: string): ChatRow[] {
+    return this.db.query<ChatRow, [string]>('select * from chats where compare = ? order by created_at, id').all(group);
+  }
+  /** Pinning doesn't count as a change to the chat, so it keeps its place by date. */
+  setPinned(id: string, pinned: boolean): void {
+    this.db.query('update chats set pinned = ? where id = ?').run(pinned ? 1 : 0, id);
+  }
+  keepCompared(id: string): void {
+    this.db.query('update chats set compare = null where id = ?').run(id);
+  }
+  /** Comparisons left unfinished when openbot last closed. */
+  dropUnkeptComparisons(): number {
+    return this.db.query('delete from chats where compare is not null').run().changes;
+  }
+
+  /**
+   * Finds chats by what was said in them or by title. Each word matches as a prefix; results come best first, one
+   * per chat, with the matching words marked by \u0002 and \u0003 in the snippet.
+   */
+  search(q: string, limit = 30): { chat_id: string; title: string; message_id: number | null; snippet: string; updated_at: string }[] {
+    const words = q.toLowerCase().match(/[\p{L}\p{N}_]+/gu) ?? [];
+    if (!words.length) return [];
+    const match = words.map((w) => `"${w}"*`).join(' ');
+    const hits = this.db
+      .query<{ chat_id: string; title: string; message_id: number; snippet: string; updated_at: string }, [string]>(
+        `select s.chat_id as chat_id, c.title as title, s.rowid as message_id, snippet(search, 0, char(2), char(3), '…', 14) as snippet, c.updated_at as updated_at
+         from search s join chats c on c.id = s.chat_id
+         where search match ? and c.compare is null order by rank limit 300`,
+      )
+      .all(match);
+    const out = new Map<string, { chat_id: string; title: string; message_id: number | null; snippet: string; updated_at: string }>();
+    const like = `%${q.trim().replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+    for (const t of this.db
+      .query<{ id: string; title: string; updated_at: string }, [string]>("select id, title, updated_at from chats where compare is null and title like ? escape '\\' order by updated_at desc limit 20")
+      .all(like))
+      out.set(t.id, { chat_id: t.id, title: t.title, message_id: null, snippet: '', updated_at: t.updated_at });
+    for (const h of hits) if (!out.has(h.chat_id) || out.get(h.chat_id)!.message_id === null) out.set(h.chat_id, { ...h, snippet: h.snippet, title: h.title });
+    return [...out.values()].slice(0, limit);
   }
   updateChat(id: string, set: Partial<Pick<ChatRow, 'title' | 'role_id' | 'persona_id' | 'model' | 'system'>>): void {
     const keys = Object.keys(set) as (keyof typeof set)[];
@@ -130,6 +200,17 @@ export class Store {
   }
   setContext(messageId: number, context: string | null): void {
     this.db.query('update messages set context = ? where id = ?').run(context, messageId);
+  }
+  /** Copies a chat's messages, with their files, into another chat (a comparison starts from the same history). */
+  copyMessages(from: string, to: string): void {
+    const copy = this.db.transaction(() => {
+      for (const m of this.messages(from)) {
+        const { id, created_at: _, ...rest } = m;
+        const n = this.addMessage({ ...rest, chat_id: to });
+        this.db.query('insert into files (message_id, name, mime, kind, data) select ?, name, mime, kind, data from files where message_id = ?').run(n.id, id);
+      }
+    });
+    copy();
   }
   /** Deletes a message and everything after it in its chat (editing or retrying a turn). */
   deleteMessagesFrom(chatId: string, messageId: number): number {
