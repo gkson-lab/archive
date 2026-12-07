@@ -22,6 +22,7 @@ reqwest.workspace = true
 slug.workspace = true
 dirs.workspace = true
 rusqlite.workspace = true
+sentry.workspace = true
 
 [dev-dependencies]
 tempfile.workspace = true

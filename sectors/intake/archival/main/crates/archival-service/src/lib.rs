@@ -9,6 +9,7 @@ mod github;
 mod jobs;
 mod run;
 mod shelf;
+pub mod telemetry;
 mod watch;
 
 use anyhow::{anyhow, Result};

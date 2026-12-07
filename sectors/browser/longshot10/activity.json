@@ -6,6 +6,7 @@
    "author": "gkson-lab",
    "message": "Add Sentry error and performance monitoring",
    "tips": [
+    "main",
     "claude/amazing-lovelace-027do2"
    ]
   },
@@ -14,9 +15,7 @@
    "date": "2026-10-21T02:44:21Z",
    "author": "Claude",
    "message": "Phones: command lines take input at full width, with a Run button and no zoom; all tabs visible",
-   "tips": [
-    "main"
-   ]
+   "tips": []
   },
   {
    "sha": "49b99624671fb8d252a683befe31b9731334f177",

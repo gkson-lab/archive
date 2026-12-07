@@ -38,6 +38,7 @@ async-trait = "0.1"
 notify = "6"
 git2 = { version = "0.19", features = ["vendored-libgit2", "https", "ssh", "vendored-openssl"] }
 octocrab = "0.41"
+sentry = { version = "0.49", default-features = false, features = ["anyhow", "backtrace", "contexts", "panic", "reqwest", "rustls"] }
 portable-pty = "0.8"
 base64 = "0.22"
 regex = "1"

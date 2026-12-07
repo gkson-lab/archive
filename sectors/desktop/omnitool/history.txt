@@ -1,6 +1,6 @@
-d801971  2026-12-06  gkson-lab  Add Sentry to the desktop edition (origin/claude/amazing-lovelace-027do2)
+d801971  2026-12-06  gkson-lab  Add Sentry to the desktop edition (HEAD -> main, origin/main, origin/claude/amazing-lovelace-027do2, origin/HEAD)
 f26a115  2026-12-06  gkson-lab  Add Sentry error and performance monitoring
-23f887a  2026-10-22  gkson  OmniTool 1.2: Onyx does math and knows many more words (HEAD -> main, origin/main, origin/HEAD)
+23f887a  2026-10-22  gkson  OmniTool 1.2: Onyx does math and knows many more words
 ff3f342  2026-10-22  gkson  Merge remote-tracking branch 'origin/main'
 349f524  2026-10-22  gkson  OmniTool 1.1: Omni Agent - Onyx, and motion with a purpose
 cb970de  2026-10-22  gkson  Merge pull request #1 from gkson-lab/claude/labscode-omnitool-issue-jevfzc

@@ -6,6 +6,7 @@
    "author": "gkson-lab",
    "message": "Add Sentry to the desktop edition",
    "tips": [
+    "main",
     "claude/amazing-lovelace-027do2"
    ]
   },
@@ -21,9 +22,7 @@
    "date": "2026-10-22T20:40:46-05:00",
    "author": "gkson",
    "message": "OmniTool 1.2: Onyx does math and knows many more words",
-   "tips": [
-    "main"
-   ]
+   "tips": []
   },
   {
    "sha": "ff3f342f98086373d6360984b701820a6b04ba09",

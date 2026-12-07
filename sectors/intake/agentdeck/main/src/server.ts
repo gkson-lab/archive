@@ -1,3 +1,4 @@
+import { Sentry } from "./sentry.js";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize, dirname } from "node:path";
@@ -231,6 +232,10 @@ const server = createServer(async (req, res) => {
     if (path.startsWith("/api/")) return await api(req, res, path);
     return await serveStatic(res, path);
   } catch (e) {
+    // Bad input answers 400 and goes to Sentry as a warning line; bugs (a TypeError and the like) also become issues.
+    const route = path.replace(/\/[^/]*\d[^/]*/g, "/:id");
+    Sentry.logger.warn(`${req.method} ${route} failed: ${e instanceof Error ? e.message : String(e)}`);
+    if (e instanceof TypeError || e instanceof ReferenceError || e instanceof RangeError) Sentry.captureException(e, { tags: { route } });
     send(res, 400, { error: e instanceof Error ? e.message : String(e) });
   }
 });

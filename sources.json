@@ -115,6 +115,14 @@
    "title": "openbot",
    "summary": "",
    "auto": true
+  },
+  {
+   "repo": "https://github.com/gkson-lab/storyblocks-sfx",
+   "sector": "intake",
+   "name": "storyblocks-sfx",
+   "title": "storyblocks sfx",
+   "summary": "storyblocks sound effects catalog",
+   "auto": true
   }
  ]
 }

@@ -1,5 +1,5 @@
-ded1667  2026-12-06  gkson-lab  Add Sentry error and performance monitoring (origin/claude/amazing-lovelace-027do2)
-9090824  2026-11-25  gkson  README: speed, Mac use, the docs repo's merge bot, owner-only workflows (HEAD -> main, origin/main, origin/HEAD)
+ded1667  2026-12-06  gkson-lab  Add Sentry error and performance monitoring (HEAD -> main, origin/main, origin/claude/amazing-lovelace-027do2, origin/HEAD)
+9090824  2026-11-25  gkson  README: speed, Mac use, the docs repo's merge bot, owner-only workflows
 04649a9  2026-11-25  gkson  Auto-send on by default and with DOCS_TOKEN, new pull request after the docs bot merges, owner-only workflows, multi-core runner, phone chart toolbar, README
 bfbe7dc  2026-11-25  gkson  Interactive chart (zoom, pan, pinch, indicators, bot trade markers), command palette and shortcuts, Mac polish, generation card, animated bot ranks, family tree, market size and background running
 a034383  2026-11-25  gkson  Faster market: table normals for wicks/volume, cached 20-day stats, one-pass movers, allocation-free pool

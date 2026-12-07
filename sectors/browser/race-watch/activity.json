@@ -6,6 +6,7 @@
    "author": "gkson-lab",
    "message": "Add Sentry error and performance monitoring",
    "tips": [
+    "main",
     "claude/amazing-lovelace-027do2"
    ]
   },
@@ -14,9 +15,7 @@
    "date": "2026-10-16T21:50:50-05:00",
    "author": "gkson",
    "message": "f1-data-tracker-v1.0",
-   "tips": [
-    "main"
-   ]
+   "tips": []
   }
  ],
  "pulls": []

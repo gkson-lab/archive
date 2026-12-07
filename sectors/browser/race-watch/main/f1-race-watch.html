@@ -428,6 +428,17 @@ dialog hr{border:0;border-top:1px solid var(--line);width:100%;margin:0}
 .gdot{width:12px;height:12px;border-radius:50%;background:#56566a;flex:none}.gdot.green{background:var(--green)}.gdot.amber{background:var(--amber)}.gdot.red{background:var(--red-hi)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+  <!-- Sentry: errors and page-load timings, so breakages get noticed. No replay, no cookies, no IPs, no console lines. -->
+  <script src="https://browser.sentry-cdn.com/11.23.0/bundle.tracing.min.js" integrity="sha384-2YbXV5KQkGzJTAMFjIh8BNUmVNA5y7Y/x5XVi3Yck30DjyxfL8gCvuu2kKpqrYdw" crossorigin="anonymous"></script>
+  <script>
+    window.Sentry && Sentry.init({
+      dsn: "https://abc0d360585829fb7ef5959dea077795@o4512556870402048.ingest.us.sentry.io/4512556991250432",
+      environment: /^(localhost|127\.|\[::1\]|$)/.test(location.hostname) ? "development" : "production",
+      integrations: [Sentry.browserTracingIntegration()],
+      tracesSampleRate: 0.1,
+      beforeBreadcrumb: function (b) { return b.category === "console" ? null : b; }
+    });
+  </script>
 </head>
 <body>
 

@@ -7,22 +7,22 @@
  "repo": "gkson-lab/archival",
  "kind": "source",
  "first": "2026-11-23",
- "last": "2026-11-23",
- "commits": 8,
+ "last": "2026-12-07",
+ "commits": 9,
  "pulls": {
   "open": 0,
   "total": 0
  },
- "signature": "7e4250e1e7ca64e1bb9a7f35adf4f3fa0d0ee51a",
+ "signature": "7c63c9cebf516e976a43cc1cfd5186cb706a5e45",
  "versions": [
   {
    "id": "main",
    "branch": "main",
-   "head": "52aa953",
-   "sha": "52aa953cf4fbc3d163687652d2b840e7d04b286e",
-   "date": "2026-11-23",
-   "message": "linux: turn off webkitgtk's dmabuf renderer to avoid blank windows; launch check waits for the ui",
-   "commits": 8,
+   "head": "9f32ed9",
+   "sha": "9f32ed954efa39fe2e89985c2b0d998776580f77",
+   "date": "2026-12-07",
+   "message": "add sentry to the desktop app, cli and mcp server",
+   "commits": 9,
    "files": [
     [
      ".gitignore",
@@ -30,11 +30,11 @@
     ],
     [
      "Cargo.lock",
-     180183
+     189403
     ],
     [
      "Cargo.toml",
-     2036
+     2170
     ],
     [
      "README.md",
@@ -46,7 +46,7 @@
     ],
     [
      "pnpm-lock.yaml",
-     42704
+     45931
     ],
     [
      "pnpm-workspace.yaml",
@@ -66,7 +66,7 @@
     ],
     [
      "apps/desktop/package.json",
-     781
+     813
     ],
     [
      "apps/desktop/tsconfig.json",
@@ -94,11 +94,15 @@
     ],
     [
      "apps/desktop/src/main.tsx",
-     317
+     336
     ],
     [
      "apps/desktop/src/platform.ts",
      2083
+    ],
+    [
+     "apps/desktop/src/sentry.ts",
+     694
     ],
     [
      "apps/desktop/src/state.tsx",
@@ -202,7 +206,7 @@
     ],
     [
      "apps/desktop/src-tauri/tauri.conf.json",
-     1605
+     1651
     ],
     [
      "apps/desktop/src-tauri/capabilities/default.json",
@@ -278,7 +282,7 @@
     ],
     [
      "apps/desktop/src-tauri/src/main.rs",
-     2831
+     3058
     ],
     [
      "crates/archival-cli/Cargo.toml",
@@ -286,7 +290,7 @@
     ],
     [
      "crates/archival-cli/src/main.rs",
-     11651
+     11806
     ],
     [
      "crates/archival-cli/src/serve.rs",
@@ -446,7 +450,7 @@
     ],
     [
      "crates/archival-service/Cargo.toml",
-     702
+     726
     ],
     [
      "crates/archival-service/src/assistant.rs",
@@ -474,7 +478,7 @@
     ],
     [
      "crates/archival-service/src/lib.rs",
-     5491
+     5510
     ],
     [
      "crates/archival-service/src/run.rs",
@@ -483,6 +487,10 @@
     [
      "crates/archival-service/src/shelf.rs",
      2860
+    ],
+    [
+     "crates/archival-service/src/telemetry.rs",
+     1501
     ],
     [
      "crates/archival-service/src/tests.rs",
@@ -897,6 +905,17 @@
      2045
     ]
    ]
+  },
+  {
+   "id": "claude--amazing-lovelace-027do2",
+   "branch": "claude/amazing-lovelace-027do2",
+   "head": "9f32ed9",
+   "sha": "9f32ed954efa39fe2e89985c2b0d998776580f77",
+   "date": "2026-12-07",
+   "message": "add sentry to the desktop app, cli and mcp server",
+   "commits": 9,
+   "files": [],
+   "same_as": "main"
   }
  ]
 }

@@ -6,6 +6,7 @@
    "author": "gkson-lab",
    "message": "Add Sentry error and performance monitoring",
    "tips": [
+    "main",
     "claude/amazing-lovelace-027do2"
    ]
   },
@@ -37,9 +38,7 @@
    "date": "2026-11-24T17:47:41-05:00",
    "author": "gkson",
    "message": "Merge pull request #9 from gkson-lab/claude/charming-heisenberg-xtjmf4",
-   "tips": [
-    "main"
-   ]
+   "tips": []
   },
   {
    "sha": "119905ee8c5e05e4bf20dbbb090ecdb833a6043d",

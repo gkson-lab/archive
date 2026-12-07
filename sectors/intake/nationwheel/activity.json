@@ -6,6 +6,7 @@
    "author": "gkson-lab",
    "message": "Add Sentry error and performance monitoring",
    "tips": [
+    "main",
     "claude/amazing-lovelace-027do2"
    ]
   },
@@ -14,9 +15,7 @@
    "date": "2026-11-25T23:04:26Z",
    "author": "Claude",
    "message": "Add detailed wheel results, larger territories, stat doubler and world reset",
-   "tips": [
-    "main"
-   ]
+   "tips": []
   },
   {
    "sha": "7371cd22844537c448b50fa91b848b519835cc16",

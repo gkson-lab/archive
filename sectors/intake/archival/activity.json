@@ -1,13 +1,21 @@
 {
  "commits": [
   {
+   "sha": "9f32ed954efa39fe2e89985c2b0d998776580f77",
+   "date": "2026-12-07T17:02:53Z",
+   "author": "gkson-lab",
+   "message": "add sentry to the desktop app, cli and mcp server",
+   "tips": [
+    "main",
+    "claude/amazing-lovelace-027do2"
+   ]
+  },
+  {
    "sha": "52aa953cf4fbc3d163687652d2b840e7d04b286e",
    "date": "2026-11-23T22:47:05Z",
    "author": "gkson",
    "message": "linux: turn off webkitgtk's dmabuf renderer to avoid blank windows; launch check waits for the ui",
-   "tips": [
-    "main"
-   ]
+   "tips": []
   },
   {
    "sha": "42b5411fabf34e9ccff4b9b8d4fb9ee80950df94",

@@ -11,9 +11,9 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-if not exist "node_modules\ws\package.json" (
-  echo   First run: installing the one package the relay needs...
-  call npm install ws --no-audit --no-fund --loglevel=error
+if not exist "node_modules\@sentry\node\package.json" (
+  echo   First run: installing the packages the relay needs...
+  call npm install --no-audit --no-fund --loglevel=error
 )
 echo   Starting the relay. The app opens in your browser.
 echo   Keep this window open during the race. Close it to stop.

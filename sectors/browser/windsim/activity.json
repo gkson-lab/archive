@@ -1,21 +1,22 @@
 {
  "commits": [
   {
+   "sha": "cb74723ff470851bf4c455510b1e5048688abf9b",
+   "date": "2026-12-07T17:07:12Z",
+   "author": "github-actions[bot]",
+   "message": "Deploy 6c2a4d3971cb653c4bdffd1b963a110831b6dbfd",
+   "tips": [
+    "gh-pages"
+   ]
+  },
+  {
    "sha": "6c2a4d3971cb653c4bdffd1b963a110831b6dbfd",
    "date": "2026-12-06T22:35:49Z",
    "author": "gkson-lab",
    "message": "Add Sentry error and performance monitoring",
    "tips": [
+    "main",
     "claude/amazing-lovelace-027do2"
-   ]
-  },
-  {
-   "sha": "d3be19f7643a1f2f934a4641ad6961f737a08a53",
-   "date": "2026-11-15T03:48:21Z",
-   "author": "github-actions[bot]",
-   "message": "Deploy 83fc08b2ae3b1a55bc1c4b7fdbcb471f18da9972",
-   "tips": [
-    "gh-pages"
    ]
   },
   {
@@ -24,7 +25,6 @@
    "author": "Claude",
    "message": "Fit the tunnel to each subject, per-subject air, and a flat UI redesign",
    "tips": [
-    "main",
     "claude/exciting-shannon-b4yeu2"
    ]
   },

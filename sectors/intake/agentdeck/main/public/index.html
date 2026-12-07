@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>agentdeck</title>
   <link rel="stylesheet" href="/styles.css" />
+  <!-- Sentry: errors and page-load timings, so breakages get noticed. No replay, no cookies, no IPs, no console lines. -->
+  <script src="https://browser.sentry-cdn.com/11.23.0/bundle.tracing.min.js" integrity="sha384-2YbXV5KQkGzJTAMFjIh8BNUmVNA5y7Y/x5XVi3Yck30DjyxfL8gCvuu2kKpqrYdw" crossorigin="anonymous"></script>
+  <script>
+    window.Sentry && Sentry.init({
+      dsn: "https://b9c38f8cd7b8551e63dfb8e3bf546a7e@o4512556870402048.ingest.us.sentry.io/4512556989349888",
+      environment: /^(localhost|127\.|\[::1\]|$)/.test(location.hostname) ? "development" : "production",
+      integrations: [Sentry.browserTracingIntegration()],
+      tracesSampleRate: 0.1,
+      beforeBreadcrumb: function (b) { return b.category === "console" ? null : b; }
+    });
+  </script>
 </head>
 <body>
   <!-- Sign-in gate -->

@@ -6,6 +6,7 @@
    "author": "gkson-lab",
    "message": "Add Sentry error and performance monitoring",
    "tips": [
+    "main",
     "claude/amazing-lovelace-027do2"
    ]
   },
@@ -14,9 +15,7 @@
    "date": "2026-11-25T13:32:50Z",
    "author": "gkson",
    "message": "README: speed, Mac use, the docs repo's merge bot, owner-only workflows",
-   "tips": [
-    "main"
-   ]
+   "tips": []
   },
   {
    "sha": "04649a9dcf1ebc00ada70fc56fe5d6af7c35e7ed",

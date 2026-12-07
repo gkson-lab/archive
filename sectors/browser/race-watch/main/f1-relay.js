@@ -18,6 +18,22 @@ try { WebSocket = require('ws'); } catch {
   console.error('\nThe "ws" package is missing. Run this once in this folder:\n\n    npm install ws\n\nthen start again with:  node f1-relay.js\n');
   process.exit(1);
 }
+// Sentry: the relay's crashes and errors go to Sentry so they can be fixed (no race data, no IP addresses).
+// Optional: without @sentry/node installed the relay runs the same. RACEWATCH_SENTRY=0 turns it off.
+let Sentry = null;
+if (process.env.RACEWATCH_SENTRY !== '0') {
+  try {
+    Sentry = require('@sentry/node');
+    Sentry.init({
+      dsn: process.env.RACEWATCH_SENTRY_DSN || 'https://abc0d360585829fb7ef5959dea077795@o4512556870402048.ingest.us.sentry.io/4512556991250432',
+      release: 'race-watch@' + require('./package.json').version,
+      environment: process.env.RACEWATCH_ENV || 'production',
+      tracesSampleRate: 0.1,
+      includeServerName: false,
+      initialScope: { tags: { component: 'relay' } },
+    });
+  } catch { Sentry = null; }
+}
 const http = require('http'), https = require('https'), zlib = require('zlib'), fs = require('fs'), nodePath = require('path'), { URL } = require('url'), { exec } = require('child_process');
 const VERSION = '2.0';
 const OPEN = process.argv.includes('--open');
@@ -129,7 +145,7 @@ async function connectOnce() {
 async function run() {                               // started once the local server is listening
   let delay = 2000;
   for (;;) {
-    try { await connectOnce(); delay = 2000; } catch (e) { meta.error = e.message; log('Connection failed:', e.message); }
+    try { await connectOnce(); delay = 2000; } catch (e) { meta.error = e.message; log('Connection failed:', e.message); Sentry && Sentry.logger.warn('Connection to the live timing feed failed: ' + e.message); }
     meta.connected = false;
     log('Reconnecting in', Math.round(delay / 1000), 's');
     await sleep(delay); delay = Math.min(30000, delay * 1.7);

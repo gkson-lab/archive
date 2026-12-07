@@ -13,34 +13,11 @@
   "open": 0,
   "total": 0
  },
- "signature": "291bf8f632394a8e0b7f2e9259d50ccb4bca0d41",
+ "signature": "d17dac81fc08f5f0e57e1edb619c4b5ae56d97df",
  "versions": [
   {
    "id": "main",
    "branch": "main",
-   "head": "6a77d0d",
-   "sha": "6a77d0d0eaab26baafa2168aea190e6a60d7e5d5",
-   "date": "2026-11-25",
-   "message": "Add detailed wheel results, larger territories, stat doubler and world reset",
-   "commits": 6,
-   "files": [
-    [
-     ".nojekyll",
-     0
-    ],
-    [
-     "README.md",
-     172
-    ],
-    [
-     "index.html",
-     189099
-    ]
-   ]
-  },
-  {
-   "id": "claude--amazing-lovelace-027do2",
-   "branch": "claude/amazing-lovelace-027do2",
    "head": "42f7148",
    "sha": "42f7148675d189d775d0bd19a96f358d423300ae",
    "date": "2026-12-06",
@@ -60,6 +37,17 @@
      189872
     ]
    ]
+  },
+  {
+   "id": "claude--amazing-lovelace-027do2",
+   "branch": "claude/amazing-lovelace-027do2",
+   "head": "42f7148",
+   "sha": "42f7148675d189d775d0bd19a96f358d423300ae",
+   "date": "2026-12-06",
+   "message": "Add Sentry error and performance monitoring",
+   "commits": 7,
+   "files": [],
+   "same_as": "main"
   }
  ]
 }

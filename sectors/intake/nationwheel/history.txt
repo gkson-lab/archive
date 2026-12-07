@@ -1,5 +1,5 @@
-42f7148  2026-12-06  gkson-lab  Add Sentry error and performance monitoring (origin/claude/amazing-lovelace-027do2)
-6a77d0d  2026-11-25  Claude  Add detailed wheel results, larger territories, stat doubler and world reset (HEAD -> main, origin/main, origin/HEAD)
+42f7148  2026-12-06  gkson-lab  Add Sentry error and performance monitoring (HEAD -> main, origin/main, origin/claude/amazing-lovelace-027do2, origin/HEAD)
+6a77d0d  2026-11-25  Claude  Add detailed wheel results, larger territories, stat doubler and world reset
 7371cd2  2026-11-25  Claude  Move event triggers panel onto the wheel screen
 bf3da15  2026-11-25  Claude  Show event triggers panel open by default
 9670bbd  2026-11-25  Claude  Add event triggers panel: Blessed/Cursed wheels and instant effects

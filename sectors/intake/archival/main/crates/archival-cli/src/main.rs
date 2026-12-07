@@ -137,6 +137,8 @@ async fn resolve(svc: &Service, s: &str) -> Result<Value> {
 
 #[tokio::main]
 async fn main() {
+    let _sentry = archival_service::telemetry::init("cli");
+    // a failed command is usually a typo or a missing file, so it isn't reported; panics are.
     if let Err(e) = run().await {
         eprintln!("archival: {e:#}");
         std::process::exit(1);

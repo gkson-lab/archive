@@ -1,14 +1,29 @@
 {
  "commits": [
   {
+   "sha": "82cc6af3e4bcb74c7135e43493ecc73bb654eac4",
+   "date": "2026-12-06T22:40:50Z",
+   "author": "gkson-lab",
+   "message": "Add Sentry to Onyx Agents",
+   "tips": [
+    "main",
+    "gh-pages",
+    "claude/amazing-lovelace-027do2"
+   ]
+  },
+  {
+   "sha": "d1bebe6f4647588c3e0be11b190fadfccf5da45e",
+   "date": "2026-12-06T22:35:48Z",
+   "author": "gkson-lab",
+   "message": "Add Sentry error and performance monitoring",
+   "tips": []
+  },
+  {
    "sha": "47657fd1c5289c260f0b9b01bb0cf3330781b8a9",
    "date": "2026-11-30T16:54:07Z",
    "author": "Claude",
    "message": "The Onyx Agents demo, live on the website at /mac-demo/, and linked from the README",
-   "tips": [
-    "main",
-    "gh-pages"
-   ]
+   "tips": []
   },
   {
    "sha": "f376c4ffc95dcf1014eee9b2ee32fee03821a716",

@@ -1,2 +1,2 @@
-3aae26d  2026-12-06  gkson-lab  Add Sentry error and performance monitoring (origin/claude/amazing-lovelace-027do2)
-3244992  2026-10-16  gkson  f1-data-tracker-v1.0 (HEAD -> main, origin/main, origin/HEAD)
+3aae26d  2026-12-06  gkson-lab  Add Sentry error and performance monitoring (HEAD -> main, origin/main, origin/claude/amazing-lovelace-027do2, origin/HEAD)
+3244992  2026-10-16  gkson  f1-data-tracker-v1.0

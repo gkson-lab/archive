@@ -6,6 +6,7 @@
    "author": "gkson-lab",
    "message": "Add Sentry error and performance monitoring",
    "tips": [
+    "main",
     "claude/amazing-lovelace-027do2"
    ]
   },
@@ -14,9 +15,7 @@
    "date": "2026-11-25T13:35:17Z",
    "author": "Claude",
    "message": "Publish a GitHub release from every push to main",
-   "tips": [
-    "main"
-   ]
+   "tips": []
   },
   {
    "sha": "73681ce972f9d341387a0ccdb5befd4c21e8c2c2",

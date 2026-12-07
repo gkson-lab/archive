@@ -13,6 +13,7 @@
     "@archival/glass": "workspace:*",
     "@archival/ui": "workspace:*",
     "@archival/viewers": "workspace:*",
+    "@sentry/react": "11.23.0",
     "@tauri-apps/api": "2",
     "@tauri-apps/plugin-dialog": "2",
     "@tauri-apps/plugin-opener": "2",

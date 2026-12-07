@@ -23,13 +23,16 @@ async fn api(method: String, params: Value, svc: tauri::State<'_, Service>, laun
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
-    if args.get(1).map(|a| a == "mcp").unwrap_or(false) {
+    let mcp = args.get(1).map(|a| a == "mcp").unwrap_or(false);
+    let _sentry = archival_service::telemetry::init(if mcp { "mcp" } else { "desktop" });
+    if mcp {
         let rt = tokio::runtime::Runtime::new().expect("runtime");
         rt.block_on(async {
             match Service::open(None) {
                 Ok(svc) => {
                     svc.start_background();
                     if let Err(e) = archival_mcp::serve_stdio(svc).await {
+                        archival_service::telemetry::report(&e);
                         eprintln!("archival mcp: {e:#}");
                     }
                 }
@@ -50,6 +53,7 @@ fn main() {
     let svc = match Service::open(None) {
         Ok(s) => s,
         Err(e) => {
+            archival_service::telemetry::report(&e);
             eprintln!("archival: couldn't open the vault: {e:#}");
             std::process::exit(1);
         }

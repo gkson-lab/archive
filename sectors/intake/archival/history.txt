@@ -1,4 +1,5 @@
-52aa953  2026-11-23  gkson  linux: turn off webkitgtk's dmabuf renderer to avoid blank windows; launch check waits for the ui (HEAD -> main, origin/main, origin/HEAD)
+9f32ed9  2026-12-07  gkson-lab  add sentry to the desktop app, cli and mcp server (HEAD -> main, origin/main, origin/claude/amazing-lovelace-027do2, origin/HEAD)
+52aa953  2026-11-23  gkson  linux: turn off webkitgtk's dmabuf renderer to avoid blank windows; launch check waits for the ui
 42b5411  2026-11-23  gkson  launch check: require the ui to reach the backend
 1555407  2026-11-23  gkson  terminal uses a system monospace font, files open in preview once loaded
 a0d7285  2026-11-23  gkson  launch the app on macos and linux in ci and keep screenshots

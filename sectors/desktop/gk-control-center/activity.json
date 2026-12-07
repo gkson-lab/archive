@@ -6,6 +6,7 @@
    "author": "gkson-lab",
    "message": "Add Sentry error and performance monitoring",
    "tips": [
+    "main",
     "claude/amazing-lovelace-027do2"
    ]
   },
@@ -14,9 +15,7 @@
    "date": "2026-10-19T15:52:32-05:00",
    "author": "gkson",
    "message": "Revert \"Show the odometer rollover instantly instead of racing the digits\"",
-   "tips": [
-    "main"
-   ]
+   "tips": []
   },
   {
    "sha": "f98b3985c197e5f35b32b5bfb4672e8cedd2d642",

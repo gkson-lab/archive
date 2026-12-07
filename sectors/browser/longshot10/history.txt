@@ -1,5 +1,5 @@
-b73f679  2026-12-06  gkson-lab  Add Sentry error and performance monitoring (origin/claude/amazing-lovelace-027do2)
-002c30a  2026-10-21  Claude  Phones: command lines take input at full width, with a Run button and no zoom; all tabs visible (HEAD -> main, origin/main, origin/HEAD)
+b73f679  2026-12-06  gkson-lab  Add Sentry error and performance monitoring (HEAD -> main, origin/main, origin/claude/amazing-lovelace-027do2, origin/HEAD)
+002c30a  2026-10-21  Claude  Phones: command lines take input at full width, with a Run button and no zoom; all tabs visible
 49b9962  2026-10-20  gkson  readme edit
 a236f1b  2026-10-20  gkson  Rename the repository to longshot10
 0e280a9  2026-10-20  Claude  Release notes: one page per release, with an index (tag: v3.4)

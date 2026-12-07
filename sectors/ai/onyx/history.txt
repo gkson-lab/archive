@@ -1,4 +1,6 @@
-47657fd  2026-11-30  Claude  The Onyx Agents demo, live on the website at /mac-demo/, and linked from the README (HEAD -> main, origin/main, origin/gh-pages, origin/HEAD)
+82cc6af  2026-12-06  gkson-lab  Add Sentry to Onyx Agents (HEAD -> main, origin/main, origin/gh-pages, origin/claude/amazing-lovelace-027do2, origin/HEAD)
+d1bebe6  2026-12-06  gkson-lab  Add Sentry error and performance monitoring
+47657fd  2026-11-30  Claude  The Onyx Agents demo, live on the website at /mac-demo/, and linked from the README
 f376c4f  2026-11-22  Claude  A demo of the app with no AI inside, in one HTML file for a Mac (origin/demo)
 a7613d2  2026-11-22  gkson  uses claude to merge over items from figma to finsih development
 983f895  2026-11-22  Claude  Themes: Standard, Liquid glass and Black chrome, chosen in Settings (origin/themes)

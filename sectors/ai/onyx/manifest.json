@@ -7,22 +7,22 @@
  "repo": "gkson-lab/onyx",
  "kind": "demo",
  "first": "2026-10-22",
- "last": "2026-11-30",
- "commits": 65,
+ "last": "2026-12-06",
+ "commits": 67,
  "pulls": {
   "open": 0,
   "total": 1
  },
- "signature": "565a603dfb53b28b1f817532f060b8b324ff1c35",
+ "signature": "083bf91f0cb75fe32c94e455f4e8736afdc7bbd9",
  "versions": [
   {
    "id": "demo",
    "branch": "main",
-   "head": "47657fd",
-   "sha": "47657fd1c5289c260f0b9b01bb0cf3330781b8a9",
-   "date": "2026-11-30",
-   "message": "The Onyx Agents demo, live on the website at /mac-demo/, and linked from the README",
-   "commits": 61,
+   "head": "82cc6af",
+   "sha": "82cc6af3e4bcb74c7135e43493ecc73bb654eac4",
+   "date": "2026-12-06",
+   "message": "Add Sentry to Onyx Agents",
+   "commits": 63,
    "files": [
     [
      "LICENSE",
@@ -38,7 +38,7 @@
     ],
     [
      "index.html",
-     42629
+     43391
     ],
     [
      "brand/README.md",

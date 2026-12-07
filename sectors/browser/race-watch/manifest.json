@@ -13,50 +13,11 @@
   "open": 0,
   "total": 0
  },
- "signature": "8ee179591271b1636b75cc2499c33fb375d24341",
+ "signature": "3f0bedddfd084074c5466baaaf09547a5fc95045",
  "versions": [
   {
    "id": "main",
    "branch": "main",
-   "head": "3244992",
-   "sha": "324499275ccf21c864f27fe7e99660a69e5da5c2",
-   "date": "2026-10-16",
-   "message": "f1-data-tracker-v1.0",
-   "commits": 1,
-   "files": [
-    [
-     ".gitignore",
-     40
-    ],
-    [
-     "LICENSE",
-     1059
-    ],
-    [
-     "README.md",
-     2616
-    ],
-    [
-     "Start Race Watch.bat",
-     655
-    ],
-    [
-     "f1-race-watch.html",
-     170318
-    ],
-    [
-     "f1-relay.js",
-     15708
-    ],
-    [
-     "package.json",
-     427
-    ]
-   ]
-  },
-  {
-   "id": "claude--amazing-lovelace-027do2",
-   "branch": "claude/amazing-lovelace-027do2",
    "head": "3aae26d",
    "sha": "3aae26d4391f3ed8868ef2313701304e67fb2c90",
    "date": "2026-12-06",
@@ -96,6 +57,17 @@
      459
     ]
    ]
+  },
+  {
+   "id": "claude--amazing-lovelace-027do2",
+   "branch": "claude/amazing-lovelace-027do2",
+   "head": "3aae26d",
+   "sha": "3aae26d4391f3ed8868ef2313701304e67fb2c90",
+   "date": "2026-12-06",
+   "message": "Add Sentry error and performance monitoring",
+   "commits": 2,
+   "files": [],
+   "same_as": "main"
   }
  ]
 }

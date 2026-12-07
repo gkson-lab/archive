@@ -5,6 +5,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
+  <!-- Sentry: errors and page-load timings, so breakages get noticed. No replay, no cookies, no IPs, no console lines. -->
+  <script src="https://browser.sentry-cdn.com/11.23.0/bundle.tracing.min.js" integrity="sha384-2YbXV5KQkGzJTAMFjIh8BNUmVNA5y7Y/x5XVi3Yck30DjyxfL8gCvuu2kKpqrYdw" crossorigin="anonymous"></script>
+  <script>
+    window.Sentry && Sentry.init({
+      dsn: "https://d74231fccdea0e657f6815dd05b0b926@o4512556870402048.ingest.us.sentry.io/4512556987973632",
+      environment: /^(localhost|127\.|\[::1\]|$)/.test(location.hostname) ? "development" : "production",
+      integrations: [Sentry.browserTracingIntegration()],
+      tracesSampleRate: 0.1,
+      beforeBreadcrumb: function (b) { return b.category === "console" ? null : b; }
+    });
+  </script>
 </head><body>
 <style>
 /* Layout: one phone-shaped wheel stage at a time (like the source Short), a results rail beside it on wide screens,

@@ -6,6 +6,7 @@
    "author": "gkson-lab",
    "message": "Add Sentry error and performance monitoring",
    "tips": [
+    "main",
     "claude/amazing-lovelace-027do2"
    ]
   },
@@ -30,9 +31,7 @@
    "date": "2026-11-27T21:18:38-05:00",
    "author": "gkson",
    "message": "Update README.md",
-   "tips": [
-    "main"
-   ]
+   "tips": []
   },
   {
    "sha": "6b07276eb330e443c2a4a674df244eee7ed77bdc",

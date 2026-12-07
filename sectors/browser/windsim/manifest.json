@@ -7,120 +7,17 @@
  "repo": "gkson-lab/windsim",
  "kind": "source",
  "first": "2026-11-14",
- "last": "2026-12-06",
+ "last": "2026-12-07",
  "commits": 6,
  "pulls": {
   "open": 0,
   "total": 0
  },
- "signature": "9a32577978e99fbb18e30352afd38f8f7c6b3692",
+ "signature": "9e5552b4a54068056a1f901fb26ce8c0816a6a3a",
  "versions": [
   {
    "id": "main",
    "branch": "main",
-   "head": "83fc08b",
-   "sha": "83fc08b2ae3b1a55bc1c4b7fdbcb471f18da9972",
-   "date": "2026-11-15",
-   "message": "Fit the tunnel to each subject, per-subject air, and a flat UI redesign",
-   "commits": 4,
-   "files": [
-    [
-     ".gitignore",
-     18
-    ],
-    [
-     "LICENSE",
-     1062
-    ],
-    [
-     "README.md",
-     5838
-    ],
-    [
-     "index.html",
-     9446
-    ],
-    [
-     "package-lock.json",
-     32469
-    ],
-    [
-     "package.json",
-     535
-    ],
-    [
-     "vite.config.js",
-     174
-    ],
-    [
-     ".github/workflows/pages.yml",
-     1038
-    ],
-    [
-     "docs/screenshot.png",
-     347552
-    ],
-    [
-     "src/loaders.js",
-     3164
-    ],
-    [
-     "src/main.js",
-     45543
-    ],
-    [
-     "src/style.css",
-     10316
-    ],
-    [
-     "src/presets/index.js",
-     38268
-    ],
-    [
-     "src/presets/kit.js",
-     11571
-    ],
-    [
-     "src/sim/kernel.js",
-     13084
-    ],
-    [
-     "src/sim/voxelize.js",
-     6841
-    ],
-    [
-     "src/sim/worker.js",
-     2878
-    ],
-    [
-     "src/viz/colormaps.js",
-     1936
-    ],
-    [
-     "src/viz/field.js",
-     2426
-    ],
-    [
-     "src/viz/slice.js",
-     3962
-    ],
-    [
-     "src/viz/streaks.js",
-     7364
-    ],
-    [
-     "src/viz/voxels.js",
-     2937
-    ],
-    [
-     "test/kernel.test.js",
-     2568
-    ]
-   ]
-  },
-  {
-   "id": "claude--amazing-lovelace-027do2",
-   "branch": "claude/amazing-lovelace-027do2",
    "head": "6c2a4d3",
    "sha": "6c2a4d3971cb653c4bdffd1b963a110831b6dbfd",
    "date": "2026-12-06",
@@ -226,6 +123,17 @@
    ]
   },
   {
+   "id": "claude--amazing-lovelace-027do2",
+   "branch": "claude/amazing-lovelace-027do2",
+   "head": "6c2a4d3",
+   "sha": "6c2a4d3971cb653c4bdffd1b963a110831b6dbfd",
+   "date": "2026-12-06",
+   "message": "Add Sentry error and performance monitoring",
+   "commits": 5,
+   "files": [],
+   "same_as": "main"
+  },
+  {
    "id": "claude--exciting-shannon-b4yeu2",
    "branch": "claude/exciting-shannon-b4yeu2",
    "head": "83fc08b",
@@ -233,16 +141,108 @@
    "date": "2026-11-15",
    "message": "Fit the tunnel to each subject, per-subject air, and a flat UI redesign",
    "commits": 4,
-   "files": [],
-   "same_as": "main"
+   "files": [
+    [
+     ".gitignore",
+     18
+    ],
+    [
+     "LICENSE",
+     1062
+    ],
+    [
+     "README.md",
+     5838
+    ],
+    [
+     "index.html",
+     9446
+    ],
+    [
+     "package-lock.json",
+     32469
+    ],
+    [
+     "package.json",
+     535
+    ],
+    [
+     "vite.config.js",
+     174
+    ],
+    [
+     ".github/workflows/pages.yml",
+     1038
+    ],
+    [
+     "docs/screenshot.png",
+     347552
+    ],
+    [
+     "src/loaders.js",
+     3164
+    ],
+    [
+     "src/main.js",
+     45543
+    ],
+    [
+     "src/style.css",
+     10316
+    ],
+    [
+     "src/presets/index.js",
+     38268
+    ],
+    [
+     "src/presets/kit.js",
+     11571
+    ],
+    [
+     "src/sim/kernel.js",
+     13084
+    ],
+    [
+     "src/sim/voxelize.js",
+     6841
+    ],
+    [
+     "src/sim/worker.js",
+     2878
+    ],
+    [
+     "src/viz/colormaps.js",
+     1936
+    ],
+    [
+     "src/viz/field.js",
+     2426
+    ],
+    [
+     "src/viz/slice.js",
+     3962
+    ],
+    [
+     "src/viz/streaks.js",
+     7364
+    ],
+    [
+     "src/viz/voxels.js",
+     2937
+    ],
+    [
+     "test/kernel.test.js",
+     2568
+    ]
+   ]
   },
   {
    "id": "gh-pages",
    "branch": "gh-pages",
-   "head": "d3be19f",
-   "sha": "d3be19f7643a1f2f934a4641ad6961f737a08a53",
-   "date": "2026-11-15",
-   "message": "Deploy 83fc08b2ae3b1a55bc1c4b7fdbcb471f18da9972",
+   "head": "cb74723",
+   "sha": "cb74723ff470851bf4c455510b1e5048688abf9b",
+   "date": "2026-12-07",
+   "message": "Deploy 6c2a4d3971cb653c4bdffd1b963a110831b6dbfd",
    "commits": 1,
    "files": [
     [
@@ -482,8 +482,8 @@
      18728
     ],
     [
-     "assets/index-ppYQdkQC.js",
-     767427
+     "assets/index-CCOp6ev8.js",
+     934357
     ],
     [
      "assets/worker-nvwU_o6j.js",

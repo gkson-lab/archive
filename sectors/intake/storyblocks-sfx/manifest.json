@@ -1,0 +1,98 @@
+{
+ "name": "storyblocks-sfx",
+ "title": "storyblocks sfx",
+ "sector": "intake",
+ "summary": "storyblocks sound effects catalog",
+ "source": "https://github.com/gkson-lab/storyblocks-sfx",
+ "repo": "gkson-lab/storyblocks-sfx",
+ "kind": "source",
+ "first": "2026-12-07",
+ "last": "2026-12-07",
+ "commits": 3,
+ "pulls": {
+  "open": 0,
+  "total": 0
+ },
+ "signature": "3a5cc6c58756478999bbdcceef8ac58723c78d81",
+ "versions": [
+  {
+   "id": "main",
+   "branch": "main",
+   "head": "f2e5f17",
+   "sha": "f2e5f17aa2ad23aa0f518f864b7da650abffe546",
+   "date": "2026-12-07",
+   "message": "Add angelic heavenly choir SFX",
+   "commits": 3,
+   "files": [
+    [
+     "README.md",
+     1657
+    ],
+    [
+     "sounds/angelic-heavenly-choir.mp3",
+     756380
+    ],
+    [
+     "sounds/angelic-heavenly-choir.wav",
+     1865878
+    ],
+    [
+     "sounds/clock-ticking-looping.mp3",
+     642750
+    ],
+    [
+     "sounds/clock-ticking-looping.wav",
+     4245928
+    ],
+    [
+     "sounds/fanfare-short-announce.mp3",
+     167321
+    ],
+    [
+     "sounds/fanfare-short-announce.wav",
+     1101102
+    ],
+    [
+     "sounds/flashback-transition-flyby.mp3",
+     207978
+    ],
+    [
+     "sounds/flashback-transition-flyby.wav",
+     904194
+    ],
+    [
+     "sounds/flashback-whoosh.mp3",
+     150509
+    ],
+    [
+     "sounds/flashback-whoosh.wav",
+     651502
+    ],
+    [
+     "sounds/phone-hang-up.mp3",
+     24155
+    ],
+    [
+     "sounds/phone-hang-up.wav",
+     153068
+    ],
+    [
+     "sounds/rendered-video-sound.mp3",
+     245684
+    ],
+    [
+     "sounds/rendered-video-sound.wav",
+     1610460
+    ],
+    [
+     "sounds/school-bell-long-ringing.mp3",
+     585408
+    ],
+    [
+     "sounds/school-bell-long-ringing.wav",
+     3865918
+    ]
+   ]
+  }
+ ]
+}
