@@ -1,6 +1,15 @@
 {
  "commits": [
   {
+   "sha": "b73f679daabfd285b2e117e1a48219e4c1a76cbe",
+   "date": "2026-12-06T22:35:44Z",
+   "author": "gkson-lab",
+   "message": "Add Sentry error and performance monitoring",
+   "tips": [
+    "claude/amazing-lovelace-027do2"
+   ]
+  },
+  {
    "sha": "002c30acddfd951137a960b802d54fec40e1dea1",
    "date": "2026-10-21T02:44:21Z",
    "author": "Claude",

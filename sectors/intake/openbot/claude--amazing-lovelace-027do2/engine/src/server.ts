@@ -16,6 +16,7 @@ import type { EngineEvent, Think } from './types.ts';
 import { THINK } from './types.ts';
 import { KEY_SECRET, RemoteControl } from './remote.ts';
 import { findOllama, testOllama } from './tailscale.ts';
+import { report, setCrashReports } from './sentry.ts';
 import { InputError } from './util.ts';
 import type { WebFiles } from './web.ts';
 
@@ -50,6 +51,8 @@ const SETTINGS = {
   'checklist.dismissed': z.boolean(),
   // Look for a newer openbot on GitHub when the app opens.
   'update.check': z.boolean(),
+  // Send crash reports (errors and timings, never chat text or keys) to the developers. On unless switched off.
+  'crash.reports': z.boolean(),
 } as const;
 
 /** Whether a request came from this PC or from another device on the tailnet. */
@@ -541,6 +544,7 @@ export function routes(engine: Engine): Route[] {
       valid.push([k, r.data]);
     }
     for (const [k, v] of valid) engine.store.setSetting(k, v);
+    if ('crash.reports' in b) setCrashReports(b['crash.reports'] !== false);
     if ('ollama.url' in b) engine.setOllamaUrl((b['ollama.url'] as string) || null);
     if (valid.some(([k]) => k.startsWith('remote.')) && engine.remote) {
       if (engine.store.setting('remote.enabled', false) && !engine.remote.key) engine.remote.newKey();
@@ -659,6 +663,7 @@ export function handler(engine: Engine, o: HandlerOptions, table: Route[] = rout
     } catch (e) {
       const status = e instanceof HttpError ? e.status : e instanceof BusyError ? 409 : e instanceof z.ZodError || e instanceof InputError ? 400 : 500;
       const message = e instanceof z.ZodError ? z.prettifyError(e) : (e as Error).message || String(e);
+      if (status === 500) report(e, `${req.method} ${pathname.replace(/\/[^/]*\d[^/]*/g, '/:id')}`);
       res = json({ error: message }, status);
     }
     for (const [k, v] of Object.entries(cors)) res.headers.set(k, v);

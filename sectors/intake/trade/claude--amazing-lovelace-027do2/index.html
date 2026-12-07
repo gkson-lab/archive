@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<!-- Sentry: errors and page-load timings, so breakages get noticed. No replay, no cookies, no IPs, no console lines. -->
+<script src="https://browser.sentry-cdn.com/11.23.0/bundle.tracing.min.js" integrity="sha384-2YbXV5KQkGzJTAMFjIh8BNUmVNA5y7Y/x5XVi3Yck30DjyxfL8gCvuu2kKpqrYdw" crossorigin="anonymous"></script>
+<script>
+  window.Sentry && Sentry.init({
+    dsn: "https://6fbea767f62980dd5cda2de336a97258@o4512556870402048.ingest.us.sentry.io/4512556989808640",
+    environment: /^(localhost|127\.|\[::1\]|$)/.test(location.hostname) ? "development" : "production",
+    integrations: [Sentry.browserTracingIntegration()],
+    tracesSampleRate: 0.1,
+    beforeBreadcrumb: function (b) { return b.category === "console" ? null : b; }
+  });
+</script>
+<script>/* pick the theme before first paint: saved choice, else the system's light/dark setting */
+try { var tbT = localStorage.getItem("tb-theme"); document.documentElement.dataset.theme = tbT === "light" || tbT === "dark" ? tbT : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); } catch (e) {}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trade Box</title>
+<meta name="description" content="Evolving AI trading bots on a simulated US stock market.">
+<meta name="theme-color" content="#161b21">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161b21">
+<meta name="color-scheme" content="dark light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trade Box">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="update-repo" content="gkson-lab/trade">
+<meta name="update-branch" content="main">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="wordmark">Trade Box</span><span class="tag" id="modeTag">Simulated market</span></div>
+  <button type="button" class="mode-switch" id="modeSwitch" role="switch" aria-checked="false" aria-describedby="modeSwitchHint">
+    <span class="track" aria-hidden="true"><span class="knob"></span></span>
+    <span class="mode-label">Final training mode</span>
+  </button>
+  <span class="sr-only" id="modeSwitchHint">Switches between the simulated market and training the trading bot on real price data you load.</span>
+  <div class="ticker sim-only" aria-label="SIM 500 index">
+    <span class="ticker-name">SIM 500</span>
+    <span id="idxVal" class="num strong">5,000.00</span>
+    <span id="idxChg" class="num chg">0.00%</span>
+  </div>
+  <div class="ticker sim-only" aria-label="SIM VIX volatility index"><span class="ticker-name keep">VIX</span><span id="vixVal" class="num">—</span></div>
+  <div class="regime sim-only"><span class="muted">Regime</span> <span id="regime" class="badge">Neutral</span></div>
+  <div class="clock sim-only"><span id="clockDate" class="num">2027-01-04</span> <span id="clockTime" class="num muted">9:30 AM</span></div>
+  <div class="genbox sim-only">
+    <span class="muted">Gen</span> <span id="genNum" class="num strong">1</span><span class="muted">/</span><span id="genTotal" class="num">6</span>
+    <span class="muted">Day</span> <span id="genDay" class="num">1</span><span class="muted">/</span><span id="genDays" class="num">10</span>
+    <div class="progress" aria-hidden="true"><div id="genProgress"></div></div>
+  </div>
+  <div class="controls">
+    <button id="btnPlay" class="btn primary sim-only" type="button" aria-label="Start simulation">Start</button>
+    <label class="sr-only" for="speed">Speed</label>
+    <select id="speed" class="select sim-only" aria-label="Speed">
+      <option value="1">1 bar/s</option>
+      <option value="4">4 bars/s</option>
+      <option value="15" selected>15 bars/s</option>
+      <option value="60">60 bars/s</option>
+      <option value="0">Max</option>
+    </select>
+    <button id="btnFinish" class="btn sim-only" type="button">Finish</button>
+    <button id="btnData" class="btn sim-only" type="button">Data</button>
+    <button id="btnNew" class="btn sim-only" type="button">New run</button>
+    <button id="btnDataBot" class="btn databot" type="button" aria-haspopup="dialog" aria-label="Trading data bot" title="Trading data bot">
+      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 3v12m0 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm12-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 0v3a3 3 0 0 1-3 3H9"/></svg>
+      <span>Trading data bot</span><span class="dot" id="dataBotDot" hidden></span>
+    </button>
+    <button id="btnPalette" class="btn cmdk" type="button" aria-haspopup="dialog" aria-label="Commands and search">
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m21 21-4.3-4.3M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg>
+      <kbd id="palKbd">Ctrl+K</kbd>
+    </button>
+    <button id="btnTheme" class="btn icon" type="button" aria-label="Toggle light or dark theme" title="Light or dark (double-click: follow the system)">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="update-bar" id="updateBar" role="status" hidden>
+  <span id="updateText"></span>
+  <button type="button" class="btn primary" id="btnUpdate">Reload</button>
+  <button type="button" class="btn" id="btnUpdateLater">Later</button>
+</div>
+
+<div class="final-banner" id="finalBanner" role="status" hidden>
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3 2 20h20L12 3Zm0 6v5m0 3v.5"/></svg>
+  <p><strong>You are in final training mode.</strong> The bot learns from the real price data you load here, not from the simulated market.
+  Its results are estimates from past prices, not investment advice, and it never places orders.</p>
+  <button type="button" class="btn" id="btnLeaveFinal">Back to the simulation</button>
+</div>
+
+<main class="layout" id="layout">
+  <section class="panel markets" id="pMarkets" aria-labelledby="hMarkets">
+    <div class="panel-head">
+      <h2 id="hMarkets">Markets</h2>
+      <span id="symCount" class="muted num"></span>
+    </div>
+    <div class="market-filters">
+      <label class="sr-only" for="search">Search symbols</label>
+      <input id="search" class="input" type="search" placeholder="Search symbol or name" autocomplete="off" spellcheck="false">
+      <div class="seg" role="tablist" aria-label="Market list filter">
+        <button type="button" role="tab" class="seg-btn active" data-filter="all" aria-selected="true">All</button>
+        <button type="button" role="tab" class="seg-btn" data-filter="sp" aria-selected="false">S&amp;P</button>
+        <button type="button" role="tab" class="seg-btn" data-filter="gain" aria-selected="false">Gainers</button>
+        <button type="button" role="tab" class="seg-btn" data-filter="lose" aria-selected="false">Losers</button>
+        <button type="button" role="tab" class="seg-btn" data-filter="held" aria-selected="false">Held</button>
+      </div>
+      <label class="sr-only" for="sectorSel">Sector</label>
+      <select id="sectorSel" class="select full" aria-label="Sector"><option value="-1">All sectors</option></select>
+    </div>
+    <div class="list-head"><span>Symbol</span><span>Last</span><span>Chg</span></div>
+    <div id="mList" class="vlist" tabindex="0" role="listbox" aria-label="Symbols"><div id="mListInner" class="vlist-inner"></div></div>
+  </section>
+
+  <section class="panel chart" id="pChart" aria-labelledby="chartSym">
+    <div class="chart-head">
+      <div class="chart-title">
+        <h2 id="chartSym">SIM 500</h2>
+        <span id="chartName" class="muted"></span>
+      </div>
+      <div class="chart-stats">
+        <div><span class="k">Last</span><span id="csLast" class="num strong"></span></div>
+        <div><span class="k">Chg</span><span id="csChg" class="num"></span></div>
+        <div><span class="k">High</span><span id="csHigh" class="num"></span></div>
+        <div><span class="k">Low</span><span id="csLow" class="num"></span></div>
+        <div><span class="k">Vol</span><span id="csVol" class="num"></span></div>
+        <div><span class="k">Bid / Ask</span><span id="csBA" class="num"></span></div>
+      </div>
+      <div class="seg" role="tablist" aria-label="Timeframe">
+        <button type="button" role="tab" class="seg-btn active" data-tf="5m" aria-selected="true">5m</button>
+        <button type="button" role="tab" class="seg-btn" data-tf="1D" aria-selected="false">1D</button>
+      </div>
+    </div>
+    <div class="chart-tools" role="toolbar" aria-label="Chart tools">
+      <div class="seg" role="group" aria-label="Chart type">
+        <button type="button" class="seg-btn active" data-ctype="candle" aria-pressed="true">Candles</button>
+        <button type="button" class="seg-btn" data-ctype="line" aria-pressed="false">Line</button>
+        <button type="button" class="seg-btn" data-ctype="area" aria-pressed="false">Area</button>
+      </div>
+      <div class="toggles" role="group" aria-label="Indicators">
+        <button type="button" class="tog i-sma20" data-ind="sma20" aria-pressed="true">SMA 20</button>
+        <button type="button" class="tog i-sma50" data-ind="sma50" aria-pressed="false">SMA 50</button>
+        <button type="button" class="tog i-bb" data-ind="bb" aria-pressed="false">Bollinger</button>
+        <button type="button" class="tog i-vwap" data-ind="vwap" id="indVwap" aria-pressed="false">VWAP</button>
+      </div>
+      <span class="legend-trades" aria-hidden="true"><i class="tri up"></i>bot buys <i class="tri down"></i>bot sells</span>
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button type="button" class="btn icon small" id="btnZoomOut" aria-label="Zoom out" title="Zoom out (−)">−</button>
+        <button type="button" class="btn icon small" id="btnZoomIn" aria-label="Zoom in" title="Zoom in (+). Pinch or scroll on the chart, drag to pan.">+</button>
+        <button type="button" class="btn small" id="btnLive" hidden title="Back to the latest bars (0 or double-click the chart)">Live</button>
+      </div>
+    </div>
+    <div class="fund-row" id="fundRow" aria-label="Fundamentals and technicals">
+      <div><span class="k">Mkt cap</span><span id="fCap" class="num"></span></div>
+      <div><span class="k">P/E</span><span id="fPE" class="num"></span></div>
+      <div><span class="k">EPS (TTM)</span><span id="fEPS" class="num"></span></div>
+      <div><span class="k">Div yield</span><span id="fDiv" class="num"></span></div>
+      <div><span class="k">Short int.</span><span id="fSI" class="num"></span></div>
+      <div><span class="k">RSI 14</span><span id="fRSI" class="num"></span></div>
+      <div><span class="k">ATR</span><span id="fATR" class="num"></span></div>
+      <div><span class="k">VWAP</span><span id="fVWAP" class="num"></span></div>
+      <div><span class="k">6M range</span><span id="fRange" class="num"></span></div>
+      <div><span class="k">Beta</span><span id="fBeta" class="num"></span></div>
+    </div>
+    <div class="chart-wrap"><canvas id="mainChart" aria-label="Price chart. Scroll or pinch to zoom, drag to pan, double-click for the latest bars." role="img"></canvas></div>
+    <div class="minis-head"><h3>Live charts</h3><span class="muted">Most held by bots, then biggest movers. Select one to open it.</span></div>
+    <div id="minis" class="minis"></div>
+  </section>
+
+  <section class="panel feed" id="pFeed" aria-label="News and activity">
+    <div class="panel-head">
+      <div class="seg" role="tablist" aria-label="Feed">
+        <button type="button" role="tab" class="seg-btn active" data-feed="news" aria-selected="true">News</button>
+        <button type="button" role="tab" class="seg-btn" data-feed="trades" aria-selected="false">Bot trades</button>
+        <button type="button" role="tab" class="seg-btn" data-feed="sectors" aria-selected="false">Sectors</button>
+      </div>
+    </div>
+    <div id="feedNews" class="feed-body"></div>
+    <div id="feedTrades" class="feed-body" hidden></div>
+    <div id="feedSectors" class="feed-body sectors" hidden></div>
+  </section>
+
+  <section class="panel bots" id="pBots" aria-labelledby="hBots">
+    <div class="panel-head">
+      <h2 id="hBots">Bots</h2>
+      <span class="muted num" id="botCount"></span>
+    </div>
+    <div class="bot-summary">
+      <div><span class="k">Avg P/L</span><span id="bsAvg" class="num strong"></span></div>
+      <div><span class="k">Best</span><span id="bsBest" class="num"></span></div>
+      <div><span class="k">In profit</span><span id="bsUp" class="num"></span></div>
+    </div>
+    <div class="list-head bots-head"><span>Bot</span><span>Equity</span><span>P/L</span></div>
+    <ol id="botList" class="bot-list"></ol>
+  </section>
+</main>
+
+<main class="final" id="finalView" hidden aria-labelledby="finalTitle">
+  <div class="final-inner">
+    <header class="final-head">
+      <h1 id="finalTitle">Final training</h1>
+      <p>Load daily prices, train the bot, check how it did on dates it never saw, then read its chances for each stock's next move.</p>
+    </header>
+
+    <section class="step" aria-labelledby="hData">
+      <h2 id="hData"><span class="step-n">1</span>Price data in</h2>
+      <p class="hint">One CSV per symbol (a Yahoo Finance download works: Date, Open, High, Low, Close, Adj Close, Volume), or one CSV with a symbol column.
+        A .zip of CSVs works too. Several years of daily prices for 20 or more symbols give the bot something to learn from.</p>
+      <label class="drop" id="fDrop" for="fFiles">
+        <span class="drop-title">Choose price files</span>
+        <span class="hint">or drop them here · .csv, .txt or .zip</span>
+        <input id="fFiles" type="file" accept=".csv,.txt,.zip,text/csv,application/zip" multiple>
+      </label>
+      <div class="row-actions">
+        <button type="button" class="btn" id="fSample">Try it with simulated prices</button>
+        <span class="hint">Builds 40 symbols and about 2 years of daily prices from the simulator, clearly marked as practice data.</span>
+      </div>
+      <div id="fDataSummary" class="data-summary" hidden></div>
+      <div class="field narrow" id="fBenchField" hidden>
+        <label class="label" for="fBench">Market to compare against</label>
+        <select class="select full" id="fBench"></select>
+        <span class="hint">Pick an index fund you loaded (SPY, QQQ ...) or let the bot average all your symbols.</span>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="hSet">
+      <h2 id="hSet"><span class="step-n">2</span>Settings</h2>
+      <div class="set-grid">
+        <div class="field"><label class="label" for="fHorizon">Holding period</label>
+          <select class="select full" id="fHorizon"><option value="1">1 trading day</option><option value="3">3 trading days</option><option value="5" selected>5 trading days (a week)</option>
+            <option value="10">10 trading days</option><option value="20">20 trading days (a month)</option></select></div>
+        <div class="field"><label class="label" for="fThreshold">Big move (%)</label>
+          <input class="input" id="fThreshold" type="number" min="0.1" max="50" step="0.1" value="2" inputmode="decimal">
+          <span class="hint">Also estimates the chance of rising or falling by more than this.</span></div>
+        <div class="field"><label class="label" for="fModel">Model</label>
+          <select class="select full" id="fModel"><option value="gbm">Boosted decision trees</option><option value="logistic">Logistic regression (simple)</option></select></div>
+        <div class="field"><label class="label" for="fAmount">Amount per trade ($)</label>
+          <input class="input" id="fAmount" type="number" min="1" step="any" value="10000" inputmode="decimal">
+          <span class="hint">Turns percentages into dollar profit and loss.</span></div>
+        <div class="field"><label class="label" for="fBuyAt">Buy when chance of rising is at least (%)</label>
+          <input class="input" id="fBuyAt" type="number" min="50" max="95" step="1" value="55" inputmode="decimal"></div>
+        <div class="field"><label class="label" for="fTopK">Backtest: stocks bought each period</label>
+          <input class="input" id="fTopK" type="number" min="1" max="100" step="1" value="5"></div>
+        <div class="field"><label class="label" for="fCost">Trading cost per side (basis points)</label>
+          <input class="input" id="fCost" type="number" min="0" max="200" step="1" value="10"></div>
+        <div class="field"><label class="label" for="fStop">Stop loss (%)</label>
+          <input class="input" id="fStop" type="number" min="0.5" max="90" step="0.5" value="8" inputmode="decimal"></div>
+        <div class="field"><label class="label" for="fTarget">Take profit (%)</label>
+          <input class="input" id="fTarget" type="number" min="0.5" max="500" step="0.5" value="15" inputmode="decimal"></div>
+      </div>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="fStops" checked> Use the stop loss and take profit in the backtest</label>
+        <label class="check"><input type="checkbox" id="fShort"> Allow short selling</label>
+        <label class="check"><input type="checkbox" id="fRefit" checked> After testing, retrain on all the data for the final predictions</label>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn" id="fFromBot">Use the best simulated bot's risk rules</button>
+        <span class="hint" id="fFromBotHint">Copies stop loss, take profit and number of positions from the top bot of your current simulation run.</span>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="hTrain">
+      <h2 id="hTrain"><span class="step-n">3</span>Train and test</h2>
+      <p class="hint">The bot trains on the oldest 70% of dates, tunes on the next 15%, and is scored on the newest 15%, which it never sees while learning.
+        Every trade enters at the next day's open, so nothing uses information it couldn't have had.</p>
+      <div class="row-actions">
+        <button type="button" class="btn primary big" id="fTrain" disabled>Train the bot</button>
+        <span class="hint" id="fTrainHint">Load price data first.</span>
+      </div>
+      <div class="train-progress" id="fProgress" hidden>
+        <div class="bar" aria-hidden="true"><div id="fProgressBar"></div></div>
+        <span id="fProgressText" role="status"></span>
+      </div>
+      <p class="err" id="fErr" role="alert" hidden></p>
+    </section>
+
+    <section class="step" id="fResults" aria-labelledby="hRes" hidden>
+      <h2 id="hRes"><span class="step-n">4</span>How it did on dates it never saw</h2>
+      <div class="verdict" id="fVerdict"></div>
+      <div class="kpis" id="fKpis"></div>
+      <h3>Backtest on the test dates</h3>
+      <p class="hint" id="fBtHint"></p>
+      <canvas class="equity-chart" id="fEquity" role="img"></canvas>
+      <div class="two-col">
+        <div><h3>Are its chances honest?</h3><p class="hint">The bot's raw score against how often stocks really rose on test dates. The chances in step 5 are already corrected with checks like this, so they match what actually happened.</p><div id="fCal"></div></div>
+        <div><h3>What it pays attention to</h3><div id="fImp"></div></div>
+      </div>
+      <h3>Outcomes by confidence</h3>
+      <p class="hint">Test-date predictions split into ten groups from least to most confident. The returns are what actually happened over the holding period.</p>
+      <div id="fRanges"></div>
+    </section>
+
+    <section class="step" id="fPredSec" aria-labelledby="hPred" hidden>
+      <h2 id="hPred"><span class="step-n">5</span>Predictions and chances of profit or loss</h2>
+      <div class="verdict" id="fPredWarn" hidden></div>
+      <p class="hint" id="fPredHint"></p>
+      <div class="row-actions">
+        <label class="label" for="fSignalFilter">Show</label>
+        <select class="select" id="fSignalFilter"><option value="">All symbols</option><option value="Buy">Buy</option><option value="Hold">Hold</option><option value="Avoid">Avoid</option><option value="Short">Short</option></select>
+      </div>
+      <div id="fPreds"></div>
+    </section>
+
+    <section class="step" aria-labelledby="hOut">
+      <h2 id="hOut"><span class="step-n">6</span>Results out, model in</h2>
+      <div class="export-grid">
+        <div class="export"><b>Full results</b><span class="hint">Summary, predictions, calibration, outcome ranges, backtest, every trade, feature importance, every test prediction, data quality.</span>
+          <button type="button" class="btn primary" id="fOutXlsx" disabled>Download .xlsx</button></div>
+        <div class="export"><b>Predictions</b><span class="hint">Chances, expected return, likely range and dollar P/L for every symbol.</span>
+          <button type="button" class="btn" id="fOutCsv" disabled>Download .csv</button></div>
+        <div class="export"><b>Trained model</b><span class="hint">Save the bot and load it later to predict on new prices without retraining.</span>
+          <button type="button" class="btn" id="fOutModel" disabled>Download .json</button></div>
+        <div class="export"><b>Training table</b><span class="hint">Every symbol-day with the bot's 26 inputs (x_) and outcomes (y_), for training your own models.</span>
+          <button type="button" class="btn" id="fOutTrain" disabled>Download .csv</button></div>
+        <div class="export wide"><b>Load a saved model</b>
+          <span class="hint">Predicts on the price data loaded in step 1. If that data runs past the model's training dates, it also scores the model on the new dates.</span>
+          <label class="label" for="fModelFile">Model file (.json)</label>
+          <input id="fModelFile" class="input file" type="file" accept=".json,application/json">
+          <button type="button" class="btn" id="fUseModel">Predict with this model</button>
+          <p class="err" id="fModelErr" role="alert" hidden></p></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<nav class="mobile-tabs" aria-label="Panels">
+  <button type="button" data-panel="pMarkets">Markets</button>
+  <button type="button" data-panel="pChart" class="active">Chart</button>
+  <button type="button" data-panel="pBots">Bots</button>
+  <button type="button" data-panel="pFeed">News</button>
+</nav>
+
+<div class="gen-toast" id="genToast" role="status" aria-live="polite" hidden></div>
+
+<footer class="statusbar">
+  <span id="status">Ready. Press Start.</span>
+  <span class="muted"><span id="updateStatus">Checking GitHub for updates…</span> · Fictional market: real US symbols, simulated prices. Not investment advice.</span>
+</footer>
+
+<dialog id="dlgNew" aria-labelledby="dlgNewTitle">
+  <form method="dialog" id="formNew" class="dlg">
+    <h2 id="dlgNewTitle">New run</h2>
+    <div class="field">
+      <span class="label" id="lblPop">Starting bots</span>
+      <div class="pop-row">
+        <button type="button" class="btn" id="popHalf" aria-label="Halve starting bots">Halve</button>
+        <output id="popOut" class="num strong" aria-labelledby="lblPop">20</output>
+        <button type="button" class="btn" id="popDouble" aria-label="Double starting bots">Double</button>
+      </div>
+      <p class="hint" id="popHint">Gen 1: 20 bots. Gen 2: pairs breed one child each, 10 bots. Gen 3 on: pairs have twins, back to 20.</p>
+    </div>
+    <div class="grid2">
+      <div class="field"><label class="label" for="inGens">Generations</label><input class="input" id="inGens" type="number" min="2" max="100000" value="6" required>
+        <label class="check"><input type="checkbox" id="inForever"> Run forever, until I press Finish</label></div>
+      <div class="field"><label class="label" for="inDays">Trading days per generation</label><input class="input" id="inDays" type="number" min="1" max="120" value="10" required></div>
+      <div class="field"><label class="label" for="inCash">Starting cash per bot ($)</label><input class="input" id="inCash" type="number" min="100" max="1000000000000" step="any" value="100000" required inputmode="decimal">
+        <span class="hint">Every bot starts every generation with this much.</span></div>
+      <div class="field"><label class="label" for="inSeed">Seed</label><input class="input" id="inSeed" type="number" min="1" max="2147483647" value="20270104" required></div>
+      <div class="field"><label class="label" for="inFit">Breeding picks by</label>
+        <select class="select full" id="inFit"><option value="return">Total return</option><option value="risk">Return minus half max drawdown</option></select></div>
+      <div class="field"><label class="label" for="inMut">Mutation</label>
+        <select class="select full" id="inMut"><option value="0.5">Low (0.5x)</option><option value="1" selected>Normal</option><option value="2">High (2x)</option><option value="4">Wild (4x)</option></select>
+        <span class="hint">How much children's genes and alleles drift from their parents'.</span></div>
+    </div>
+    <fieldset class="breed" id="breedBox">
+      <legend>Breeding</legend>
+      <div class="field"><label class="label" for="inBreed">Preset</label>
+        <select class="select full" id="inBreed"></select></div>
+      <div class="grid2">
+        <div class="field"><label class="label" for="inPool">Who can breed</label>
+          <select class="select full" id="inPool" aria-describedby="poolHint"></select><span class="hint" id="poolHint"></span></div>
+        <div class="field"><label class="label" for="inPair">How they pair up</label>
+          <select class="select full" id="inPair" aria-describedby="pairHint"></select><span class="hint" id="pairHint"></span></div>
+        <div class="field" id="fThresh"><label class="label" for="inThresh" id="lblThresh">Return level (%)</label>
+          <input class="input" id="inThresh" type="number" step="0.1" inputmode="decimal"></div>
+        <div class="field" id="fThresh2"><label class="label" for="inThresh2">Upper return level (%)</label>
+          <input class="input" id="inThresh2" type="number" step="0.1" inputmode="decimal"></div>
+        <div class="field" id="fPct"><label class="label" for="inPct">Share of the generation (%)</label>
+          <input class="input" id="inPct" type="number" min="1" max="100" step="1"></div>
+        <div class="field" id="fBrackets"><label class="label" for="inBrackets">Brackets</label>
+          <select class="select full" id="inBrackets"></select></div>
+        <div class="field" id="fLevels"><label class="label" for="inLevels">Profit levels (%), comma-separated</label>
+          <input class="input" id="inLevels" type="text" inputmode="decimal" spellcheck="false">
+          <span class="hint">-2, 0, 2 makes four brackets: below -2%, -2 to 0%, 0 to 2%, 2% and up.</span></div>
+      </div>
+      <fieldset class="field" id="fAllowed"><legend class="label">Brackets that can breed</legend><div id="allowedBoxes" class="checks"></div></fieldset>
+      <p class="breed-summary" id="breedSummary"></p>
+    </fieldset>
+    <div class="field"><label class="label" for="inSamples">Training samples per day</label>
+      <select class="select full" id="inSamples">
+        <option value="0">Off (smallest data)</option>
+        <option value="50">50 stocks a day (lean)</option>
+        <option value="150" selected>150 stocks a day</option>
+        <option value="400">400 stocks a day (big model, big files)</option>
+      </select>
+      <span class="hint">Stocks the bots hold and stocks with news that day are always sampled too. This is the biggest table in the training data.</span></div>
+    <div class="grid2">
+      <div class="field"><label class="label" for="inSymbols">Market size</label>
+        <select class="select full" id="inSymbols">
+          <option value="0" selected>Full market (every symbol)</option>
+          <option value="3000">3,000 symbols (faster)</option>
+          <option value="1500">1,500 symbols (older laptops, phones)</option>
+          <option value="500">500 symbols (fastest, lowest memory)</option>
+        </select>
+        <span class="hint">Biggest companies are kept. Fewer symbols means more bots and more speed on the same machine.</span></div>
+      <div class="field"><span class="label">Background</span>
+        <label class="check"><input type="checkbox" id="inBackground" checked> Keep running when this tab or window is in the background</label>
+        <span class="hint">Drawing pauses while hidden, so the simulation gets the whole processor.</span></div>
+    </div>
+    <div class="field"><label class="label" for="inBudget">Memory for trade-level data</label>
+      <select class="select full" id="inBudget">
+        <option value="3000000">About 150 MB (phones)</option>
+        <option value="8000000" selected>About 400 MB</option>
+        <option value="30000000">About 1.5 GB (desktop with plenty of memory)</option>
+      </select>
+      <p class="hint">Long and endless runs drop the oldest generations' trade-level rows once this fills up, and keep per-bot history for the last 300 generations. The generation and genetics tables are always kept in full. To keep everything, download the generation CSVs as you go, or use the CLI or the cloud workflow, which write every generation to disk.</p>
+    </div>
+    <p class="err" id="newErr" role="alert" hidden></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn" id="btnCancelNew">Cancel</button>
+      <button type="submit" class="btn primary" id="btnStartNew">Build the box</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgDocs" aria-labelledby="dlgDocsTitle">
+  <form class="dlg" id="formDocs">
+    <div class="dlg-top"><h2 id="dlgDocsTitle">Trading data bot</h2>
+      <button type="button" class="btn icon" id="btnCloseDocs" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="hint">Sends the data your bots collect to the internal documents repository as a pull request, under your GitHub account.
+      It lands in <code>shelf-12-trading-data/</code> with a confidential header and document ID, following the repository's handling rules.</p>
+    <fieldset class="field plain"><legend class="label">What to send</legend>
+      <label class="check"><input type="radio" name="docsWhat" value="sim" id="docsWhatSim" checked> <span id="docsSimLabel">This simulation run</span></label>
+      <label class="check"><input type="radio" name="docsWhat" value="final" id="docsWhatFinal"> <span id="docsFinalLabel">Latest final training results</span></label>
+    </fieldset>
+    <div class="grid2">
+      <div class="field"><label class="label" for="docsRepo">Repository</label><input class="input" id="docsRepo" type="text" spellcheck="false" autocomplete="off"></div>
+      <div class="field"><label class="label" for="docsBase">Into branch</label><input class="input" id="docsBase" type="text" value="main" spellcheck="false" autocomplete="off"></div>
+    </div>
+    <div class="field"><label class="label" for="docsToken">GitHub token</label>
+      <input class="input" id="docsToken" type="password" autocomplete="off" spellcheck="false" aria-describedby="docsTokenHint">
+      <span class="hint" id="docsTokenHint">Kept only in this browser and sent only to api.github.com. Never saved to any repository.</span>
+      <label class="check"><input type="checkbox" id="docsRemember"> Remember on this device (otherwise it's forgotten when you close the tab)</label>
+      <details class="how"><summary>How to make a token</summary>
+        <ol>
+          <li>On GitHub, open Settings, then Developer settings, then Personal access tokens, then Fine-grained tokens, and choose Generate new token.</li>
+          <li>Resource owner: <b>gk-research-group</b>. Repository access: only <b>internal-documents-</b>.</li>
+          <li>Repository permissions: <b>Contents</b> read and write, <b>Pull requests</b> read and write. Nothing else.</li>
+          <li>If the organization requires approval for fine-grained tokens, approve it as an owner.</li>
+        </ol>
+      </details>
+    </div>
+    <div class="field"><label class="check"><input type="checkbox" id="docsAuto"> Send automatically (on by default): open a pull request when a run or a training finishes. The repository's bot merges it for you</label>
+      <span class="hint">In endless runs the run's pull request is also updated every <input class="input tiny" id="docsEvery" type="number" min="1" max="10000" value="25" aria-label="Generations between updates"> generations.</span></div>
+    <div class="dlg-actions left">
+      <button type="submit" class="btn primary" id="btnDocsSend">Open pull request</button>
+      <button type="button" class="btn" id="btnDocsZip">Download the bundle (.zip)</button>
+      <a class="btn link-btn" id="docsUpload" href="#" target="_blank" rel="noopener">GitHub's upload page</a>
+    </div>
+    <p class="hint" id="docsZipHint">No token, or GitHub blocked on this page? Download the bundle, open GitHub's upload page, drop the files in, and pick "Create a new branch and start a pull request".</p>
+    <p class="docs-status" id="docsStatus" role="status"></p>
+    <p class="err" id="docsErr" role="alert" hidden></p>
+  </form>
+</dialog>
+
+<dialog id="dlgPalette" class="palette" aria-label="Commands and search">
+  <div class="pal">
+    <div class="pal-top">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m21 21-4.3-4.3M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg>
+      <input id="palInput" class="pal-input" type="text" role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list"
+        placeholder="Type an action, a symbol or a bot" autocomplete="off" spellcheck="false">
+    </div>
+    <ul id="palList" class="pal-list" role="listbox" aria-label="Results"></ul>
+    <p class="pal-foot">↑ ↓ to move · Enter to run · Esc to close · Single keys work anywhere: Space start/pause, 1–5 speed, N new run, D data, C chart type, + − zoom, ← → pan, ↑ ↓ symbols</p>
+  </div>
+</dialog>
+
+<dialog id="dlgFinish" aria-labelledby="dlgFinishTitle">
+  <div class="dlg">
+    <h2 id="dlgFinishTitle">Finish the run</h2>
+    <p class="hint">Either way the report opens with every table ready to download.</p>
+    <div class="dlg-actions left">
+      <button type="button" class="btn primary" id="btnStopAfter">Stop after this generation</button>
+      <button type="button" class="btn" id="btnEndNow">End now</button>
+      <button type="button" class="btn" id="btnCancelFinish">Keep running</button>
+    </div>
+    <p class="hint">End now sells every position at market and scores the partial generation.</p>
+  </div>
+</dialog>
+
+<dialog id="dlgBot" aria-labelledby="dlgBotTitle">
+  <div class="dlg wide">
+    <div class="dlg-top"><h2 id="dlgBotTitle">Bot</h2><button type="button" class="btn icon" id="btnCloseBot" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="botDetail"></div>
+  </div>
+</dialog>
+
+<dialog id="dlgReport" aria-labelledby="dlgReportTitle">
+  <div class="dlg wide">
+    <div class="dlg-top"><h2 id="dlgReportTitle">Report and data</h2><button type="button" class="btn icon" id="btnCloseReport" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="reportBody"></div>
+    <section class="exports" aria-labelledby="hExports">
+      <h3 id="hExports">Export</h3>
+      <p class="hint" id="exportNote"></p>
+      <div class="export-grid">
+        <div class="export"><b>Master workbook</b><span class="hint">All 18 tables with every generation stacked, plus one sheet per generation.</span>
+          <button type="button" class="btn primary" id="btnXlsx">Download .xlsx</button></div>
+        <div class="export"><b>Generation CSVs</b><span class="hint">A .zip with a gen-0001, gen-0002 ... folder of CSVs for each generation, plus run-level CSVs.</span>
+          <button type="button" class="btn" id="btnGenZip">Download .zip</button></div>
+        <div class="export"><b>Training data</b><span class="hint">Model-ready CSVs: labeled market samples, labeled round trips, bot generations and the family tree. Inputs start with x_, targets with y_.</span>
+          <button type="button" class="btn" id="btnTrainZip">Download .zip</button></div>
+        <div class="export"><b>Every bot, individually</b><span class="hint">A .zip with a folder per bot: profile, generations, daily ledger, round trips, trades, positions, sector and symbol P/L.</span>
+          <button type="button" class="btn" id="btnBotZip">Download .zip</button></div>
+        <div class="export"><b>Bot ledger workbook</b><span class="hint">An index of every bot plus one daily-ledger sheet per bot.</span>
+          <button type="button" class="btn" id="btnBotBook">Download .xlsx</button></div>
+        <div class="export"><b>One bot</b>
+          <label class="sr-only" for="botSel">Bot</label><select id="botSel" class="select full"></select>
+          <button type="button" class="btn" id="btnOneBot">Download .xlsx</button></div>
+        <div class="export"><b>One table</b>
+          <label class="sr-only" for="csvSel">Table</label><select id="csvSel" class="select full"></select>
+          <button type="button" class="btn" id="btnCsv">Download .csv</button></div>
+        <div class="export wide"><b>Combine CSVs into one spreadsheet</b>
+          <span class="hint">Pick any CSVs or .zip files from earlier downloads, from this run or previous ones. Files with the same name (all the trades.csv files, for example) are stacked into one sheet with a source column.</span>
+          <label class="label" for="combineFiles">CSV or .zip files</label>
+          <input id="combineFiles" class="input file" type="file" accept=".csv,.zip,text/csv,application/zip" multiple>
+          <button type="button" class="btn" id="btnCombine">Combine and download .xlsx</button>
+          <p class="err" id="combineErr" role="alert" hidden></p></div>
+      </div>
+    </section>
+  </div>
+</dialog>
+
+<script src="js/symbols.js"></script>
+<script src="js/rng.js"></script>
+<script src="js/news.js"></script>
+<script src="js/market.js"></script>
+<script src="js/bots.js"></script>
+<script src="js/breeding.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/report.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/final.js"></script>
+<script src="js/app.js"></script>
+<script src="js/final-ui.js"></script>
+<script src="js/docs-push.js"></script>
+<script src="js/docs-ui.js"></script>
+<script src="js/updates.js"></script>
+<script src="vendor/xlsx.full.min.js" defer></script>
+</body>
+</html>

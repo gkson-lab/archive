@@ -21,6 +21,7 @@ import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { Engine, VERSION } from './engine.ts';
 import { Secrets } from './secrets.ts';
+import { flush, log, report, setCrashReports, startSentry } from './sentry.ts';
 import { serve } from './server.ts';
 import { loadWeb } from './web.ts';
 
@@ -35,6 +36,10 @@ export function defaultDataDir(): string {
   if (process.platform === 'darwin') return join(homedir(), 'Library', 'Application Support', 'openbot');
   return join(process.env.XDG_DATA_HOME ?? join(homedir(), '.local', 'share'), 'openbot');
 }
+
+startSentry({ version: VERSION });
+process.on('uncaughtException', (e) => report(e, 'uncaught'));
+process.on('unhandledRejection', (e) => report(e, 'unhandled-rejection'));
 
 const say = (o: object) => process.stdout.write(`OPENBOT ${JSON.stringify(o)}\n`);
 
@@ -52,6 +57,8 @@ const engine = new Engine({ dataDir, secrets, persist: (name, value) => say({ st
 const web = await loadWeb(arg('web'));
 const server = serve(engine, { port, token, web });
 engine.port = server.port ?? port;
+setCrashReports(engine.store.setting<boolean>('crash.reports', true) !== false);
+log.info('engine started', { platform: process.platform, version: VERSION });
 
 // Keys from the app. When the app goes away its end of the pipe closes, and the engine goes with it.
 if (!process.stdin.isTTY) {
@@ -70,6 +77,7 @@ async function shutdown(): Promise<void> {
   closing = true;
   await server.stop(true);
   await engine.close().catch(() => {});
+  await flush().catch(() => {});
   process.exit(0);
 }
 process.on('SIGINT', () => void shutdown());

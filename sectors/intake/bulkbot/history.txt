@@ -1,3 +1,4 @@
+253f60e  2026-12-06  gkson-lab  Add Sentry error and performance monitoring (origin/claude/amazing-lovelace-027do2)
 c60a744  2026-11-28  Claude  Don't overwrite the index status with '+0 new cards' (origin/claude/pokemon-tcg-bulk-scanner-9kyx7f)
 4cd5cd2  2026-11-28  Claude  Never show a silent black screen; load card data from Pages on app-only deploys
 71bcccb  2026-11-27  gkson  Update README.md (HEAD -> main, origin/main, origin/HEAD)

@@ -1,3 +1,4 @@
+f1829d4  2026-12-06  gkson-lab  Add Sentry error and performance monitoring (origin/claude/amazing-lovelace-027do2)
 4537625  2026-10-19  gkson  Revert "Show the odometer rollover instantly instead of racing the digits" (HEAD -> main, origin/main, origin/HEAD)
 f98b398  2026-10-19  gkson  Show the odometer rollover instantly instead of racing the digits
 268354c  2026-10-18  gkson  Replace main with gklabs Device Manager 1.1 (redesign)

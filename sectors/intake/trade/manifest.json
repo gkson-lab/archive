@@ -7,13 +7,13 @@
  "repo": "gkson-lab/trade",
  "kind": "source",
  "first": "2026-11-22",
- "last": "2026-11-25",
- "commits": 22,
+ "last": "2026-12-06",
+ "commits": 23,
  "pulls": {
   "open": 0,
   "total": 1
  },
- "signature": "c4f64e7f8f128f91770c597e039bc12b91a312a0",
+ "signature": "1e1dd6b3ea968edd7a980eecbfad56438150406f",
  "versions": [
   {
    "id": "main",
@@ -55,6 +55,221 @@
     [
      "index.html",
      39433
+    ],
+    [
+     "manifest.webmanifest",
+     691
+    ],
+    [
+     "package.json",
+     606
+    ],
+    [
+     "sw.js",
+     1279
+    ],
+    [
+     ".github/workflows/simulate.yml",
+     4484
+    ],
+    [
+     ".github/workflows/test.yml",
+     349
+    ],
+    [
+     ".github/workflows/train.yml",
+     2777
+    ],
+    [
+     "css/app.css",
+     34798
+    ],
+    [
+     "data/source/amex.json",
+     117962
+    ],
+    [
+     "data/source/nasdaq.json",
+     1661551
+    ],
+    [
+     "data/source/nyse.json",
+     1078758
+    ],
+    [
+     "data/source/sp500.csv",
+     53594
+    ],
+    [
+     "dist/trade-box.html",
+     1820612
+    ],
+    [
+     "docs/DATASET.md",
+     7264
+    ],
+    [
+     "js/app.js",
+     71198
+    ],
+    [
+     "js/bots.js",
+     34516
+    ],
+    [
+     "js/breeding.js",
+     17920
+    ],
+    [
+     "js/charts.js",
+     25183
+    ],
+    [
+     "js/docs-push.js",
+     19325
+    ],
+    [
+     "js/docs-ui.js",
+     8070
+    ],
+    [
+     "js/final-ui.js",
+     19823
+    ],
+    [
+     "js/final.js",
+     46824
+    ],
+    [
+     "js/market.js",
+     42199
+    ],
+    [
+     "js/news.js",
+     13304
+    ],
+    [
+     "js/report.js",
+     16213
+    ],
+    [
+     "js/rng.js",
+     3855
+    ],
+    [
+     "js/sim.js",
+     41975
+    ],
+    [
+     "js/symbols.js",
+     340828
+    ],
+    [
+     "js/updates.js",
+     4841
+    ],
+    [
+     "tests/docs.js",
+     8336
+    ],
+    [
+     "tests/final.js",
+     6285
+    ],
+    [
+     "tests/market_stats.js",
+     2865
+    ],
+    [
+     "tests/run.js",
+     17121
+    ],
+    [
+     "tools/bench.js",
+     1779
+    ],
+    [
+     "tools/build_single.js",
+     2621
+    ],
+    [
+     "tools/build_symbols.py",
+     3484
+    ],
+    [
+     "tools/check-updates.js",
+     2881
+    ],
+    [
+     "tools/combine.js",
+     3061
+    ],
+    [
+     "tools/docs_node.js",
+     5313
+    ],
+    [
+     "tools/final_train.js",
+     7513
+    ],
+    [
+     "tools/parallel.js",
+     2265
+    ],
+    [
+     "tools/train_model.py",
+     8201
+    ],
+    [
+     "vendor/xlsx.LICENSE.txt",
+     11355
+    ],
+    [
+     "vendor/xlsx.full.min.js",
+     881727
+    ]
+   ]
+  },
+  {
+   "id": "claude--amazing-lovelace-027do2",
+   "branch": "claude/amazing-lovelace-027do2",
+   "head": "ded1667",
+   "sha": "ded1667dc07ba80ad320ad738eca19b772148fe7",
+   "date": "2026-12-06",
+   "message": "Add Sentry error and performance monitoring",
+   "commits": 23,
+   "files": [
+    [
+     ".gitignore",
+     29
+    ],
+    [
+     "README.md",
+     30340
+    ],
+    [
+     "cli.js",
+     10395
+    ],
+    [
+     "icon-180.png",
+     2266
+    ],
+    [
+     "icon-192.png",
+     2175
+    ],
+    [
+     "icon-512.png",
+     8522
+    ],
+    [
+     "icon.svg",
+     435
+    ],
+    [
+     "index.html",
+     40184
     ],
     [
      "manifest.webmanifest",

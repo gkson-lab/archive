@@ -7,22 +7,22 @@
  "repo": "gkson-lab/openbot",
  "kind": "source",
  "first": "2026-12-03",
- "last": "2026-12-05",
- "commits": 18,
+ "last": "2026-12-06",
+ "commits": 19,
  "pulls": {
   "open": 0,
   "total": 1
  },
- "signature": "206d497b8e728433553ffa5e526d271c27122ef2",
+ "signature": "d60f0b30f1fbbac881222f3c3ccaa6aa24e0463e",
  "versions": [
   {
    "id": "claude--amazing-lovelace-027do2",
    "branch": "claude/amazing-lovelace-027do2",
-   "head": "f8e99cb",
-   "sha": "f8e99cb85e1c77e5f56423101d4ec7ed2773832b",
-   "date": "2026-12-05",
-   "message": "Publish the new website to docs/",
-   "commits": 18,
+   "head": "5cb25cd",
+   "sha": "5cb25cdbd16b0959a1b9a8cad686a8c38c099376",
+   "date": "2026-12-06",
+   "message": "Add Sentry crash reports to the engine, app and website",
+   "commits": 19,
    "files": [
     [
      ".gitattributes",
@@ -46,7 +46,7 @@
     ],
     [
      "README.md",
-     7083
+     7704
     ],
     [
      "THIRD_PARTY_NOTICES.md",
@@ -82,11 +82,11 @@
     ],
     [
      "app/package-lock.json",
-     128971
+     133608
     ],
     [
      "app/package.json",
-     1171
+     1204
     ],
     [
      "app/tsconfig.json",
@@ -94,7 +94,7 @@
     ],
     [
      "app/vite.config.ts",
-     646
+     762
     ],
     [
      "app/public/favicon.svg",
@@ -105,12 +105,16 @@
      12840
     ],
     [
+     "app/src/env.d.ts",
+     106
+    ],
+    [
      "app/src/index.css",
      13220
     ],
     [
      "app/src/main.tsx",
-     760
+     1017
     ],
     [
      "app/src/components/BotFace.tsx",
@@ -189,8 +193,12 @@
      766
     ],
     [
+     "app/src/lib/sentry.ts",
+     2075
+    ],
+    [
      "app/src/lib/store.ts",
-     7688
+     8005
     ],
     [
      "app/src/lib/tauri.ts",
@@ -202,7 +210,7 @@
     ],
     [
      "app/src/lib/types.ts",
-     6556
+     6591
     ],
     [
      "app/src/views/AgentsView.tsx",
@@ -234,7 +242,7 @@
     ],
     [
      "app/src/views/SettingsView.tsx",
-     9738
+     10048
     ],
     [
      "app/src-tauri/Cargo.lock",
@@ -250,7 +258,7 @@
     ],
     [
      "app/src-tauri/tauri.conf.json",
-     1465
+     1511
     ],
     [
      "app/src-tauri/capabilities/default.json",
@@ -362,7 +370,7 @@
     ],
     [
      "docs/index.html",
-     26129
+     26336
     ],
     [
      "docs/assets/bricolage-grotesque-latin-ext-standard-normal-qp-RdZgh.woff2",
@@ -421,20 +429,20 @@
      8004
     ],
     [
-     "docs/assets/index-BZrA2f6R.js",
-     808630
-    ],
-    [
      "docs/assets/index-CqwrVNhs.css",
      60917
     ],
     [
+     "docs/assets/index-Dp0Rk3Hu.js",
+     972810
+    ],
+    [
      "engine/bun.lock",
-     29596
+     40235
     ],
     [
      "engine/package.json",
-     750
+     780
     ],
     [
      "engine/tsconfig.json",
@@ -482,7 +490,7 @@
     ],
     [
      "engine/src/main.ts",
-     3925
+     4371
     ],
     [
      "engine/src/memory.ts",
@@ -513,8 +521,12 @@
      1861
     ],
     [
+     "engine/src/sentry.ts",
+     3603
+    ],
+    [
      "engine/src/server.ts",
-     29751
+     30129
     ],
     [
      "engine/src/tailscale.ts",
@@ -534,7 +546,7 @@
     ],
     [
      "engine/src/web.ts",
-     4871
+     4917
     ],
     [
      "engine/src/models/anthropic.ts",
@@ -618,15 +630,15 @@
     ],
     [
      "site/index.html",
-     26029
+     26236
     ],
     [
      "site/package-lock.json",
-     43915
+     47790
     ],
     [
      "site/package.json",
-     614
+     649
     ],
     [
      "site/tsconfig.json",
@@ -674,7 +686,7 @@
     ],
     [
      "site/src/main.ts",
-     10654
+     10673
     ],
     [
      "site/src/play.css",
@@ -687,6 +699,10 @@
     [
      "site/src/sections.ts",
      23747
+    ],
+    [
+     "site/src/sentry.ts",
+     622
     ],
     [
      "site/src/stage.ts",
@@ -705,11 +721,11 @@
   {
    "id": "main",
    "branch": "main",
-   "head": "f8e99cb",
-   "sha": "f8e99cb85e1c77e5f56423101d4ec7ed2773832b",
-   "date": "2026-12-05",
-   "message": "Publish the new website to docs/",
-   "commits": 18,
+   "head": "5cb25cd",
+   "sha": "5cb25cdbd16b0959a1b9a8cad686a8c38c099376",
+   "date": "2026-12-06",
+   "message": "Add Sentry crash reports to the engine, app and website",
+   "commits": 19,
    "files": [],
    "same_as": "claude--amazing-lovelace-027do2"
   }

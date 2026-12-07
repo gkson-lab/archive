@@ -28,7 +28,7 @@ const TYPES: Record<string, string> = {
 };
 
 /** The pages may load only themselves; the engine's API is on the same address. */
-export const WEB_CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+export const WEB_CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://o4512556870402048.ingest.us.sentry.io; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 
 function walk(dir: string, root: string, out: WebFiles): void {
   for (const e of readdirSync(dir, { withFileTypes: true })) {

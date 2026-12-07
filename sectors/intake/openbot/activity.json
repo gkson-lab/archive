@@ -1,14 +1,21 @@
 {
  "commits": [
   {
-   "sha": "f8e99cb85e1c77e5f56423101d4ec7ed2773832b",
-   "date": "2026-12-05T04:58:32Z",
+   "sha": "5cb25cdbd16b0959a1b9a8cad686a8c38c099376",
+   "date": "2026-12-06T22:23:08Z",
    "author": "gkson-lab",
-   "message": "Publish the new website to docs/",
+   "message": "Add Sentry crash reports to the engine, app and website",
    "tips": [
     "main",
     "claude/amazing-lovelace-027do2"
    ]
+  },
+  {
+   "sha": "f8e99cb85e1c77e5f56423101d4ec7ed2773832b",
+   "date": "2026-12-05T04:58:32Z",
+   "author": "gkson-lab",
+   "message": "Publish the new website to docs/",
+   "tips": []
   },
   {
    "sha": "8445fe5afb24c87f720b7723994548d29311c64e",

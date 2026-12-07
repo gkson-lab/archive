@@ -276,6 +276,7 @@ export interface Settings {
   'remote.port': number | null;
   'checklist.dismissed': boolean | null;
   'update.check': boolean | null;
+  'crash.reports': boolean | null;
 }
 
 export interface EngineEvent {

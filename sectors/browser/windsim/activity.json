@@ -1,8 +1,17 @@
 {
  "commits": [
   {
+   "sha": "6c2a4d3971cb653c4bdffd1b963a110831b6dbfd",
+   "date": "2026-12-06T22:35:49Z",
+   "author": "gkson-lab",
+   "message": "Add Sentry error and performance monitoring",
+   "tips": [
+    "claude/amazing-lovelace-027do2"
+   ]
+  },
+  {
    "sha": "d3be19f7643a1f2f934a4641ad6961f737a08a53",
-   "date": "2026-11-15T03:48:21+00:00",
+   "date": "2026-11-15T03:48:21Z",
    "author": "github-actions[bot]",
    "message": "Deploy 83fc08b2ae3b1a55bc1c4b7fdbcb471f18da9972",
    "tips": [
@@ -11,7 +20,7 @@
   },
   {
    "sha": "83fc08b2ae3b1a55bc1c4b7fdbcb471f18da9972",
-   "date": "2026-11-15T03:47:15+00:00",
+   "date": "2026-11-15T03:47:15Z",
    "author": "Claude",
    "message": "Fit the tunnel to each subject, per-subject air, and a flat UI redesign",
    "tips": [
@@ -21,14 +30,14 @@
   },
   {
    "sha": "6ab02bb088a76a6b3121c20b58d82322baee2515",
-   "date": "2026-11-15T03:02:44+00:00",
+   "date": "2026-11-15T03:02:44Z",
    "author": "Claude",
    "message": "More realistic models, air physics and telemetry; publish via gh-pages",
    "tips": []
   },
   {
    "sha": "880e60e5242f43a1e8e292b305db61988cd83288",
-   "date": "2026-11-15T02:42:39+00:00",
+   "date": "2026-11-15T02:42:39Z",
    "author": "Claude",
    "message": "Add Zephyr 3D wind tunnel and GitHub Pages deployment",
    "tips": []

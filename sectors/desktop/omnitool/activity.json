@@ -1,6 +1,22 @@
 {
  "commits": [
   {
+   "sha": "d801971eab7d8eaa5e517791e18d249fe13969d7",
+   "date": "2026-12-06T22:37:47Z",
+   "author": "gkson-lab",
+   "message": "Add Sentry to the desktop edition",
+   "tips": [
+    "claude/amazing-lovelace-027do2"
+   ]
+  },
+  {
+   "sha": "f26a1158806c459b5a157907169111997596de5e",
+   "date": "2026-12-06T22:35:48Z",
+   "author": "gkson-lab",
+   "message": "Add Sentry error and performance monitoring",
+   "tips": []
+  },
+  {
    "sha": "23f887a329fb8a21f705722f85720e2597b2a624",
    "date": "2026-10-22T20:40:46-05:00",
    "author": "gkson",
