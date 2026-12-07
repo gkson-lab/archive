@@ -185,6 +185,9 @@ export function SettingsView() {
               </Button>
             </Row>
           )}
+          <Row label="Crash reports" hint="When something breaks, send the error and where it happened so it can be fixed. Never your chats, prompts, files or keys.">
+            <Switch on={s['crash.reports'] !== false} onChange={(v) => set('crash.reports', v)} label="Send crash reports" />
+          </Row>
           {inTauri && (
             <Row label="Restart the engine" hint="If answers stop or a connector hangs. Chats that are answering stop.">
               <Button

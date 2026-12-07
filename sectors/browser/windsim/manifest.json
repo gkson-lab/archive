@@ -7,13 +7,13 @@
  "repo": "gkson-lab/windsim",
  "kind": "source",
  "first": "2026-11-14",
- "last": "2026-11-15",
- "commits": 5,
+ "last": "2026-12-06",
+ "commits": 6,
  "pulls": {
   "open": 0,
   "total": 0
  },
- "signature": "fb7b0f69d7090557bafd1d401a6f24db1ec2a7db",
+ "signature": "9a32577978e99fbb18e30352afd38f8f7c6b3692",
  "versions": [
   {
    "id": "main",
@@ -67,6 +67,113 @@
     [
      "src/main.js",
      45543
+    ],
+    [
+     "src/style.css",
+     10316
+    ],
+    [
+     "src/presets/index.js",
+     38268
+    ],
+    [
+     "src/presets/kit.js",
+     11571
+    ],
+    [
+     "src/sim/kernel.js",
+     13084
+    ],
+    [
+     "src/sim/voxelize.js",
+     6841
+    ],
+    [
+     "src/sim/worker.js",
+     2878
+    ],
+    [
+     "src/viz/colormaps.js",
+     1936
+    ],
+    [
+     "src/viz/field.js",
+     2426
+    ],
+    [
+     "src/viz/slice.js",
+     3962
+    ],
+    [
+     "src/viz/streaks.js",
+     7364
+    ],
+    [
+     "src/viz/voxels.js",
+     2937
+    ],
+    [
+     "test/kernel.test.js",
+     2568
+    ]
+   ]
+  },
+  {
+   "id": "claude--amazing-lovelace-027do2",
+   "branch": "claude/amazing-lovelace-027do2",
+   "head": "6c2a4d3",
+   "sha": "6c2a4d3971cb653c4bdffd1b963a110831b6dbfd",
+   "date": "2026-12-06",
+   "message": "Add Sentry error and performance monitoring",
+   "commits": 5,
+   "files": [
+    [
+     ".gitignore",
+     18
+    ],
+    [
+     "LICENSE",
+     1062
+    ],
+    [
+     "README.md",
+     5838
+    ],
+    [
+     "index.html",
+     9446
+    ],
+    [
+     "package-lock.json",
+     36322
+    ],
+    [
+     "package.json",
+     570
+    ],
+    [
+     "vite.config.js",
+     174
+    ],
+    [
+     ".github/workflows/pages.yml",
+     1038
+    ],
+    [
+     "docs/screenshot.png",
+     347552
+    ],
+    [
+     "src/loaders.js",
+     3164
+    ],
+    [
+     "src/main.js",
+     45565
+    ],
+    [
+     "src/sentry.js",
+     629
     ],
     [
      "src/style.css",

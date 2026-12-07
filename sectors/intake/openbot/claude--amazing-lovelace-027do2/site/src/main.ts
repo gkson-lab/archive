@@ -1,3 +1,4 @@
+import './sentry';
 import './styles.css';
 import './play.css';
 import './blueprint.css';

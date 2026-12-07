@@ -1,3 +1,4 @@
+import { setCrashReports } from './sentry.ts';
 // The interface's shared state: one small store, read with useApp(selector) so a screen only redraws for what it uses.
 import { useSyncExternalStore } from 'react';
 import { api, ApiError } from './api.ts';
@@ -64,6 +65,7 @@ export interface AppState {
 }
 
 const EMPTY_SETTINGS: Settings = {
+  'crash.reports': null,
   think: null,
   profanity: null,
   'persona.custom': null,
@@ -169,11 +171,13 @@ export async function refreshRemote(): Promise<void> {
 }
 export async function refreshSettings(): Promise<void> {
   const settings = await api<Settings>('/settings');
+  setCrashReports(settings['crash.reports'] !== false);
   setState((s) => ({ settings, draft: { ...s.draft, think: settings.think ?? s.draft.think, roleId: settings['role.default'] ?? s.draft.roleId } }));
 }
 
 export async function loadAll(): Promise<void> {
   const [chats, roles, personas, settings, pulls] = await Promise.all([api<Chat[]>('/chats'), api<Role[]>('/roles'), api<Persona[]>('/personas'), api<Settings>('/settings'), api<Pull[]>('/models/pulls')]);
+  setCrashReports(settings['crash.reports'] !== false);
   setState((s) => ({
     chats,
     roles,
@@ -193,10 +197,12 @@ export async function loadAll(): Promise<void> {
 export async function saveSetting<K extends keyof Settings>(key: K, value: Settings[K]): Promise<void> {
   const before = state.settings[key];
   setState((s) => ({ settings: { ...s.settings, [key]: value } }));
+  if (key === 'crash.reports') setCrashReports(value !== false);
   try {
     await api('/settings', { method: 'PATCH', json: { [key]: value } });
   } catch (e) {
     setState((s) => ({ settings: { ...s.settings, [key]: before } }));
+    if (key === 'crash.reports') setCrashReports(before !== false);
     throw e;
   }
 }

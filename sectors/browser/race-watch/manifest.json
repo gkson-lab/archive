@@ -7,13 +7,13 @@
  "repo": "gkson-lab/formula-one-live-data-tracker",
  "kind": "source",
  "first": "2026-10-16",
- "last": "2026-10-16",
- "commits": 1,
+ "last": "2026-12-06",
+ "commits": 2,
  "pulls": {
   "open": 0,
   "total": 0
  },
- "signature": "3190c43a3ba22d6ff784147f303c558400b5a538",
+ "signature": "8ee179591271b1636b75cc2499c33fb375d24341",
  "versions": [
   {
    "id": "main",
@@ -51,6 +51,49 @@
     [
      "package.json",
      427
+    ]
+   ]
+  },
+  {
+   "id": "claude--amazing-lovelace-027do2",
+   "branch": "claude/amazing-lovelace-027do2",
+   "head": "3aae26d",
+   "sha": "3aae26d4391f3ed8868ef2313701304e67fb2c90",
+   "date": "2026-12-06",
+   "message": "Add Sentry error and performance monitoring",
+   "commits": 2,
+   "files": [
+    [
+     ".gitignore",
+     40
+    ],
+    [
+     "LICENSE",
+     1059
+    ],
+    [
+     "README.md",
+     2616
+    ],
+    [
+     "Start Race Watch.bat",
+     636
+    ],
+    [
+     "f1-race-watch.html",
+     171091
+    ],
+    [
+     "f1-relay.js",
+     16563
+    ],
+    [
+     "package-lock.json",
+     22571
+    ],
+    [
+     "package.json",
+     459
     ]
    ]
   }

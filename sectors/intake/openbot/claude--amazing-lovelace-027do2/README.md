@@ -43,6 +43,12 @@ Each time openbot opens, it asks GitHub whether there's a newer openbot. If ther
 
 After an update, **Restart now** closes openbot and runs the start file again. The start file rebuilds the app in its own window and opens it. Turn the check off, or check by hand, under **Settings → Updates**. "Check for updates" is also in the command palette (Ctrl K).
 
+## Crash reports
+
+When something breaks, openbot sends a crash report to [Sentry](https://sentry.io): the error, its stack, which part of openbot it came from (engine, app or website) and how long requests took. It never sends your chats, prompts, answers, files, memory or keys: request bodies, user data and console lines are stripped before anything leaves the PC, and anything shaped like a key is replaced with `[key]` (`engine/src/sentry.ts`, `app/src/lib/sentry.ts`).
+
+Turn it off in Settings > Crash reports, or for one run with `OPENBOT_SENTRY=0`. Point it at your own Sentry project with `OPENBOT_SENTRY_DSN`.
+
 ## Use it from your phone, or run models on another PC
 
 openbot works over [Tailscale](https://tailscale.com), a private network between your own devices. It can open on your phone or laptop while it runs on your PC, and it can use the graphics card of another PC on your tailnet.

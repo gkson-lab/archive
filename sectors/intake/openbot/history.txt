@@ -1,4 +1,5 @@
-f8e99cb  2026-12-05  gkson-lab  Publish the new website to docs/ (HEAD -> claude/amazing-lovelace-027do2, origin/main, origin/claude/amazing-lovelace-027do2, origin/HEAD)
+5cb25cd  2026-12-06  gkson-lab  Add Sentry crash reports to the engine, app and website (HEAD -> claude/amazing-lovelace-027do2, origin/main, origin/claude/amazing-lovelace-027do2, origin/HEAD)
+f8e99cb  2026-12-05  gkson-lab  Publish the new website to docs/
 8445fe5  2026-12-05  gkson-lab  Website: black, white and orange, hands-on sections, and the BLUE blueprint
 89b5a2e  2026-12-05  gkson-lab  Update from GitHub, asking when the app opens
 dc27161  2026-12-05  gkson-lab  App: calm workspace layout, command palette, shortcuts, compare, sign-in sheet, phone screen

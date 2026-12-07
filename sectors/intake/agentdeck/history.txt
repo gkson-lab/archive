@@ -1,3 +1,4 @@
+10a5aeb  2026-12-06  gkson-lab  Add Sentry error and performance monitoring (origin/claude/amazing-lovelace-027do2)
 e0e0f96  2026-11-25  Claude  Publish a GitHub release from every push to main (HEAD -> main, tag: v0.1.0, origin/main, origin/HEAD)
 73681ce  2026-11-25  Claude  Build installers on every push to main and attach them to published releases
 f558a33  2026-11-25  Claude  Make agentdeck a desktop app for macOS, Windows and Linux

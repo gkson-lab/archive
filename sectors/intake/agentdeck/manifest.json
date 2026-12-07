@@ -7,13 +7,13 @@
  "repo": "gkson-lab/agentdeck",
  "kind": "source",
  "first": "2026-11-25",
- "last": "2026-11-25",
- "commits": 4,
+ "last": "2026-12-06",
+ "commits": 5,
  "pulls": {
   "open": 0,
   "total": 0
  },
- "signature": "fe5e1900f1fdfa22029cceb90011c6465eafb1c0",
+ "signature": "725da4a3c606569dc2142983580ae4ea76ec5ca2",
  "versions": [
   {
    "id": "main",
@@ -103,6 +103,109 @@
     [
      "src/server.ts",
      11101
+    ],
+    [
+     "src/store.ts",
+     3570
+    ],
+    [
+     "src/types.ts",
+     2362
+    ]
+   ]
+  },
+  {
+   "id": "claude--amazing-lovelace-027do2",
+   "branch": "claude/amazing-lovelace-027do2",
+   "head": "10a5aeb",
+   "sha": "10a5aeb7e7a0f6cf48465000a527c69a2ab65665",
+   "date": "2026-12-06",
+   "message": "Add Sentry error and performance monitoring",
+   "commits": 5,
+   "files": [
+    [
+     ".gitignore",
+     50
+    ],
+    [
+     "LICENSE",
+     1079
+    ],
+    [
+     "README.md",
+     6160
+    ],
+    [
+     "package-lock.json",
+     178908
+    ],
+    [
+     "package.json",
+     2963
+    ],
+    [
+     "tsconfig.json",
+     270
+    ],
+    [
+     ".github/workflows/desktop.yml",
+     3558
+    ],
+    [
+     "build/icon.png",
+     7780
+    ],
+    [
+     "electron/main.js",
+     2507
+    ],
+    [
+     "public/app.js",
+     25624
+    ],
+    [
+     "public/index.html",
+     7389
+    ],
+    [
+     "public/mascot.js",
+     5764
+    ],
+    [
+     "public/styles.css",
+     18515
+    ],
+    [
+     "src/claude.ts",
+     5824
+    ],
+    [
+     "src/cli.ts",
+     4241
+    ],
+    [
+     "src/local.ts",
+     13334
+    ],
+    [
+     "src/main.ts",
+     251
+    ],
+    [
+     "src/managed.ts",
+     12039
+    ],
+    [
+     "src/roster.ts",
+     2315
+    ],
+    [
+     "src/sentry.ts",
+     1706
+    ],
+    [
+     "src/server.ts",
+     11560
     ],
     [
      "src/store.ts",

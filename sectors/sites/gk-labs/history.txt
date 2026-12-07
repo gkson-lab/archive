@@ -1,3 +1,4 @@
+73765a7  2026-12-06  gkson-lab  Add Sentry error and performance monitoring (origin/claude/amazing-lovelace-027do2)
 80a722d  2026-11-26  Claude  stackdrop: real logos via devicon, detailed card frame, 64-card pool (origin/claude/practical-turing-k9kzba)
 7eb2c88  2026-11-26  Claude  stackdrop: generated card art and variants (holo, full art, gold, misprint, signed)
 328e387  2026-11-26  Claude  add stackdrop: pack-opening game for languages and companies with timed limited drops
