@@ -7,26 +7,26 @@
  "repo": "gkson-lab/storyblocks-sfx",
  "kind": "source",
  "first": "2026-12-07",
- "last": "2026-12-07",
- "commits": 3,
+ "last": "2026-12-08",
+ "commits": 8,
  "pulls": {
   "open": 0,
   "total": 0
  },
- "signature": "3a5cc6c58756478999bbdcceef8ac58723c78d81",
+ "signature": "081dcb4e363f73eb4fdd215ec5286f0bd893bd96",
  "versions": [
   {
    "id": "main",
    "branch": "main",
-   "head": "f2e5f17",
-   "sha": "f2e5f17aa2ad23aa0f518f864b7da650abffe546",
-   "date": "2026-12-07",
-   "message": "Add angelic heavenly choir SFX",
-   "commits": 3,
+   "head": "8678ec8",
+   "sha": "8678ec81cdad479596635edc93850e420a830268",
+   "date": "2026-12-08",
+   "message": "Replace heartbeat with supplied Heartbeat Fast MP3",
+   "commits": 8,
    "files": [
     [
      "README.md",
-     1657
+     1777
     ],
     [
      "sounds/angelic-heavenly-choir.mp3",
@@ -67,6 +67,10 @@
     [
      "sounds/flashback-whoosh.wav",
      651502
+    ],
+    [
+     "sounds/heartbeat-fast.mp3",
+     118211
     ],
     [
      "sounds/phone-hang-up.mp3",

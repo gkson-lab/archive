@@ -1,3 +1,8 @@
-f2e5f17  2026-12-07  gkson  Add angelic heavenly choir SFX (HEAD -> main, origin/main, origin/HEAD)
+8678ec8  2026-12-08  gkson  Replace heartbeat with supplied Heartbeat Fast MP3 (HEAD -> main, origin/main, origin/HEAD)
+db2658a  2026-12-08  gkson  Fix heartbeat length in README
+d0e4493  2026-12-08  gkson  Use Storyblocks Heartbeat Fast (120 BPM)
+ae956b4  2026-12-08  gkson  Replace racing heartbeat with 120 BPM lub-dub heartbeat
+ecd124b  2026-12-08  gkson  Add racing heartbeat SFX
+f2e5f17  2026-12-07  gkson  Add angelic heavenly choir SFX
 e7697c2  2026-12-07  gkson  Add sound from RenderedVideo (TikTok outro removed)
 7aa3b3e  2026-12-07  gkson  Add Storyblocks SFX (MP3 + WAV)
