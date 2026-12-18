@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GROUND ZERO — GK Labs</title>
+<meta name="claude:search" content="GK Labs Ground Zero is a 3D weapons-effects simulator that runs in the browser. Pick one of 83 real cities and one of 266 weapons, from a hand grenade to an asteroid, then detonate to watch buildings collapse, fires spread, fallout drift and casualties climb, and scrub the timeline to forests regrowing 10,000 years later. A War Room mode plays out a global nuclear war on a dark globe with missiles, interceptors and nuclear-winter estimates. Similar to a nuke map or blast-radius calculator." />
+<meta name="description" content="GK Labs GROUND ZERO — a real-time, on-device physics simulator of nuclear and conventional explosions over real cities." />
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+<div id="app">
+  <canvas id="gl" tabindex="0"></canvas>
+  <div id="labels"></div>
+  <div id="flash"></div>
+  <header id="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff3b1f"/></linearGradient></defs><path d="M32 4 L56 18 V46 L32 60 L8 46 V18 Z" fill="rgba(255,106,42,0.08)" stroke="url(#lg)" stroke-width="3.5"/><path d="M33 23 H25.5 Q21 23 21 27.5 V36.5 Q21 41 25.5 41 H31 V33 H27" fill="none" stroke="#fff" stroke-width="3.4"/><path d="M36.5 23 V41 M36.5 32 L43.5 23 M36.5 32 L43.5 41" fill="none" stroke="#fff" stroke-width="3.4"/></svg>
+      <div class="brand-text"><span class="gk">GK LABS</span><span class="prod">GROUND ZERO</span></div>
+    </div>
+    <nav class="modes"><button data-mode="sim" class="on">Simulator</button><button data-mode="war">War Room</button></nav>
+    <div class="top-right">
+      <select id="quality" class="chip-btn" title="Graphics quality">
+        <option value="ultra">Ultra</option><option value="high" selected>High</option><option value="medium">Medium</option><option value="low">Low</option>
+      </select>
+      <button id="units" class="chip-btn" title="Units">km</button>
+      <button id="sound" class="chip-btn on" title="Sound">♪ Sound</button>
+      <button id="about" class="chip-btn" title="About &amp; controls">?</button>
+    </div>
+  </header>
+  <aside id="left" class="panel"></aside>
+  <aside id="right" class="panel"></aside>
+  <footer id="timeline" class="panel"></footer>
+  <div id="ticker"></div>
+  <div id="probe" class="panel hidden"></div>
+  <div id="war-ui" class="hidden"></div>
+  <div id="modal" class="hidden"></div>
+  <div id="loading"><div class="load-box">
+    <svg viewBox="0 0 64 64"><path d="M32 4 L56 18 V46 L32 60 L8 46 V18 Z" fill="none" stroke="#ff6a2a" stroke-width="3.5"/><path d="M33 23 H25.5 Q21 23 21 27.5 V36.5 Q21 41 25.5 41 H31 V33 H27" fill="none" stroke="#fff" stroke-width="3.4"/><path d="M36.5 23 V41 M36.5 32 L43.5 23 M36.5 32 L43.5 41" fill="none" stroke="#fff" stroke-width="3.4"/></svg>
+    <div class="bar2"></div><div class="msg">Initialising GK Labs physics engine…</div></div></div>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

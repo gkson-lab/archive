@@ -1,0 +1,5 @@
+1d47651  2026-12-18  Claude  Add a double-click Windows launcher (HEAD -> main, origin/main, origin/HEAD)
+4506612  2026-12-18  Claude  Add an artifact build that links fonts from jsDelivr
+a315194  2026-12-18  Claude  War Room: in-page launch authorisation, #war deep link, lighter fonts
+026c357  2026-12-18  Claude  GROUND ZERO: on-device weapons-effects simulator by GK Labs
+64d4ec6  2026-12-18  gkson  Initial commit

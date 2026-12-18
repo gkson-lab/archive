@@ -1,0 +1,42 @@
+{
+ "commits": [
+  {
+   "sha": "1d47651c63d7c02cad7864b17b71dd30d87bc6ba",
+   "date": "2026-12-18T16:22:15Z",
+   "author": "Claude",
+   "message": "Add a double-click Windows launcher",
+   "tips": [
+    "main"
+   ]
+  },
+  {
+   "sha": "45066124731486d7d95b5d998bc7b49d61f5ecde",
+   "date": "2026-12-18T05:41:45Z",
+   "author": "Claude",
+   "message": "Add an artifact build that links fonts from jsDelivr",
+   "tips": []
+  },
+  {
+   "sha": "a3151946bb3b2d9478c74be4690f46d55b816ce5",
+   "date": "2026-12-18T05:40:19Z",
+   "author": "Claude",
+   "message": "War Room: in-page launch authorisation, #war deep link, lighter fonts",
+   "tips": []
+  },
+  {
+   "sha": "026c35736f20c256bff0d6d0df2917fdf89ab628",
+   "date": "2026-12-18T05:37:49Z",
+   "author": "Claude",
+   "message": "GROUND ZERO: on-device weapons-effects simulator by GK Labs",
+   "tips": []
+  },
+  {
+   "sha": "64d4ec65efd8ac8e6df76556c8f1f02cd33f70b2",
+   "date": "2026-12-18T10:19:31-06:00",
+   "author": "gkson",
+   "message": "Initial commit",
+   "tips": []
+  }
+ ],
+ "pulls": []
+}

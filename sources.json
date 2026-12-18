@@ -123,6 +123,14 @@
    "title": "storyblocks sfx",
    "summary": "storyblocks sound effects catalog",
    "auto": true
+  },
+  {
+   "repo": "https://github.com/gkson-lab/gk-ground-zero",
+   "sector": "intake",
+   "name": "gk-ground-zero",
+   "title": "gk ground zero",
+   "summary": "",
+   "auto": true
   }
  ]
 }

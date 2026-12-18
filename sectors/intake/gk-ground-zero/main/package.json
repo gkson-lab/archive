@@ -1,0 +1,29 @@
+{
+  "name": "gk-ground-zero",
+  "private": true,
+  "version": "1.0.0",
+  "description": "GK Labs GROUND ZERO — on-device nuclear & conventional weapons effects simulator with 3D destruction physics, long-term timeline and a global war mode.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:artifact": "tsc --noEmit && vite build --mode artifact",
+    "preview": "vite preview",
+    "geo": "node scripts/build-geo.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.171.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@fontsource/chakra-petch": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@types/three": "^0.171.0",
+    "@types/topojson-client": "^3.1.5",
+    "typescript": "5.7",
+    "vite": "^6.4.6"
+  }
+}
