@@ -1,14 +1,20 @@
 {
  "commits": [
   {
+   "sha": "46025eba22d52480b73aad9439b1cd73fb27c75b",
+   "date": "2026-12-20T12:52:28-06:00",
+   "author": "gkson",
+   "message": "Merge pull request #11 from gkson-lab/claude/awesome-dirac-4k4zj7",
+   "tips": [
+    "main"
+   ]
+  },
+  {
    "sha": "70148298d5575e977910499c2f7bb463835f01f1",
    "date": "2026-12-20T02:41:44Z",
    "author": "Claude",
    "message": "Link gk chess from the lab list, with a download",
-   "tips": [
-    "pr/11",
-    "claude/awesome-dirac-4k4zj7"
-   ]
+   "tips": []
   },
   {
    "sha": "a89c5660969c35010480f014a419cbfd976ac679",
@@ -23,7 +29,6 @@
    "author": "gkson-lab",
    "message": "Add Sentry error and performance monitoring",
    "tips": [
-    "main",
     "claude/amazing-lovelace-027do2"
    ]
   },
@@ -274,16 +279,16 @@
   {
    "number": 11,
    "title": "Add gk chess: in-browser chess engine with real-time move grading",
-   "state": "open",
+   "state": "merged",
    "draft": false,
    "author": "gkson-lab",
    "head": "claude/awesome-dirac-4k4zj7",
    "base": "main",
    "sha": "70148298d5575e977910499c2f7bb463835f01f1",
    "created": "2026-12-20T02:40:55Z",
-   "updated": "2026-12-20T02:41:46Z",
-   "closed": null,
-   "merged": null,
+   "updated": "2026-12-20T18:52:36Z",
+   "closed": "2026-12-20T18:52:29Z",
+   "merged": "2026-12-20T18:52:29Z",
    "url": "https://github.com/gkson-lab/gkson-lab/pull/11"
   },
   {
