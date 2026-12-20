@@ -1,13 +1,21 @@
 {
  "commits": [
   {
+   "sha": "70148298d5575e977910499c2f7bb463835f01f1",
+   "date": "2026-12-20T02:41:44Z",
+   "author": "Claude",
+   "message": "Link gk chess from the lab list, with a download",
+   "tips": [
+    "pr/11",
+    "claude/awesome-dirac-4k4zj7"
+   ]
+  },
+  {
    "sha": "a89c5660969c35010480f014a419cbfd976ac679",
    "date": "2026-12-20T02:25:48Z",
    "author": "Claude",
    "message": "Add gk chess: local chess vs a custom engine with graded moves",
-   "tips": [
-    "claude/awesome-dirac-4k4zj7"
-   ]
+   "tips": []
   },
   {
    "sha": "73765a72677c9380ea363523699cf9f0b035f9a8",
@@ -263,6 +271,21 @@
   }
  ],
  "pulls": [
+  {
+   "number": 11,
+   "title": "Add gk chess: in-browser chess engine with real-time move grading",
+   "state": "open",
+   "draft": false,
+   "author": "gkson-lab",
+   "head": "claude/awesome-dirac-4k4zj7",
+   "base": "main",
+   "sha": "70148298d5575e977910499c2f7bb463835f01f1",
+   "created": "2026-12-20T02:40:55Z",
+   "updated": "2026-12-20T02:41:46Z",
+   "closed": null,
+   "merged": null,
+   "url": "https://github.com/gkson-lab/gkson-lab/pull/11"
+  },
   {
    "number": 10,
    "title": "add stackdrop: pack-opening game for languages and companies with timed limited drops",

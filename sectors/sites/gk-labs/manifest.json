@@ -8,12 +8,12 @@
  "kind": "source",
  "first": "2026-10-16",
  "last": "2026-12-20",
- "commits": 36,
+ "commits": 37,
  "pulls": {
-  "open": 0,
-  "total": 9
+  "open": 1,
+  "total": 10
  },
- "signature": "b97907a4e4cb33abafe58d2327074d8435119cff",
+ "signature": "b95e6bd0f1cb217201965c865c14642ec2f4cb06",
  "versions": [
   {
    "id": "main",
@@ -352,11 +352,11 @@
   {
    "id": "claude--awesome-dirac-4k4zj7",
    "branch": "claude/awesome-dirac-4k4zj7",
-   "head": "a89c566",
-   "sha": "a89c5660969c35010480f014a419cbfd976ac679",
+   "head": "7014829",
+   "sha": "70148298d5575e977910499c2f7bb463835f01f1",
    "date": "2026-12-20",
-   "message": "Add gk chess: local chess vs a custom engine with graded moves",
-   "commits": 31,
+   "message": "Link gk chess from the lab list, with a download",
+   "commits": 32,
    "files": [
     [
      ".nojekyll",
@@ -380,7 +380,7 @@
     ],
     [
      "index.html",
-     14704
+     15173
     ],
     [
      ".claude/skills/reanimate/LICENSE",
@@ -677,6 +677,10 @@
     [
      "chess/README.md",
      2250
+    ],
+    [
+     "chess/gk-chess.zip",
+     195677
     ],
     [
      "chess/index.html",
@@ -1613,6 +1617,23 @@
      902
     ]
    ]
+  },
+  {
+   "id": "pr--11",
+   "branch": "pr #11",
+   "head": "7014829",
+   "sha": "70148298d5575e977910499c2f7bb463835f01f1",
+   "date": "2026-12-20",
+   "message": "Link gk chess from the lab list, with a download",
+   "commits": 32,
+   "files": [],
+   "pull": {
+    "number": 11,
+    "title": "Add gk chess: in-browser chess engine with real-time move grading",
+    "author": "gkson-lab",
+    "url": "https://github.com/gkson-lab/gkson-lab/pull/11"
+   },
+   "same_as": "claude--awesome-dirac-4k4zj7"
   }
  ]
 }
