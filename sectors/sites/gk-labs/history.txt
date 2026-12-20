@@ -1,3 +1,4 @@
+a89c566  2026-12-20  Claude  Add gk chess: local chess vs a custom engine with graded moves (origin/claude/awesome-dirac-4k4zj7)
 73765a7  2026-12-06  gkson-lab  Add Sentry error and performance monitoring (HEAD -> main, origin/main, origin/claude/amazing-lovelace-027do2, origin/HEAD)
 80a722d  2026-11-26  Claude  stackdrop: real logos via devicon, detailed card frame, 64-card pool (origin/claude/practical-turing-k9kzba)
 7eb2c88  2026-11-26  Claude  stackdrop: generated card art and variants (holo, full art, gold, misprint, signed)

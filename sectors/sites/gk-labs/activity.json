@@ -1,6 +1,15 @@
 {
  "commits": [
   {
+   "sha": "a89c5660969c35010480f014a419cbfd976ac679",
+   "date": "2026-12-20T02:25:48Z",
+   "author": "Claude",
+   "message": "Add gk chess: local chess vs a custom engine with graded moves",
+   "tips": [
+    "claude/awesome-dirac-4k4zj7"
+   ]
+  },
+  {
    "sha": "73765a72677c9380ea363523699cf9f0b035f9a8",
    "date": "2026-12-06T22:35:45Z",
    "author": "gkson-lab",
