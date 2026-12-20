@@ -1,3 +1,4 @@
+176dccb  2026-12-20  Claude  gk chess: one-grade engine mode and instant grading (origin/claude/awesome-dirac-4k4zj7)
 46025eb  2026-12-20  gkson  Merge pull request #11 from gkson-lab/claude/awesome-dirac-4k4zj7 (HEAD -> main, origin/main, origin/HEAD)
 7014829  2026-12-20  Claude  Link gk chess from the lab list, with a download
 a89c566  2026-12-20  Claude  Add gk chess: local chess vs a custom engine with graded moves

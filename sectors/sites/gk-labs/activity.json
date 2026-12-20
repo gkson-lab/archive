@@ -1,6 +1,15 @@
 {
  "commits": [
   {
+   "sha": "176dccbecb9190898d495ddf6bdec09665283a58",
+   "date": "2026-12-20T19:36:09Z",
+   "author": "Claude",
+   "message": "gk chess: one-grade engine mode and instant grading",
+   "tips": [
+    "claude/awesome-dirac-4k4zj7"
+   ]
+  },
+  {
    "sha": "46025eba22d52480b73aad9439b1cd73fb27c75b",
    "date": "2026-12-20T12:52:28-06:00",
    "author": "gkson",
