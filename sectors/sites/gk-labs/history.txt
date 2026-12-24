@@ -1,5 +1,6 @@
+b7a9502  2026-12-23  gkson  Fix link format and update project description (HEAD -> main, origin/main, origin/HEAD)
 c482662  2026-12-23  gkson  gk chess: full anarchy mode (origin/claude/awesome-dirac-4k4zj7)
-867cd25  2026-12-23  gkson  gk chess: built-in ai in the browser, you vs ai, anything goes for everyone (HEAD -> main, origin/main, origin/HEAD)
+867cd25  2026-12-23  gkson  gk chess: built-in ai in the browser, you vs ai, anything goes for everyone
 ec4eefd  2026-12-23  Claude  gk chess: local ai vs local ai, with an anything-goes mode and illegal grades
 176dccb  2026-12-20  Claude  gk chess: one-grade engine mode and instant grading
 46025eb  2026-12-20  gkson  Merge pull request #11 from gkson-lab/claude/awesome-dirac-4k4zj7

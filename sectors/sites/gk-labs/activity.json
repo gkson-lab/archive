@@ -1,6 +1,15 @@
 {
  "commits": [
   {
+   "sha": "b7a9502dbd13849fcc71c5dbb07ffa6988a9e1f5",
+   "date": "2026-12-23T21:40:34-06:00",
+   "author": "gkson",
+   "message": "Fix link format and update project description",
+   "tips": [
+    "main"
+   ]
+  },
+  {
    "sha": "c482662558bbffc71438239af4ffaa49a162b581",
    "date": "2026-12-23T22:00:30Z",
    "author": "gkson",
@@ -14,9 +23,7 @@
    "date": "2026-12-23T21:29:56Z",
    "author": "gkson",
    "message": "gk chess: built-in ai in the browser, you vs ai, anything goes for everyone",
-   "tips": [
-    "main"
-   ]
+   "tips": []
   },
   {
    "sha": "ec4eefd406ea50acb3066ee9f8136f6b744738f0",

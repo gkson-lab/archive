@@ -8,21 +8,21 @@
  "kind": "source",
  "first": "2026-10-16",
  "last": "2026-12-23",
- "commits": 42,
+ "commits": 43,
  "pulls": {
   "open": 0,
   "total": 10
  },
- "signature": "73c090e9f5a63386495f23680e6651d9b821658a",
+ "signature": "f393580ec1d70395826414a0397216e68ed107c7",
  "versions": [
   {
    "id": "main",
    "branch": "main",
-   "head": "867cd25",
-   "sha": "867cd25f0e4e39329ee72ea5974f737ff9321a06",
+   "head": "b7a9502",
+   "sha": "b7a9502dbd13849fcc71c5dbb07ffa6988a9e1f5",
    "date": "2026-12-23",
-   "message": "gk chess: built-in ai in the browser, you vs ai, anything goes for everyone",
-   "commits": 36,
+   "message": "Fix link format and update project description",
+   "commits": 37,
    "files": [
     [
      ".nojekyll",
@@ -38,7 +38,7 @@
     ],
     [
      "README.md",
-     1926
+     1901
     ],
     [
      "favicon.svg",
