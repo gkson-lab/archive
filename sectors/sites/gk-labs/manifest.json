@@ -7,22 +7,22 @@
  "repo": "gkson-lab/gkson-lab",
  "kind": "source",
  "first": "2026-10-16",
- "last": "2026-12-20",
- "commits": 39,
+ "last": "2026-12-23",
+ "commits": 42,
  "pulls": {
   "open": 0,
   "total": 10
  },
- "signature": "51a0ebf4ddf8fe40b86804eed8e625c1945de3f2",
+ "signature": "73c090e9f5a63386495f23680e6651d9b821658a",
  "versions": [
   {
    "id": "main",
    "branch": "main",
-   "head": "46025eb",
-   "sha": "46025eba22d52480b73aad9439b1cd73fb27c75b",
-   "date": "2026-12-20",
-   "message": "Merge pull request #11 from gkson-lab/claude/awesome-dirac-4k4zj7",
-   "commits": 33,
+   "head": "867cd25",
+   "sha": "867cd25f0e4e39329ee72ea5974f737ff9321a06",
+   "date": "2026-12-23",
+   "message": "gk chess: built-in ai in the browser, you vs ai, anything goes for everyone",
+   "commits": 36,
    "files": [
     [
      ".nojekyll",
@@ -338,23 +338,23 @@
     ],
     [
      "chess/DESIGN.md",
-     6908
+     10463
     ],
     [
      "chess/README.md",
-     2250
+     4446
     ],
     [
      "chess/gk-chess.zip",
-     195677
+     2408764
     ],
     [
      "chess/index.html",
-     9996
+     14670
     ],
     [
      "chess/css/chess.css",
-     22087
+     26779
     ],
     [
      "chess/fonts/LICENSE-instrument-serif.txt",
@@ -378,11 +378,15 @@
     ],
     [
      "chess/js/app.js",
-     59635
+     92434
     ],
     [
      "chess/js/core.js",
-     51904
+     62763
+    ],
+    [
+     "chess/js/llm.js",
+     15715
     ],
     [
      "chess/pieces/LICENSE.md",
@@ -435,6 +439,18 @@
     [
      "chess/pieces/wR.svg",
      531
+    ],
+    [
+     "chess/vendor/web-llm/LICENSE",
+     11726
+    ],
+    [
+     "chess/vendor/web-llm/NOTICE.md",
+     697
+    ],
+    [
+     "chess/vendor/web-llm/web-llm.js",
+     6155353
     ]
    ]
   },
@@ -764,11 +780,11 @@
   {
    "id": "claude--awesome-dirac-4k4zj7",
    "branch": "claude/awesome-dirac-4k4zj7",
-   "head": "176dccb",
-   "sha": "176dccbecb9190898d495ddf6bdec09665283a58",
-   "date": "2026-12-20",
-   "message": "gk chess: one-grade engine mode and instant grading",
-   "commits": 34,
+   "head": "c482662",
+   "sha": "c482662558bbffc71438239af4ffaa49a162b581",
+   "date": "2026-12-23",
+   "message": "gk chess: full anarchy mode",
+   "commits": 37,
    "files": [
     [
      ".nojekyll",
@@ -1084,23 +1100,23 @@
     ],
     [
      "chess/DESIGN.md",
-     8002
+     11401
     ],
     [
      "chess/README.md",
-     2852
+     5227
     ],
     [
      "chess/gk-chess.zip",
-     199252
+     2416392
     ],
     [
      "chess/index.html",
-     10467
+     15996
     ],
     [
      "chess/css/chess.css",
-     22795
+     28260
     ],
     [
      "chess/fonts/LICENSE-instrument-serif.txt",
@@ -1124,11 +1140,15 @@
     ],
     [
      "chess/js/app.js",
-     64096
+     100549
     ],
     [
      "chess/js/core.js",
-     56036
+     74414
+    ],
+    [
+     "chess/js/llm.js",
+     17127
     ],
     [
      "chess/pieces/LICENSE.md",
@@ -1181,6 +1201,18 @@
     [
      "chess/pieces/wR.svg",
      531
+    ],
+    [
+     "chess/vendor/web-llm/LICENSE",
+     11726
+    ],
+    [
+     "chess/vendor/web-llm/NOTICE.md",
+     697
+    ],
+    [
+     "chess/vendor/web-llm/web-llm.js",
+     6155353
     ]
    ]
   },

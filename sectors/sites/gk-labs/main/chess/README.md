@@ -17,8 +17,27 @@ open `chess/index.html` in a browser. that's it. (serving the folder with any st
   from 2000 it plays properly, deeper as the number goes up, and above about 2600 it's at full strength and extra
   points buy more thinking time per move (up to about 6 seconds at 10000). the number is a dial, not a fide rating:
   a javascript engine in a browser tab is strong, but nothing plays at a real 10000.
-- **grades on the board.** after every move (yours and the engine's) a badge appears on the top-right of the square
-  the piece landed on.
+- **grades on the board, instantly.** after every move (yours and the engine's) a badge appears on the top-right of
+  the square the piece landed on. the position is graded while it's being thought about, by two background
+  graders, so the grade is ready the moment the move lands. if a move comes faster than that, a quick first grade
+  shows within about a tenth of a second and sharpens as the deeper search finishes.
+- **one-grade mode.** instead of a strength, the engine can play only one kind of move: brilliants only, tricky only,
+  blunders only, or any of the ten grades. it grades all its moves each turn and plays that grade when one exists,
+  otherwise the nearest it can find (for blunders only, the worst move on the board).
+- **three game types:** you vs gk engine, you vs ai, and ai vs ai.
+- **built-in ai.** language models from 4b to 16b (qwen3, llama 3.1, mistral, gemma 2 and more) run inside the
+  browser on your graphics card through webgpu (webllm, bundled in `vendor/`). nothing to install. the first time you
+  pick a model the browser downloads it once (a few gb, from hugging face) and keeps it, so after that it works
+  offline. needs an up-to-date chrome or edge with webgpu. ollama, lm studio or any openai-style local server still
+  work too, under "other ways" in the new-game dialog.
+- **two rule sets, for every game type:**
+  - **legal only**: normal chess. an ai answer that isn't a legal move is asked again (3 tries), then a random legal
+    move is played for it and counted.
+  - **anything goes**: illegal moves count, yours included: drag a piece to any square. illegal moves are played on
+    the board and graded on their own scale, with diamond badges:
+    **rilliant** (illegal and 10%+ better than the best legal move), **i-tricky** (2 to 10% better), **i-good**
+    (about the same), **i-mistake** (5 to 20% worse), **i-blunder** (20%+ worse), **friendly fire** (takes its own
+    piece) and **regicide** (takes the king, which ends the game).
 - **show every move.** a switch that grades every legal move in the position, lists them under all 12 grades with
   the definition of each, puts grade badges on the target squares of whatever piece you pick, and draws arrows for a
   whole grade when you click it. works on any position in the game, not just the current one.
@@ -28,8 +47,13 @@ open `chess/index.html` in a browser. that's it. (serving the folder with any st
 
 the exact grading rules are in [DESIGN.md](DESIGN.md#5-grading-rules-the-data-behind-every-badge).
 
+pgn exports of "anything goes" games contain moves that aren't legal chess, so other chess programs may refuse to
+load them; the json export keeps everything.
+
 ## credits
 
 - pieces: "cburnett" set by Colin M.L. Burnett, GPLv2+ (via lichess). see `pieces/LICENSE.md`.
+- built-in ai: WebLLM by the MLC team, Apache 2.0. see `vendor/web-llm/NOTICE.md`. model weights are downloaded
+  from hugging face on first use and each model has its own license.
 - fonts: instrument serif and recursive, SIL open font license (`fonts/`).
 - evaluation tables: PeSTO by Ronald Friederich.

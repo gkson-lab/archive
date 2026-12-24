@@ -1,22 +1,43 @@
 {
  "commits": [
   {
+   "sha": "c482662558bbffc71438239af4ffaa49a162b581",
+   "date": "2026-12-23T22:00:30Z",
+   "author": "gkson",
+   "message": "gk chess: full anarchy mode",
+   "tips": [
+    "claude/awesome-dirac-4k4zj7"
+   ]
+  },
+  {
+   "sha": "867cd25f0e4e39329ee72ea5974f737ff9321a06",
+   "date": "2026-12-23T21:29:56Z",
+   "author": "gkson",
+   "message": "gk chess: built-in ai in the browser, you vs ai, anything goes for everyone",
+   "tips": [
+    "main"
+   ]
+  },
+  {
+   "sha": "ec4eefd406ea50acb3066ee9f8136f6b744738f0",
+   "date": "2026-12-23T21:09:12Z",
+   "author": "Claude",
+   "message": "gk chess: local ai vs local ai, with an anything-goes mode and illegal grades",
+   "tips": []
+  },
+  {
    "sha": "176dccbecb9190898d495ddf6bdec09665283a58",
    "date": "2026-12-20T19:36:09Z",
    "author": "Claude",
    "message": "gk chess: one-grade engine mode and instant grading",
-   "tips": [
-    "claude/awesome-dirac-4k4zj7"
-   ]
+   "tips": []
   },
   {
    "sha": "46025eba22d52480b73aad9439b1cd73fb27c75b",
    "date": "2026-12-20T12:52:28-06:00",
    "author": "gkson",
    "message": "Merge pull request #11 from gkson-lab/claude/awesome-dirac-4k4zj7",
-   "tips": [
-    "main"
-   ]
+   "tips": []
   },
   {
    "sha": "70148298d5575e977910499c2f7bb463835f01f1",

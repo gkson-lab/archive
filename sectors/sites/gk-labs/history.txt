@@ -1,5 +1,8 @@
-176dccb  2026-12-20  Claude  gk chess: one-grade engine mode and instant grading (origin/claude/awesome-dirac-4k4zj7)
-46025eb  2026-12-20  gkson  Merge pull request #11 from gkson-lab/claude/awesome-dirac-4k4zj7 (HEAD -> main, origin/main, origin/HEAD)
+c482662  2026-12-23  gkson  gk chess: full anarchy mode (origin/claude/awesome-dirac-4k4zj7)
+867cd25  2026-12-23  gkson  gk chess: built-in ai in the browser, you vs ai, anything goes for everyone (HEAD -> main, origin/main, origin/HEAD)
+ec4eefd  2026-12-23  Claude  gk chess: local ai vs local ai, with an anything-goes mode and illegal grades
+176dccb  2026-12-20  Claude  gk chess: one-grade engine mode and instant grading
+46025eb  2026-12-20  gkson  Merge pull request #11 from gkson-lab/claude/awesome-dirac-4k4zj7
 7014829  2026-12-20  Claude  Link gk chess from the lab list, with a download
 a89c566  2026-12-20  Claude  Add gk chess: local chess vs a custom engine with graded moves
 73765a7  2026-12-06  gkson-lab  Add Sentry error and performance monitoring (origin/claude/amazing-lovelace-027do2)
