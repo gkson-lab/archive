@@ -104,7 +104,7 @@ bool readPuzzle(Advice &a, const uint32_t *px, int W, int H, int vx, int vy, uin
     if (!((x | y) & 3)) sum = (sum ^ (p & 0xf0f0f0)) * 1099511628211ull;
   }
   bool same = sum == seen; seen = sum; std::string said;
-  if (!same) { said = readText((uint8_t *)t.data(), w, h); if (said.empty()) said = readText((uint8_t *)t.data(), w, h); if (said.empty()) seen = 0; }          // came back with nothing: try again on the next look
+  if (!same) { said = readText((uint8_t *)t.data(), w, h); if (said.empty()) said = readText((uint8_t *)t.data(), w, h); static int tries = 0; if (!said.empty()) tries = 0; else if (++tries < 4) seen = 0; }          // came back with nothing: try again on the next look
   SecureZeroMemory(t.data(), t.size() * 4);
   if (same || said.empty()) return false;
   std::string j = take(ps_puzzle(said.c_str())), goal = text(j, "goal"), quote = text(j, "quote"), hint = text(j, "hint");
@@ -132,11 +132,11 @@ void solve() {
   if (GetShortPathNameW(strong.c_str(), small, MAX_PATH)) { char e[MAX_PATH]; WideCharToMultiByte(CP_ACP, 0, small, -1, e, MAX_PATH, nullptr, nullptr); std::string path = e; if (!testOut.empty()) ps_engine(e); else std::thread([path] { ps_engine(path.c_str()); }).detach(); }       // the built-in engine answers until it has loaded
 
   HDC screen = GetDC(nullptr), mem = CreateCompatibleDC(screen); HBITMAP bmp = nullptr; uint32_t *bits = nullptr; int W = 0, H = 0;
-  Advice a; int misses = 0; uint64_t words = 0; DWORD lastRead = 0, lastFull = 0; bool wasPuzzle = false, still = false, lost = false; uint64_t looked = 0;
+  Advice a; int misses = 0; uint64_t words = 0; DWORD lastRead = 0, lastFull = 0; bool wasPuzzle = false, still = false, lost = false, busy = false; uint64_t looked = 0;
   int black = 0;
   while (!quit) {
     std::vector<std::function<void()>> jobs;
-    { std::unique_lock<std::mutex> g(lock); wake.wait_for(g, std::chrono::milliseconds(a.board.empty() ? 400 : bullet ? 25 : 120), [] { return quit || !todo.empty(); }); jobs.swap(todo); }
+    { std::unique_lock<std::mutex> g(lock); wake.wait_for(g, std::chrono::milliseconds(a.board.empty() ? 200 : bullet || busy ? 25 : 60), [] { return quit || !todo.empty(); }); jobs.swap(todo); }
     if (quit) break;
     for (auto &f : jobs) f();
     if (!jobs.empty()) { still = false; if (!a.board.empty()) think(a); }
@@ -163,7 +163,7 @@ void solve() {
       if (dark) { wipe(); if (++black == 4) { a.status = "black"; publish(a); } continue; }
       black = 0; if (a.status == "black") { a.status = ""; publish(a); }
     }
-    std::string s = take(ps_frame((uint8_t *)bits, w, h, w * 4)), st = text(s, "status"); still = st == "same"; lost = st != "same" && st != "new";          // anything odd: look at the whole display next time { std::lock_guard<std::mutex> g(lock); report = s; }
+    std::string s = take(ps_frame((uint8_t *)bits, w, h, w * 4)), st = text(s, "status"); still = st == "same"; busy = st == "moving" || st == "new"; lost = st != "same" && st != "new";          // anything odd: look at the whole display next time { std::lock_guard<std::mutex> g(lock); report = s; }
     size_t b = s.find("\"board\":["); float bx = 0, by = 0, bs = 0;
     if (b != std::string::npos) sscanf(s.c_str() + b + 9, "%f,%f,%f", &bx, &by, &bs);
     RECT at = {LONG(x + bx), LONG(y + by), LONG(x + bx + bs), LONG(y + by + bs)};

@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <atomic>
 #include <chrono>
+#include <cmath>
 #include <map>
 #include <sstream>
 #include <thread>
@@ -86,13 +87,26 @@ void stop() { if (alive) end(); alive = false; }
 bool running() { return alive; }
 const std::string &name() { return called; }
 
-bool search(const std::string &fen, int ms, int depth, int count, const std::string &only, int elo, Result &r) {
+bool search(const std::string &fen, int ms, int depth, int count, const std::string &only, int elo, Result &r, const Settle *settle) {
   if (!alive) return false;
   std::string c;
   if (count != setCount) c += "setoption name MultiPV value " + std::to_string(setCount = count) + "\n";
   if (elo != setElo) c += std::string("setoption name UCI_LimitStrength value ") + (elo ? "true" : "false") + "\n" + (elo ? "setoption name UCI_Elo value " + std::to_string(elo) + "\n" : ""), setElo = elo;
   c += "position fen " + fen + "\ngo" + (depth ? " depth " + std::to_string(depth) : "") + (ms ? " movetime " + std::to_string(ms) : "") + (only.empty() ? "" : " searchmoves " + only) + "\n";
   std::map<int, Line> m; std::string l; auto until = Clock::now() + std::chrono::milliseconds((ms ? ms : 5000) + 5000);
+  auto begin = Clock::now(); int steady = 0, lastDepth = 0; bool told = false; std::string first;
+  // the answer is in when there's a mate, or when one move has stayed on top and well clear of the rest
+  auto settled = [&](int d) {
+    double t = std::chrono::duration<double, std::milli>(Clock::now() - begin).count(); const Line &a = m[1];
+    if (a.pv[0] == first) steady++; else { steady = 0; first = a.pv[0]; }
+    if (a.mate > 0) return !settle->mate || a.mate <= settle->mate || t >= settle->soft;
+    if (settle->mate) return false;
+    if (t >= settle->soft) return true;
+    if (count < 2 || !m.count(2)) return steady >= 8 && t >= settle->soft * .3;
+    auto win = [](const Line &l) { return l.mate ? (l.mate > 0 ? 100. : 0.) : 100 / (1 + std::exp(-.00368 * l.cp)); };
+    double gap = win(a) - win(m[2]);
+    return (d >= 14 && steady >= 6 && gap >= 20 && t >= settle->soft * .08) || (d >= 16 && steady >= 8 && gap >= 10 && t >= settle->soft * .25);
+  };
   if (put(c)) while (line(l, until)) {
     std::istringstream s(l); std::string w; s >> w;
     if (w == "bestmove") { s >> r.best; for (auto &x : m) r.lines.push_back(x.second); return true; }
@@ -104,7 +118,11 @@ bool search(const std::string &fen, int ms, int depth, int count, const std::str
       else if (w == "lowerbound" || w == "upperbound") bound = true;
       else if (w == "pv") while (s >> w) v.pv.push_back(w);
     }
-    if (scored && !v.pv.empty() && (!bound || !m.count(k))) { m[k] = v; r.depth = d; }
+    if (scored && !v.pv.empty() && (!bound || !m.count(k))) {
+      m[k] = v; r.depth = d;
+      if (settle && !told && !bound && k == 1 && v.mate > 0 && (!settle->mate || v.mate <= settle->mate)) { told = true; if (!put("stop\n")) break; }
+      else if (settle && !told && k == count && d > lastDepth) { lastDepth = d; if (settled(d)) { told = true; if (!put("stop\n")) break; } }
+    }
   }
   stop(); return false;             // it hung or died. the built-in engine takes over
 }

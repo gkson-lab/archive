@@ -148,9 +148,9 @@ Line toLine(const Search::RootMove &r) {
 }
 
 // the strong engine if it's there, else the one in here
-RootLines think(const std::string &f, int ms, int depth, int count, int &reached, Move only = MOVE_NONE) {
+RootLines think(const std::string &f, int ms, int depth, int count, int &reached, Move only = MOVE_NONE, const external::Settle *settle = nullptr) {
   external::Result r;
-  if (external::search(f, ms, depth, count, only ? UCI::move(only, false) : "", 0, r)) {
+  if (external::search(f, ms, depth, count, only ? UCI::move(only, false) : "", 0, r, settle)) {
     RootLines rm; reached = r.depth;
     for (auto &l : r.lines) {
       Pos q(f); std::vector<Move> pv; for (std::string u : l.pv) { Move m = UCI::to_move(q.p, u); if (!m) break; pv.push_back(m); q.push(m); }
@@ -162,7 +162,7 @@ RootLines think(const std::string &f, int ms, int depth, int count, int &reached
     }
     if (!rm.empty()) return rm;
   }
-  auto rm = search(f, ms, depth, count, only); reached = Threads.main()->completedDepth; return rm;
+  auto rm = search(f, settle ? settle->soft : ms, depth, count, only); reached = Threads.main()->completedDepth; return rm;
 }
 
 const int SLIP_TOP = 1350;
@@ -429,11 +429,14 @@ char *ps_analyze(int ms) {
   if (legal) {
     // anything but the best move means every legal move needs a grade
     bool all = !puzzle && !want.empty() && want != "best";
-    int count = puzzle ? 3 : all ? 250 : bullet ? 2 : 6, reached = 0;
+    int count = puzzle ? (goal.sacrifice || goal.piece ? 3 : 2) : all ? 250 : bullet ? 2 : 6, reached = 0;
     bool mine = (field(fen, 1) == "w") == whiteBottom;
-    if (!mine) ms = std::min(ms, bullet ? 40 : 400);          // the bot may answer any moment
-    auto rm = think(fen, legal == 1 ? 50 : all ? ms * 3 / 2 : ms, 0, count, reached);
-    if (puzzle && goal.mate && legal > 1) {     // it says there is a mate in n, so look harder until it's there
+    if (!mine) ms = std::min(ms, puzzle || bullet ? 40 : 400);          // the bot may answer any moment
+    external::Settle settle; settle.soft = ms; settle.mate = mine ? goal.mate : 0;
+    // one search for a puzzle: it ends when the answer is clear, and only goes on past its time when a promised mate isn't found yet
+    auto rm = puzzle ? think(fen, legal == 1 ? 50 : settle.mate ? ms * 3 : ms, 0, std::min(count, legal), reached, MOVE_NONE, legal == 1 ? nullptr : &settle)
+                     : think(fen, legal == 1 ? 50 : all ? ms * 3 / 2 : ms, 0, count, reached);
+    if (puzzle && settle.mate && legal > 1 && !external::running()) {     // the built-in engine has no such search
       int m = toLine(rm[0]).mate;
       if (m < 1 || m > goal.mate) { auto again = think(fen, ms * 3, 0, 1, reached); int k = toLine(again[0]).mate; if (k > 0 && (m < 1 || k < m)) rm = again; }
     }
@@ -443,7 +446,7 @@ char *ps_analyze(int ms) {
     int budget = 8;
     for (size_t i = 0; i < a.lines.size(); i++) {
       std::string g = grade(fen, moves[i], a.lines[i].win, a, legal, last.capSq);
-      if (!want.empty() && !bullet && g != "forced" && g != "brilliant" && g != "great" && a.lines[0].win - a.lines[i].win <= 5 && budget-- > 0 && tricky(fen, moves[i])) g = "tricky";
+      if (!want.empty() && !bullet && !puzzle && g != "forced" && g != "brilliant" && g != "great" && a.lines[0].win - a.lines[i].win <= 5 && budget-- > 0 && tricky(fen, moves[i])) g = "tricky";
       a.lines[i].grade = g;
     }
     if (puzzle) pick = solution(a, moves); else pick = choose(a, exact);

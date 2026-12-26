@@ -1,13 +1,20 @@
 {
  "commits": [
   {
+   "sha": "ced7d29ebe1de5f9166bc70ca2e61466159f57de",
+   "date": "2026-12-26T16:23:02Z",
+   "author": "Claude",
+   "message": "puzzles: stop as soon as the answer is clear, one search for a mate, look more often while the board changes",
+   "tips": [
+    "main"
+   ]
+  },
+  {
    "sha": "f0c2c4dd3c400f89f4b9ee27365afc40b2090be2",
    "date": "2026-12-26T05:03:55Z",
    "author": "Claude",
    "message": "windows: never read a puzzle's words from half a grab, try again when nothing came back",
-   "tips": [
-    "main"
-   ]
+   "tips": []
   },
   {
    "sha": "510abd1efbd85ac58af6771b04ff11a5addf89b4",

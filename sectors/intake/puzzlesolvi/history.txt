@@ -1,4 +1,5 @@
-f0c2c4d  2026-12-26  Claude  windows: never read a puzzle's words from half a grab, try again when nothing came back (HEAD -> main, tag: pc-15, origin/main, origin/HEAD)
+ced7d29  2026-12-26  Claude  puzzles: stop as soon as the answer is clear, one search for a mate, look more often while the board changes (HEAD -> main, tag: pc-16, tag: build-12, origin/main, origin/HEAD)
+f0c2c4d  2026-12-26  Claude  windows: never read a puzzle's words from half a grab, try again when nothing came back (tag: pc-15)
 510abd1  2026-12-26  Claude  windows: look at the whole display again when the board moves or grows (tag: pc-14, tag: build-11)
 e033572  2026-12-26  Claude  read pieces by their whole shape, never guess one. windows: display 1 only, never read its own arrow (tag: build-10)
 e891487  2026-12-25  Claude  windows test: slides in their own script (tag: pc-12)

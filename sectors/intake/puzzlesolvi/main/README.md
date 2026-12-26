@@ -17,6 +17,8 @@ overlay: an arrow on the game, and a small bar that docks to the board (drag it 
   text recognition, takes the side and the goal from them, and shows the whole solution.
 - **plays like:** a slider from 100 to 3200. all the way right is full strength. from 1320 up it's stockfish's own limiter, below that the app adds slips,
   tuned by matches (`Tests/tools/tune_elo.cpp`). it's an engine's scale, so it won't match a site's ratings exactly.
+- **puzzle mode** stops thinking as soon as the answer is clear, so the speed setting is the most it takes, not what it always takes
+  (`Tests/tools/puzzle_speed.cpp` measures it).
 - **bullet:** looks at the board 40 times a second and thinks 0.08 s a move.
 - **the … menu:** arrow on or off, board upside down, other side's turn, forget learned pieces.
 

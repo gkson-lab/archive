@@ -8,21 +8,21 @@
  "kind": "source",
  "first": "2026-12-24",
  "last": "2026-12-26",
- "commits": 21,
+ "commits": 22,
  "pulls": {
   "open": 0,
   "total": 0
  },
- "signature": "aa68d73a9ad0e0601a01c0f7c6c473c6e44f5b06",
+ "signature": "dbe812e717ebde5d3d25d492d66862b3fe56b750",
  "versions": [
   {
    "id": "main",
    "branch": "main",
-   "head": "f0c2c4d",
-   "sha": "f0c2c4dd3c400f89f4b9ee27365afc40b2090be2",
+   "head": "ced7d29",
+   "sha": "ced7d29ebe1de5f9166bc70ca2e61466159f57de",
    "date": "2026-12-26",
-   "message": "windows: never read a puzzle's words from half a grab, try again when nothing came back",
-   "commits": 21,
+   "message": "puzzles: stop as soon as the answer is clear, one search for a mate, look more often while the board changes",
+   "commits": 22,
    "files": [
     [
      ".gitattributes",
@@ -42,11 +42,11 @@
     ],
     [
      "Makefile",
-     1417
+     1438
     ],
     [
      "README.md",
-     4613
+     4794
     ],
     [
      "project.yml",
@@ -102,15 +102,15 @@
     ],
     [
      "Core/engine.cpp",
-     29379
+     29898
     ],
     [
      "Core/external.cpp",
-     6424
+     7733
     ],
     [
      "Core/external.h",
-     567
+     790
     ],
     [
      "Core/seed.cpp",
@@ -509,6 +509,10 @@
      531
     ],
     [
+     "Tests/tools/puzzle_speed.cpp",
+     1193
+    ],
+    [
      "Tests/tools/tune_elo.cpp",
      1330
     ],
@@ -530,7 +534,7 @@
     ],
     [
      "Windows/main.cpp",
-     34559
+     34674
     ],
     [
      "Windows/ocr.cpp",

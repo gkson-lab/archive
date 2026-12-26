@@ -28,5 +28,5 @@ build/win/%.o: %.cpp
 	$(WINCXX) $(FLAGS) -mpopcnt -DUSE_POPCNT -DUSE_SSE2 -c $< -o $@
 -include $(WOBJ:.o=.d)
 
-build/tune_elo: Tests/tools/tune_elo.cpp Core/engine.cpp build/cli
+build/tune_elo build/puzzle_speed: build/%: Tests/tools/%.cpp Core/engine.cpp build/cli
 	$(CXX) $(FLAGS) $< $(filter-out build/Tests/%.o build/Core/engine.o,$(OBJ)) -o $@
