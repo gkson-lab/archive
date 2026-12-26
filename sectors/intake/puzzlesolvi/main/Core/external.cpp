@@ -98,13 +98,18 @@ bool search(const std::string &fen, int ms, int depth, int count, const std::str
   // the answer is in when there's a mate, or when one move has stayed on top and well clear of the rest
   auto settled = [&](int d) {
     double t = std::chrono::duration<double, std::milli>(Clock::now() - begin).count(); const Line &a = m[1];
-    if (a.pv[0] == first) steady++; else { steady = 0; first = a.pv[0]; }
+    auto win = [](const Line &l) { return l.mate ? (l.mate > 0 ? 100. : 0.) : 100 / (1 + std::exp(-.00368 * l.cp)); };
+    // in a game, two moves that are as good may swap places without starting the count again
+    bool swap = false; if (settle->game) for (auto &x : m) swap |= x.second.pv[0] == first && win(a) - win(x.second) <= 1.5;
+    if (a.pv[0] == first || swap) steady++; else steady = 0;
+    first = a.pv[0];
+    if (settle->all) return t >= settle->soft || (d >= 12 && t >= settle->soft * .1);
     if (a.mate > 0) return !settle->mate || a.mate <= settle->mate || t >= settle->soft;
     if (settle->mate) return false;
     if (t >= settle->soft) return true;
     if (count < 2 || !m.count(2)) return steady >= 8 && t >= settle->soft * .3;
-    auto win = [](const Line &l) { return l.mate ? (l.mate > 0 ? 100. : 0.) : 100 / (1 + std::exp(-.00368 * l.cp)); };
     double gap = win(a) - win(m[2]);
+    if (settle->game && ((d >= 13 && steady >= 5 && gap >= 15 && t >= settle->soft * .05) || (d >= 16 && steady >= 4 && t >= settle->soft * .15))) return true;
     return (d >= 14 && steady >= 6 && gap >= 20 && t >= settle->soft * .08) || (d >= 16 && steady >= 8 && gap >= 10 && t >= settle->soft * .25);
   };
   if (put(c)) while (line(l, until)) {
@@ -120,7 +125,7 @@ bool search(const std::string &fen, int ms, int depth, int count, const std::str
     }
     if (scored && !v.pv.empty() && (!bound || !m.count(k))) {
       m[k] = v; r.depth = d;
-      if (settle && !told && !bound && k == 1 && v.mate > 0 && (!settle->mate || v.mate <= settle->mate)) { told = true; if (!put("stop\n")) break; }
+      if (settle && !settle->all && !told && !bound && k == 1 && v.mate > 0 && (!settle->mate || v.mate <= settle->mate)) { told = true; if (!put("stop\n")) break; }
       else if (settle && !told && k == count && d > lastDepth) { lastDepth = d; if (settled(d)) { told = true; if (!put("stop\n")) break; } }
     }
   }

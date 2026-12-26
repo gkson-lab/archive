@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq g++-mingw-w64-x86-64-posix && make -j4 windows && pip install -q --break-system-packages pillow && python3 Tests/make_screen.py
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq g++-mingw-w64-x86-64-posix && make -j4 windows && make build/game_speed.exe && pip install -q --break-system-packages pillow && python3 Tests/make_screen.py
       - uses: actions/upload-artifact@v4
         with:
           name: exe
@@ -43,6 +43,13 @@ jobs:
         run: |
           .\ocr_check.exe | Tee-Object read.txt
           if ($LASTEXITCODE -or -not (Select-String -Quiet "checkmate in 2" read.txt)) { throw "didn't read it" }
+      - name: how fast is a bot game
+        run: |
+          foreach ($t in @('best', 0, 60), @('best', 1500, 20), @('best', 600, 20), @('brilliant', 0, 20), @('blunder', 0, 20)) {
+            $o = Get-Content Tests\games.txt | Select-Object -First $t[2] | .\game_speed.exe stockfish.exe 1000 $t[0] $t[1]; $s = $o | ForEach-Object { [double]($_ -split '\|')[2] } | Sort-Object
+            Write-Output "speed $($t[0]) $($t[1]) said: $($s.Count) moves, typical $($s[[int]($s.Count / 2)]), slowest $($s[-1]), mean $(($s | Measure-Object -Average).Average)"
+            $o | ForEach-Object { "pick $($t[0]) $($t[1])|$_" }
+            if ($s.Count -ne $t[2]) { throw 'moves are missing' } }
       - run: .\Windows\test\sitting.ps1
       - run: .\Windows\test\run.ps1
       - name: the zip works as a person would use it

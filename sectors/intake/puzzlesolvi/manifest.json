@@ -8,21 +8,21 @@
  "kind": "source",
  "first": "2026-12-24",
  "last": "2026-12-26",
- "commits": 22,
+ "commits": 24,
  "pulls": {
   "open": 0,
   "total": 0
  },
- "signature": "dbe812e717ebde5d3d25d492d66862b3fe56b750",
+ "signature": "9018ec26ede9017c6c5aad9202e209c50a98ab0f",
  "versions": [
   {
    "id": "main",
    "branch": "main",
-   "head": "ced7d29",
-   "sha": "ced7d29ebe1de5f9166bc70ca2e61466159f57de",
+   "head": "ca75cdd",
+   "sha": "ca75cddbe982aec4db070b560e9c15242d9b0437",
    "date": "2026-12-26",
-   "message": "puzzles: stop as soon as the answer is clear, one search for a mate, look more often while the board changes",
-   "commits": 22,
+   "message": "bot games: two moves that are as good may swap places without holding up the answer",
+   "commits": 24,
    "files": [
     [
      ".gitattributes",
@@ -42,11 +42,11 @@
     ],
     [
      "Makefile",
-     1438
+     1723
     ],
     [
      "README.md",
-     4794
+     4826
     ],
     [
      "project.yml",
@@ -58,7 +58,7 @@
     ],
     [
      ".github/workflows/windows.yml",
-     3439
+     4156
     ],
     [
      "App/FrameServer.swift",
@@ -102,15 +102,15 @@
     ],
     [
      "Core/engine.cpp",
-     29898
+     30166
     ],
     [
      "Core/external.cpp",
-     7733
+     8222
     ],
     [
      "Core/external.h",
-     790
+     958
     ],
     [
      "Core/seed.cpp",
@@ -393,6 +393,10 @@
      2260
     ],
     [
+     "Tests/games.txt",
+     3935
+    ],
+    [
      "Tests/make_screen.py",
      2910
     ],
@@ -507,6 +511,10 @@
     [
      "Tests/pieces/wR.svg",
      531
+    ],
+    [
+     "Tests/tools/game_speed.cpp",
+     1773
     ],
     [
      "Tests/tools/puzzle_speed.cpp",

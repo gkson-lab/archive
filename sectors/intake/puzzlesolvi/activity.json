@@ -1,13 +1,27 @@
 {
  "commits": [
   {
+   "sha": "ca75cddbe982aec4db070b560e9c15242d9b0437",
+   "date": "2026-12-26T20:32:30Z",
+   "author": "Claude",
+   "message": "bot games: two moves that are as good may swap places without holding up the answer",
+   "tips": [
+    "main"
+   ]
+  },
+  {
+   "sha": "39db7bd48526a12cda67e820a6f467fb2435f480",
+   "date": "2026-12-26T20:23:49Z",
+   "author": "Claude",
+   "message": "bot games: stop as soon as the move is clear, less time on the bot's turn, elo search only as deep as it counts",
+   "tips": []
+  },
+  {
    "sha": "ced7d29ebe1de5f9166bc70ca2e61466159f57de",
    "date": "2026-12-26T16:23:02Z",
    "author": "Claude",
    "message": "puzzles: stop as soon as the answer is clear, one search for a mate, look more often while the board changes",
-   "tips": [
-    "main"
-   ]
+   "tips": []
   },
   {
    "sha": "f0c2c4dd3c400f89f4b9ee27365afc40b2090be2",

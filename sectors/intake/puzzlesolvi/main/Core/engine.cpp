@@ -178,7 +178,9 @@ std::mt19937 dice{std::random_device{}()};
 // are picked on a one-move look with plenty of noise. Tests/tune_elo.cpp measured how much noise makes which rating
 Move human(const std::string &f, int rating, int ms) {
   if (rating >= 1320 && external::running()) {
-    external::Result r; if (external::search(f, std::max(50, ms), 0, 1, "", std::min(3190, rating), r) && !r.best.empty()) { Pos q(f); if (Move m = UCI::to_move(q.p, r.best)) return m; }
+    // it picks its move at one depth, set by the rating. searching on after that changes nothing (stockfish's search.h, Skill)
+    int shown = std::min(3190, rating); double e = (shown - 1320) / 1870., level = std::max(0., std::min(19., ((37.2473 * e - 40.8525) * e + 22.2943) * e - .311438));
+    external::Result r; if (external::search(f, std::max(50, ms), 1 + int(level), 1, "", shown, r) && !r.best.empty()) { Pos q(f); if (Move m = UCI::to_move(q.p, r.best)) return m; }
   }
   double slip = rating >= SLIP_TOP ? 0 : slips(rating);
   if (std::uniform_real_distribution<>(0, 1)(dice) < slip) {
@@ -428,14 +430,12 @@ char *ps_analyze(int ms) {
   Analysis a; std::string pv; int pick = 0; bool exact = true;
   if (legal) {
     // anything but the best move means every legal move needs a grade
-    bool all = !puzzle && !want.empty() && want != "best";
-    int count = puzzle ? (goal.sacrifice || goal.piece ? 3 : 2) : all ? 250 : bullet ? 2 : 6, reached = 0;
-    bool mine = (field(fen, 1) == "w") == whiteBottom;
-    if (!mine) ms = std::min(ms, puzzle || bullet ? 40 : 400);          // the bot may answer any moment
-    external::Settle settle; settle.soft = ms; settle.mate = mine ? goal.mate : 0;
-    // one search for a puzzle: it ends when the answer is clear, and only goes on past its time when a promised mate isn't found yet
-    auto rm = puzzle ? think(fen, legal == 1 ? 50 : settle.mate ? ms * 3 : ms, 0, std::min(count, legal), reached, MOVE_NONE, legal == 1 ? nullptr : &settle)
-                     : think(fen, legal == 1 ? 50 : all ? ms * 3 / 2 : ms, 0, count, reached);
+    bool mine = (field(fen, 1) == "w") == whiteBottom, all = mine && !puzzle && !want.empty() && want != "best";
+    int count = std::min(legal, puzzle ? (goal.sacrifice || goal.piece ? 3 : 2) : all ? 250 : bullet ? 2 : 3), reached = 0;
+    if (!mine) ms = std::min(ms, puzzle || bullet ? 40 : 100);          // the bot may answer any moment
+    external::Settle settle; settle.soft = all ? ms * 3 / 2 : ms; settle.mate = mine ? goal.mate : 0; settle.game = !puzzle; settle.all = all;
+    // a search ends when the answer is clear. only a puzzle that promises a mate may go on past its time, until it's found
+    auto rm = think(fen, legal == 1 ? 50 : settle.mate ? ms * 3 : settle.soft, 0, count, reached, MOVE_NONE, legal == 1 ? nullptr : &settle);
     if (puzzle && settle.mate && legal > 1 && !external::running()) {     // the built-in engine has no such search
       int m = toLine(rm[0]).mate;
       if (m < 1 || m > goal.mate) { auto again = think(fen, ms * 3, 0, 1, reached); int k = toLine(again[0]).mate; if (k > 0 && (m < 1 || k < m)) rm = again; }
@@ -443,7 +443,7 @@ char *ps_analyze(int ms) {
     a.depth = reached;
     std::vector<Move> moves;
     for (auto &r : rm) { Line l = toLine(r); if (l.uci.empty()) continue; l.san = san(fen, r.pv[0]); a.lines.push_back(l); moves.push_back(r.pv[0]); }
-    int budget = 8;
+    int budget = !mine ? 0 : all ? 8 : 2;
     for (size_t i = 0; i < a.lines.size(); i++) {
       std::string g = grade(fen, moves[i], a.lines[i].win, a, legal, last.capSq);
       if (!want.empty() && !bullet && !puzzle && g != "forced" && g != "brilliant" && g != "great" && a.lines[0].win - a.lines[i].win <= 5 && budget-- > 0 && tricky(fen, moves[i])) g = "tricky";
@@ -455,7 +455,7 @@ char *ps_analyze(int ms) {
       std::string key = fen + " " + std::to_string(elo); if (!weak.count(key)) weak[key] = UCI::move(human(fen, elo, ms / 2), false);
       pick = -1; for (size_t i = 0; i < a.lines.size(); i++) if (a.lines[i].uci == weak[key]) pick = int(i);
       if (pick < 0) {
-        Pos q(fen); std::string u = weak[key]; Move m = UCI::to_move(q.p, u); auto one = think(fen, std::max(40, ms / 3), 0, 1, reached, m); Line l = toLine(one[0]); l.win = std::min(l.win, a.lines[0].win); l.san = san(fen, m); l.grade = grade(fen, m, l.win, a, legal, last.capSq);
+        Pos q(fen); std::string u = weak[key]; Move m = UCI::to_move(q.p, u); auto one = think(fen, std::max(40, ms / 8), 0, 1, reached, m); Line l = toLine(one[0]); l.win = std::min(l.win, a.lines[0].win); l.san = san(fen, m); l.grade = grade(fen, m, l.win, a, legal, last.capSq);
         a.lines.push_back(l); moves.push_back(m); rm.push_back(one[0]); pick = int(a.lines.size()) - 1;
       }
     }

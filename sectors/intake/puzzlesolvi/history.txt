@@ -1,4 +1,6 @@
-ced7d29  2026-12-26  Claude  puzzles: stop as soon as the answer is clear, one search for a mate, look more often while the board changes (HEAD -> main, tag: pc-16, tag: build-12, origin/main, origin/HEAD)
+ca75cdd  2026-12-26  Claude  bot games: two moves that are as good may swap places without holding up the answer (HEAD -> main, origin/main, origin/HEAD)
+39db7bd  2026-12-26  Claude  bot games: stop as soon as the move is clear, less time on the bot's turn, elo search only as deep as it counts (tag: pc-17, tag: build-13)
+ced7d29  2026-12-26  Claude  puzzles: stop as soon as the answer is clear, one search for a mate, look more often while the board changes (tag: pc-16, tag: build-12)
 f0c2c4d  2026-12-26  Claude  windows: never read a puzzle's words from half a grab, try again when nothing came back (tag: pc-15)
 510abd1  2026-12-26  Claude  windows: look at the whole display again when the board moves or grows (tag: pc-14, tag: build-11)
 e033572  2026-12-26  Claude  read pieces by their whole shape, never guess one. windows: display 1 only, never read its own arrow (tag: build-10)
