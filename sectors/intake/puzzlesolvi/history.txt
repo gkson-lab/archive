@@ -1,0 +1,21 @@
+f0c2c4d  2026-12-26  Claude  windows: never read a puzzle's words from half a grab, try again when nothing came back (HEAD -> main, tag: pc-15, origin/main, origin/HEAD)
+510abd1  2026-12-26  Claude  windows: look at the whole display again when the board moves or grows (tag: pc-14, tag: build-11)
+e033572  2026-12-26  Claude  read pieces by their whole shape, never guess one. windows: display 1 only, never read its own arrow (tag: build-10)
+e891487  2026-12-25  Claude  windows test: slides in their own script (tag: pc-12)
+3b75abe  2026-12-25  Claude  fix losing the board after the first position. windows: load stockfish in the background, test a whole sitting (tag: build-9)
+d8e0b46  2026-12-25  Claude  windows test: put pictures of the bar in the log (tag: pc-10)
+7654e2a  2026-12-25  Claude  ci: unpack stockfish with powershell (tag: pc-9)
+46868c3  2026-12-25  Claude  stockfish 19, bullet mode, plays-like slider. follow the game through held pieces, popups and rings (tag: build-8)
+92d7e58  2026-12-25  Claude  read chess.com's piece themes from the start, so puzzles work without a new game first. windows: one zip (tag: pc-7, tag: build-7)
+e24e012  2026-12-25  Claude  ci: only attach test pictures when a windows build fails [skip ci]
+a34e74d  2026-12-25  Claude  windows: start.bat (tag: pc-6, tag: build-6)
+379b43b  2026-12-25  Claude  windows: keep the compiler from dropping the text reader's calls (tag: pc-5)
+47a4aeb  2026-12-25  Claude  windows: fix a crash in the text reader (tag: pc-4)
+43ebc38  2026-12-25  Claude  windows: test the text reader on its own
+7edce40  2026-12-25  Claude  windows: overlay bar with speed, move types and a puzzle mode that reads the coach (tag: build-5)
+ca71d8b  2026-12-25  Claude  windows: wipe each screen grab once it's been read (tag: pc-1, tag: build-4)
+021391c  2026-12-25  Claude  windows app: scans the screen and draws the best move on the board
+e5e3688  2026-12-25  Claude  fit the open island, only suggest moves worth playing (tag: build-3)
+0632a16  2026-12-25  Claude  ci: attach simulator screenshots to the release (tag: build-2)
+fbabb02  2026-12-25  Claude  puzzlesolvi: reads the chess board on screen and shows graded moves in a live activity (tag: build-1)
+0fbbb94  2026-12-24  gkson  Initial commit

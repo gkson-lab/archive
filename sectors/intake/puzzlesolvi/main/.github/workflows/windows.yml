@@ -1,0 +1,62 @@
+name: windows
+on:
+  push: { branches: [main], paths: ["Windows/**", "Core/**", "Makefile", ".github/workflows/windows.yml"] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: windows, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq g++-mingw-w64-x86-64-posix && make -j4 windows && pip install -q --break-system-packages pillow && python3 Tests/make_screen.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exe
+          path: |
+            build/*.exe
+            build/*.png
+            build/sit/*
+  try:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 10
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: exe }
+      - name: get stockfish 19
+        run: |
+          gh release download sf_19 -R official-stockfish/Stockfish -p stockfish-windows-x86-64-universal.zip
+          Expand-Archive stockfish-windows-x86-64-universal.zip sf
+          Copy-Item (Get-ChildItem sf -Recurse -Filter *.exe)[0].FullName stockfish.exe
+          Copy-Item (Get-ChildItem sf -Recurse -Filter Copying*)[0].FullName "stockfish licence.txt"
+          Get-Item stockfish.exe | Select-Object Name, Length
+      - name: ask microsoft defender
+        run: |
+          $d = "$env:ProgramFiles\Windows Defender\MpCmdRun.exe"; if (-not (Test-Path $d)) { 'defender: not on this machine'; exit 0 }
+          & $d -SignatureUpdate | Select-Object -Last 1
+          foreach ($f in 'puzzlesolvi.exe', 'stockfish.exe', 'Windows\start.bat') { $o = & $d -Scan -ScanType 3 -DisableRemediation -File "$PWD\$f"; "defender $f said: exit $LASTEXITCODE, $($o | Select-Object -Last 1)" }
+          exit 0
+      - name: read a coach bubble
+        run: |
+          .\ocr_check.exe | Tee-Object read.txt
+          if ($LASTEXITCODE -or -not (Select-String -Quiet "checkmate in 2" read.txt)) { throw "didn't read it" }
+      - run: .\Windows\test\sitting.ps1
+      - run: .\Windows\test\run.ps1
+      - name: the zip works as a person would use it
+        run: |
+          New-Item -ItemType Directory puzzlesolvi | Out-Null; Copy-Item puzzlesolvi.exe, stockfish.exe, "stockfish licence.txt", Windows\start.bat, "Windows\read me.txt" puzzlesolvi
+          Compress-Archive puzzlesolvi puzzlesolvi-windows.zip; Expand-Archive puzzlesolvi-windows.zip tried
+          cmd /c tried\puzzlesolvi\start.bat; $a = $LASTEXITCODE; cmd /c tried\puzzlesolvi\start.bat; $b = $LASTEXITCODE
+          $n = @(Get-Process puzzlesolvi -ErrorAction SilentlyContinue).Count; Stop-Process -Name puzzlesolvi -ErrorAction SilentlyContinue
+          Write-Output "said: $n running, start.bat gave $a then $b"; if ($n -ne 1 -or $a -or $b) { throw "start.bat is wrong" }
+          exit 0
+      - name: release
+        if: always()
+        shell: bash
+        run: |
+          files=(puzzlesolvi-windows.zip); extra=()
+          if [ "${{ job.status }}" != success ]; then files=(puzzlesolvi.exe $(ls out/* 2>/dev/null)); extra=(--prerelease); fi
+          gh release create "pc-${{ github.run_number }}" "${files[@]}" "${extra[@]}" --title "puzzlesolvi for windows ${{ github.run_number }}" --notes "download puzzlesolvi-windows.zip, extract it, and double-click start.bat. windows 10 or newer."

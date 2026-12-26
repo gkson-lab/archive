@@ -131,6 +131,14 @@
    "title": "gk ground zero",
    "summary": "",
    "auto": true
+  },
+  {
+   "repo": "https://github.com/gkson-lab/puzzlesolvi",
+   "sector": "intake",
+   "name": "puzzlesolvi",
+   "title": "puzzlesolvi",
+   "summary": "",
+   "auto": true
   }
  ]
 }

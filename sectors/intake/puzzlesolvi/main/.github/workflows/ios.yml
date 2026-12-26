@@ -1,0 +1,44 @@
+name: ios
+on:
+  push: { branches: [main], paths-ignore: ["**.md", "Tests/*.py", "Windows/**", "Makefile", ".github/workflows/windows.yml"] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: ios, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install --quiet xcodegen && mkdir -p build && xcodegen
+      - name: build for the phone
+        run: |
+          set -o pipefail
+          xcodebuild -project puzzlesolvi.xcodeproj -scheme puzzlesolvi -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build/device CODE_SIGNING_ALLOWED=NO build -quiet 2>&1 | tee device.log | grep -E "error|BUILD" || true
+          APP=build/device/Build/Products/Release-iphoneos/puzzlesolvi.app
+          test -d "$APP/PlugIns/Broadcast.appex" && test -d "$APP/PlugIns/MovesWidget.appex" && test -f "$APP/puzzlesolvi"
+          mkdir -p build/Payload && cp -R "$APP" build/Payload/ && (cd build && zip -qry ../puzzlesolvi.ipa Payload)
+      - uses: actions/upload-artifact@v4
+        with: { name: ipa, path: puzzlesolvi.ipa }
+      - name: release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create "build-${{ github.run_number }}" puzzlesolvi.ipa --title "build ${{ github.run_number }}" --notes "unsigned ipa. see the readme for installing it."
+      - name: try it in the simulator
+        run: |
+          set -o pipefail
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=[x for k,v in json.load(sys.stdin)['devices'].items() if 'iOS' in k for x in v if 'Pro' in x['name'] and 'iPhone' in x['name'] and 'Max' not in x['name']];print(d[-1]['udid'])")
+          xcrun simctl boot $ID &
+          xcodebuild -project puzzlesolvi.xcodeproj -scheme puzzlesolvi -configuration Release -destination "id=$ID" \
+            -derivedDataPath build/sim build -quiet 2>&1 | tee sim.log | grep -E "error|BUILD" || true
+          wait; xcrun simctl bootstatus $ID
+          xcrun simctl install $ID build/sim/Build/Products/Release-iphonesimulator/puzzlesolvi.app
+          mkdir -p shots; SIMCTL_CHILD_PS_DEMO="$PWD/Tests/demo" xcrun simctl launch $ID studio.gklabs.puzzlesolvi
+          sleep 6; xcrun simctl io $ID screenshot shots/0-app.png
+          xcrun simctl launch $ID com.apple.Preferences
+          for i in 1 2 3 4 5 6 7 8 9 10 11 12; do sleep 1.5; xcrun simctl io $ID screenshot shots/island-$i.png; done
+          xcrun simctl launch $ID studio.gklabs.puzzlesolvi; sleep 2; xcrun simctl io $ID screenshot shots/9-app.png
+      - name: keep the screenshots with the build
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: zip -qr shots.zip shots *.log && gh release upload "build-${{ github.run_number }}" shots.zip
