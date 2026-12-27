@@ -15,6 +15,6 @@ import re; p=b+'/Core/stockfish/tt.cpp'; s=open(p).read(); s,n=re.subn(r'void Tr
 P
 em++ -std=c++17 -O3 -msimd128 -DNDEBUG -DIS_64BIT -DUSE_POPCNT -w -fno-rtti -I$B/Core $B/Core/*.cpp $B/Core/stockfish/*.cpp $B/Core/stockfish/syzygy/*.cpp -o Web/site/core.js \
   -sMODULARIZE -sEXPORT_NAME=Core -sALLOW_MEMORY_GROWTH -sINITIAL_MEMORY=128MB -sSTACK_SIZE=4MB -sENVIRONMENT=web,worker,node -sFILESYSTEM=0 \
-  -sEXPORTED_FUNCTIONS=_ps_init,_ps_frame,_ps_state,_ps_analyze,_ps_set_mode,_ps_puzzle,_ps_flip,_ps_swap_turn,_ps_set_desktop,_ps_lost,_ps_free,_malloc,_free \
+  -sEXPORTED_FUNCTIONS=_ps_init,_ps_frame,_ps_state,_ps_analyze,_ps_set_mode,_ps_puzzle,_ps_flip,_ps_swap_turn,_ps_set_desktop,_ps_set_elo,_ps_lost,_ps_free,_malloc,_free \
   -sEXPORTED_RUNTIME_METHODS=ccall,UTF8ToString,HEAPU8
 ls -la Web/site

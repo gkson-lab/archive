@@ -1,13 +1,34 @@
 {
  "commits": [
   {
+   "sha": "a1d1acf5a33f1b8d2e4ed56fb9fdc90e69fb50f8",
+   "date": "2026-12-27T20:40:06Z",
+   "author": "Claude",
+   "message": "browser: clear the last move's grade when a new position starts",
+   "tips": [
+    "main"
+   ]
+  },
+  {
+   "sha": "8bde272a8e6b6d56cd1c06098c1e0e87435b30b8",
+   "date": "2026-12-27T20:39:45Z",
+   "author": "Claude",
+   "message": "browser: grade every move, play at a chosen rating in bot games",
+   "tips": []
+  },
+  {
+   "sha": "022b42d690f453e89f9c3a3b08274288253c6081",
+   "date": "2026-12-27T20:28:49Z",
+   "author": "Claude",
+   "message": "browser: start again when another app's sound pauses the floating window",
+   "tips": []
+  },
+  {
    "sha": "7a257610f467bd169c21f017db7d7e6612152579",
    "date": "2026-12-27T18:12:21Z",
    "author": "Claude",
    "message": "browser: watch, solve and draw the floating window in the worker, keep going in the background, say what was seen",
-   "tips": [
-    "main"
-   ]
+   "tips": []
   },
   {
    "sha": "3d3beb4abd2d765dd313b973d5bcd6241722d086",

@@ -1,15 +1,15 @@
 const $ = id => document.getElementById(id), W = new Worker('worker.js');
 const cv = document.createElement('canvas'), g = cv.getContext('2d', { willReadFrequently: true }), k = $('card').getContext('2d');
-let stream = null, screen = null, idle = false, can = {}, big = '-', small = 'loading', timer = 0, lastSaid = '', hum = null, drawn = false;
+let stream = null, screen = null, idle = false, can = {}, big = '-', small = 'loading', grade = '', timer = 0, lastSaid = '', hum = null, drawn = false;
 
-function show(a, b) {
-  big = a ?? big; small = b ?? small; $('move').textContent = big; $('sub').textContent = small; if (drawn) paint();
+function show(a, b, c = '') {
+  if (a !== null) grade = c; big = a ?? big; small = b ?? small; $('move').textContent = big; $('sub').textContent = small; $('grade').textContent = grade; $('grade').dataset.g = grade; if (drawn) paint();
   // the same words where the phone shows what's playing
-  if (hum && navigator.mediaSession && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: big, artist: small });
+  if (hum && navigator.mediaSession && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: grade ? `${big}, ${grade}` : big, artist: small });
 }
 function paint() {        // only where the worker can't draw the floating window itself
   k.fillStyle = '#000'; k.fillRect(0, 0, 640, 300); k.textAlign = 'center'; k.fillStyle = '#fff';
-  k.font = '700 130px sans-serif'; k.fillText(big, 320, 165, 600); k.font = '44px sans-serif'; k.fillStyle = '#bbb'; k.fillText(small, 320, 250, 600);
+  k.font = '700 130px sans-serif'; k.fillText(big, 320, 130, 600); k.font = '700 56px sans-serif'; k.fillText(grade, 320, 200, 600); k.font = '44px sans-serif'; k.fillStyle = '#bbb'; k.fillText(small, 320, 265, 600);
 }
 const spoken = m => { const n = { N: 'knight', B: 'bishop', R: 'rook', Q: 'queen', K: 'king', O: 'castle' }[m.san[0]] || 'pawn'; return n === 'castle' ? n : `${n} ${m.uci.slice(0, 2)} to ${m.uci.slice(2, 4)}`; };
 // a phone puts a page to sleep once another app is in front, unless it's playing something. this is too quiet to hear
@@ -18,8 +18,17 @@ function hush() {
   const n = 16000, b = new DataView(new ArrayBuffer(44 + n * 2)), w = (o, s) => [...s].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0)));
   w(0, 'RIFF'); b.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, 8000, true); b.setUint32(28, 16000, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); w(36, 'data'); b.setUint32(40, n * 2, true);
   for (let i = 0; i < n; i++) b.setInt16(44 + i * 2, Math.round(12 * Math.sin(i * Math.PI / 40)), true);
-  hum = new Audio(URL.createObjectURL(new Blob([b.buffer], { type: 'audio/wav' }))); hum.loop = true; return hum.play().catch(() => {});
+  hum = new Audio(URL.createObjectURL(new Blob([b.buffer], { type: 'audio/wav' }))); hum.loop = true; hum.addEventListener('pause', cut); return hum.play().catch(() => {});
 }
+// another app's sound pauses whatever a page is playing. start it again, and count how often
+let cuts = 0, fails = 0;
+function wake() {
+  if (!stream) return;
+  for (const m of [$('pip'), hum, screen]) if (m && m.paused) m.play().catch(() => { fails++; });
+}
+function cut() { if (stream) { cuts++; for (const t of [0, 150, 500, 1500]) setTimeout(wake, t); } }
+$('pip').addEventListener('pause', cut);
+if (navigator.mediaSession) for (const a of ['play', 'pause', 'stop']) try { navigator.mediaSession.setActionHandler(a, wake); } catch { }
 function plug(track) {
   const v = $('pip'); drawn = !track; if (drawn) paint();
   v.srcObject = track ? new MediaStream([track]) : $('card').captureStream(5); v.play().catch(() => {});
@@ -28,9 +37,11 @@ W.onmessage = ({ data: d }) => {
   if (d.error) show('-', d.error);
   if (d.ready) { idle = true; can = d; show('-', 'ready'); if (d.pen) W.postMessage({ pen: true }); else plug(null); }
   if ('window' in d) try { plug(d.window); } catch { plug(null); }
+  if (d.beat) wake();
   if (d.show) show(...d.show);
-  if (d.move && d.move.uci !== lastSaid) { lastSaid = d.move.uci; if ($('say').checked) { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(spoken(d.move))); } }
-  if (d.log) { const l = d.log, c = o => Object.entries(o).map(x => x.join(' ')).join(', ') || 'nothing'; $('log').textContent = `${l.looks} looks, ${l.away} while away, longest gap ${(l.gap / 1000).toFixed(1)} s, ${l.size}, ${l.how}${drawn ? ', drawn here' : ''}. here: ${c(l.seen)}. away: ${c(l.seenAway)}${l.error ? '. ' + l.error : ''}`; }
+  if ('last' in d) $('last').textContent = d.last;
+  if (d.move && d.move.uci !== lastSaid) { lastSaid = d.move.uci; if ($('say').checked) { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(`${spoken(d.move)}, ${d.move.grade}`)); } }
+  if (d.log) { const l = d.log, c = o => Object.entries(o).map(x => x.join(' ')).join(', ') || 'nothing'; $('log').textContent = `${l.looks} looks, ${l.away} while away, longest gap ${(l.gap / 1000).toFixed(1)} s, ${l.size}, ${l.how}${drawn ? ', drawn here' : ''}, paused ${cuts} times, ${fails} failed restarts. here: ${c(l.seen)}. away: ${c(l.seenAway)}${l.error ? '. ' + l.error : ''}`; }
   if (d.saw) { const s = $('saw'); s.width = d.saw.width; s.height = d.saw.height; s.getContext('2d').drawImage(d.saw, 0, 0); d.saw.close(); }
   if (d.blind && stream) look();
   if (d.next) { idle = true; tick(); }
@@ -60,7 +71,7 @@ $('go').onclick = async () => {
   try {
     stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 15 }, audio: false });
     const t = stream.getVideoTracks()[0]; t.onended = () => stop('sharing ended'); t.onmute = () => show(null, 'paused by the phone'); t.onunmute = () => show(null, 'reading'); hush();
-    $('go').textContent = 'stop'; lastSaid = '';
+    $('go').textContent = 'stop'; lastSaid = ''; cuts = fails = 0;
     if (can.eye) try { const c = t.clone(); W.postMessage({ lost: 'worker' }); W.postMessage({ track: c }, [c]); return; } catch { }
     await look();
   } catch (e) { stop(e.name === 'NotAllowedError' ? 'sharing not allowed' : e.message); }
@@ -76,6 +87,13 @@ $('pic').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   try { const b = await createImageBitmap(f); W.postMessage({ lost: 'picture' }); send(b, b.width, b.height, true); b.close(); } catch { show('-', "can't open that picture"); }
 };
+// how strong to play in a bot game. this engine can hold itself back to anything up to 2850. above that it plays its best
+function rate() {
+  const i = $('elo'), n = Math.round(+i.value) || 3200, r = Math.max(100, Math.min(3200, n)); i.value = r; W.postMessage({ elo: r > 2850 ? 0 : r });
+}
+$('elo').onchange = rate;
+const modes = () => { $('rate').hidden = $('mode').value !== 'game'; };
+$('mode').addEventListener('change', modes); modes(); rate();
 $('mode').onchange = e => { W.postMessage({ mode: e.target.value }); W.postMessage({ lost: stream ? 'mode changed' : 'nothing yet' }); if (!stream) W.postMessage({ stop: 'ready' }); };
 $('flip').onclick = () => W.postMessage({ flip: true });
 $('turn').onclick = () => W.postMessage({ turn: true });

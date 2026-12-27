@@ -1,4 +1,7 @@
-7a25761  2026-12-27  Claude  browser: watch, solve and draw the floating window in the worker, keep going in the background, say what was seen (HEAD -> main, origin/main, origin/HEAD)
+a1d1acf  2026-12-27  Claude  browser: clear the last move's grade when a new position starts (HEAD -> main, origin/main, origin/HEAD)
+8bde272  2026-12-27  Claude  browser: grade every move, play at a chosen rating in bot games
+022b42d  2026-12-27  Claude  browser: start again when another app's sound pauses the floating window
+7a25761  2026-12-27  Claude  browser: watch, solve and draw the floating window in the worker, keep going in the background, say what was seen
 3d3beb4  2026-12-27  Claude  a browser version: watches the screen or takes a screenshot, with puzzle rush (tag: build-16)
 00b4887  2026-12-26  Claude  bot games: a third of the time, for moves that are as good (tag: pc-19, tag: build-15)
 ca75cdd  2026-12-26  Claude  bot games: two moves that are as good may swap places without holding up the answer (tag: pc-18, tag: build-14)

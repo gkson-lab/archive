@@ -8,21 +8,21 @@
  "kind": "source",
  "first": "2026-12-24",
  "last": "2026-12-27",
- "commits": 27,
+ "commits": 30,
  "pulls": {
   "open": 0,
   "total": 0
  },
- "signature": "54e159d602b8d9749b1ece1e2fdebd09cbf4e880",
+ "signature": "a69051380baa6e798fdd5664810439b86c4ab2d6",
  "versions": [
   {
    "id": "main",
    "branch": "main",
-   "head": "7a25761",
-   "sha": "7a257610f467bd169c21f017db7d7e6612152579",
+   "head": "a1d1acf",
+   "sha": "a1d1acf5a33f1b8d2e4ed56fb9fdc90e69fb50f8",
    "date": "2026-12-27",
-   "message": "browser: watch, solve and draw the floating window in the worker, keep going in the background, say what was seen",
-   "commits": 27,
+   "message": "browser: clear the last move's grade when a new position starts",
+   "commits": 30,
    "files": [
     [
      ".gitattributes",
@@ -526,7 +526,7 @@
     ],
     [
      "Web/build.sh",
-     1684
+     1696
     ],
     [
      "Web/readme.md",
@@ -534,23 +534,23 @@
     ],
     [
      "Web/site/app.js",
-     6443
+     7837
     ],
     [
      "Web/site/core.js",
-     14216
+     14255
     ],
     [
      "Web/site/core.wasm",
-     762795
+     762826
     ],
     [
      "Web/site/index.html",
-     1463
+     2024
     ],
     [
      "Web/site/worker.js",
-     5768
+     6819
     ],
     [
      "Widget/Widget.swift",

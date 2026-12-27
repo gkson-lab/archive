@@ -6,14 +6,16 @@ const uses = m => C.ccall('ps_set_mode', null, ['string', 'number'], ['best', m 
 const ready = Core().then(c => { C = c; C.ccall('ps_init', null, ['string'], ['']); uses(mode); });
 // the floating window. words only, so it can't be taken for a board. drawn here, where a page in the background still can
 const card = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(640, 300) : null, k = card && card.getContext('2d');
-let pen = null, big = '-', small = 'ready', clock = 0;
+let pen = null, big = '-', small = 'ready', grade = '', clock = 0;
+const tint = { brilliant: '#2fd0b1', great: '#8bb4dc', best: '#96cf5c', excellent: '#96cf5c', good: '#a9c98a', tricky: '#d29bff', inaccuracy: '#f7c631', mistake: '#ffa459', miss: '#ff8d80', blunder: '#ff6b5a' };
 function paint() {
   if (!pen || pen.desiredSize <= 0) return;
-  k.fillStyle = '#000'; k.fillRect(0, 0, 640, 300); k.textAlign = 'center'; k.fillStyle = '#fff'; k.font = '700 130px sans-serif'; k.fillText(big, 320, 165, 600);
-  k.font = '44px sans-serif'; k.fillStyle = '#bbb'; k.fillText(small, 320, 250, 600);
+  k.fillStyle = '#000'; k.fillRect(0, 0, 640, 300); k.textAlign = 'center'; k.fillStyle = '#fff'; k.font = '700 130px sans-serif'; k.fillText(big, 320, 130, 600);
+  if (grade) { k.font = '700 56px sans-serif'; k.fillStyle = tint[grade] || '#fff'; k.fillText(grade, 320, 200, 600); }
+  k.font = '44px sans-serif'; k.fillStyle = '#bbb'; k.fillText(small, 320, 265, 600);
   const f = new VideoFrame(card, { timestamp: Math.round(performance.now() * 1000) }); pen.write(f).catch(() => { f.close(); pen = null; });
 }
-const tell = (a, b) => { if (a !== null) big = a; if (b !== null) small = b; paint(); postMessage({ show: [big, small] }); };
+const tell = (a, b, c = '') => { if (a !== null) { big = a; grade = c; } if (b !== null) small = b; paint(); postMessage({ show: [big, small, grade] }); };
 // what happened, for a bug report. numbers only
 let hidden = false, log = { looks: 0, away: 0, gap: 0, size: '', seen: {}, seenAway: {} }, last = 0, stuck = 0, keep = null;
 const note = st => {
@@ -26,14 +28,21 @@ function solve(st) {
   // a quick answer first, then a harder look. shorter in a rush
   for (const ms of mode === 'rush' ? [120, 400] : mode === 'game' ? [300] : [150, 900]) {
     const a = call('ps_analyze', ['number'], [ms]), m = a.lines && a.lines[a.pick];
+    postMessage({ last: a.played && a.playedGrade ? `they played ${a.played}: ${a.playedGrade}` : '' });
     if (!m) { tell('-', a.over || 'no move'); break; }
-    tell(m.san, nice(m) + (ms >= 300 ? '' : ' ...')); postMessage({ move: { uci: m.uci, san: m.san } });
+    tell(m.san, nice(m) + (ms >= 300 ? '' : ' ...'), m.grade); postMessage({ move: { uci: m.uci, san: m.san, grade: m.grade } });
     if (m.mate > 0 && m.mate < 4) break;
   }
 }
+// what you just played, graded while the other side thinks. a rush has no time for it
+function theirs() {
+  const a = mode === 'rush' ? {} : call('ps_analyze', ['number'], [100]);
+  if (a.over) return tell(a.played || '-', a.over, a.playedGrade);
+  if (a.played && a.playedGrade) { tell(a.played, 'you played. their turn', a.playedGrade); postMessage({ last: `you played ${a.played}: ${a.playedGrade}` }); } else tell('-', 'their turn');
+}
 function look(st) {
   const w = st.status; stuck = w === 'moving' ? stuck + 1 : 0;
-  if (w === 'new' && st.fen) { if (st.mine) { tell('...', 'thinking'); solve(st); } else tell('-', 'their turn'); }
+  if (w === 'new' && st.fen) { if (st.mine) { tell('...', 'thinking'); solve(st); } else theirs(); }
   else if (w === 'noboard' || w === 'unknown') tell('-', words[w]);
   else if (stuck === 12) tell('-', 'is something over the board?');
   else if (w === 'moving' && big === '-' && stuck < 12) tell(null, words[w]);
@@ -60,6 +69,7 @@ async function watch(track) {
 onmessage = async ({ data: d }) => {
   await ready;
   if (d.mode) { mode = d.mode; uses(mode); C._ps_lost(); }
+  if ('elo' in d) C.ccall('ps_set_elo', null, ['number'], [d.elo]);
   if (d.flip) { C._ps_flip(); look({ ...call('ps_state'), status: 'new' }); }
   if (d.turn) { C._ps_swap_turn(); look({ ...call('ps_state'), status: 'new' }); }
   if (d.lost) { C._ps_lost(); log = { looks: 0, away: 0, gap: 0, size: '', seen: {}, seenAway: {}, how: d.lost }; last = stuck = 0; tell('-', 'reading'); }
@@ -69,4 +79,5 @@ onmessage = async ({ data: d }) => {
   if (d.stop) { run++; if (eye) eye.stop(); eye = keep = null; tell('-', d.stop); }
   if (d.rgba) { see(new Uint8Array(d.rgba), d.w, d.h, d.still ? 3 : 1); postMessage({ next: true }); }
 };
+setInterval(() => postMessage({ beat: true }), 500);
 ready.then(() => postMessage({ ready: true, eye: typeof MediaStreamTrackProcessor !== 'undefined', pen: typeof VideoTrackGenerator !== 'undefined' }), e => postMessage({ error: String(e) }));
