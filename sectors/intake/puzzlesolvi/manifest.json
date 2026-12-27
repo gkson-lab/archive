@@ -8,21 +8,21 @@
  "kind": "source",
  "first": "2026-12-24",
  "last": "2026-12-26",
- "commits": 24,
+ "commits": 25,
  "pulls": {
   "open": 0,
   "total": 0
  },
- "signature": "9018ec26ede9017c6c5aad9202e209c50a98ab0f",
+ "signature": "cc9aab7589b1674f71a75ccf5b8dfd0e6cac1fed",
  "versions": [
   {
    "id": "main",
    "branch": "main",
-   "head": "ca75cdd",
-   "sha": "ca75cddbe982aec4db070b560e9c15242d9b0437",
+   "head": "00b4887",
+   "sha": "00b488758a67c290c66282d445fb8ca45316f721",
    "date": "2026-12-26",
-   "message": "bot games: two moves that are as good may swap places without holding up the answer",
-   "commits": 24,
+   "message": "bot games: a third of the time, for moves that are as good",
+   "commits": 25,
    "files": [
     [
      ".gitattributes",
@@ -46,7 +46,7 @@
     ],
     [
      "README.md",
-     4826
+     4951
     ],
     [
      "project.yml",
@@ -102,11 +102,11 @@
     ],
     [
      "Core/engine.cpp",
-     30166
+     30369
     ],
     [
      "Core/external.cpp",
-     8222
+     8169
     ],
     [
      "Core/external.h",

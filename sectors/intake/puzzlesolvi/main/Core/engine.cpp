@@ -432,8 +432,10 @@ char *ps_analyze(int ms) {
     // anything but the best move means every legal move needs a grade
     bool mine = (field(fen, 1) == "w") == whiteBottom, all = mine && !puzzle && !want.empty() && want != "best";
     int count = std::min(legal, puzzle ? (goal.sacrifice || goal.piece ? 3 : 2) : all ? 250 : bullet ? 2 : 3), reached = 0;
+    int whole = ms;
+    if (!puzzle && !all && !bullet) ms = std::max(std::min(ms, 150), ms * 3 / 10);     // longer finds no better moves in a game (Tests/tools/game_speed.cpp). a puzzle can need it
     if (!mine) ms = std::min(ms, puzzle || bullet ? 40 : 100);          // the bot may answer any moment
-    external::Settle settle; settle.soft = all ? ms * 3 / 2 : ms; settle.mate = mine ? goal.mate : 0; settle.game = !puzzle; settle.all = all;
+    external::Settle settle; settle.soft = all ? ms * 3 / 5 : ms; settle.mate = mine ? goal.mate : 0; settle.game = !puzzle; settle.all = all;
     // a search ends when the answer is clear. only a puzzle that promises a mate may go on past its time, until it's found
     auto rm = think(fen, legal == 1 ? 50 : settle.mate ? ms * 3 : settle.soft, 0, count, reached, MOVE_NONE, legal == 1 ? nullptr : &settle);
     if (puzzle && settle.mate && legal > 1 && !external::running()) {     // the built-in engine has no such search
@@ -452,7 +454,7 @@ char *ps_analyze(int ms) {
     if (puzzle) pick = solution(a, moves); else pick = choose(a, exact);
     if (elo && !puzzle && !all && mine && legal > 1) {
       if (weak.size() > 200) weak.clear();
-      std::string key = fen + " " + std::to_string(elo); if (!weak.count(key)) weak[key] = UCI::move(human(fen, elo, ms / 2), false);
+      std::string key = fen + " " + std::to_string(elo); if (!weak.count(key)) weak[key] = UCI::move(human(fen, elo, whole / 2), false);
       pick = -1; for (size_t i = 0; i < a.lines.size(); i++) if (a.lines[i].uci == weak[key]) pick = int(i);
       if (pick < 0) {
         Pos q(fen); std::string u = weak[key]; Move m = UCI::to_move(q.p, u); auto one = think(fen, std::max(40, ms / 8), 0, 1, reached, m); Line l = toLine(one[0]); l.win = std::min(l.win, a.lines[0].win); l.san = san(fen, m); l.grade = grade(fen, m, l.win, a, legal, last.capSq);

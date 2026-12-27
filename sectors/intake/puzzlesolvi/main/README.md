@@ -12,7 +12,8 @@ get `puzzlesolvi-windows.zip` from the newest windows [release](https://github.c
 overlay: an arrow on the game, and a small bar that docks to the board (drag it to put it elsewhere).
 
 - **move type:** best, brilliant, great, tricky, good, mistake, blunder. if there's none in the position it says so and shows the closest.
-- **speed:** fast 0.3 s, normal 1 s, deep 4 s a move. move types other than best take half as long again, since every move gets graded.
+- **speed:** in games fast 0.15 s, normal 0.3 s, deep 1.2 s a move. asking for a brilliant or a blunder takes twice as long, since every move gets graded.
+  puzzles can need more: up to 0.3 s, 1 s and 4 s, and three times that while a promised mate is missing.
 - **puzzle mode:** reads the words around the board ("white to move", "mate in 2", the coach's bubble) with windows' own offline
   text recognition, takes the side and the goal from them, and shows the whole solution.
 - **plays like:** a slider from 100 to 3200. all the way right is full strength. from 1320 up it's stockfish's own limiter, below that the app adds slips,

@@ -109,7 +109,7 @@ bool search(const std::string &fen, int ms, int depth, int count, const std::str
     if (t >= settle->soft) return true;
     if (count < 2 || !m.count(2)) return steady >= 8 && t >= settle->soft * .3;
     double gap = win(a) - win(m[2]);
-    if (settle->game && ((d >= 13 && steady >= 5 && gap >= 15 && t >= settle->soft * .05) || (d >= 16 && steady >= 4 && t >= settle->soft * .15))) return true;
+    if (settle->game) return t >= settle->soft * .5 && steady >= 5 && (d >= 18 || (d >= 14 && gap >= 15));
     return (d >= 14 && steady >= 6 && gap >= 20 && t >= settle->soft * .08) || (d >= 16 && steady >= 8 && gap >= 10 && t >= settle->soft * .25);
   };
   if (put(c)) while (line(l, until)) {

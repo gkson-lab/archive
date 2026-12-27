@@ -1,13 +1,20 @@
 {
  "commits": [
   {
+   "sha": "00b488758a67c290c66282d445fb8ca45316f721",
+   "date": "2026-12-26T20:49:31Z",
+   "author": "Claude",
+   "message": "bot games: a third of the time, for moves that are as good",
+   "tips": [
+    "main"
+   ]
+  },
+  {
    "sha": "ca75cddbe982aec4db070b560e9c15242d9b0437",
    "date": "2026-12-26T20:32:30Z",
    "author": "Claude",
    "message": "bot games: two moves that are as good may swap places without holding up the answer",
-   "tips": [
-    "main"
-   ]
+   "tips": []
   },
   {
    "sha": "39db7bd48526a12cda67e820a6f467fb2435f480",
