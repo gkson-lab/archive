@@ -7,22 +7,22 @@
  "repo": "gkson-lab/puzzlesolvi",
  "kind": "source",
  "first": "2026-12-24",
- "last": "2026-12-26",
- "commits": 25,
+ "last": "2026-12-27",
+ "commits": 27,
  "pulls": {
   "open": 0,
   "total": 0
  },
- "signature": "cc9aab7589b1674f71a75ccf5b8dfd0e6cac1fed",
+ "signature": "54e159d602b8d9749b1ece1e2fdebd09cbf4e880",
  "versions": [
   {
    "id": "main",
    "branch": "main",
-   "head": "00b4887",
-   "sha": "00b488758a67c290c66282d445fb8ca45316f721",
-   "date": "2026-12-26",
-   "message": "bot games: a third of the time, for moves that are as good",
-   "commits": 25,
+   "head": "7a25761",
+   "sha": "7a257610f467bd169c21f017db7d7e6612152579",
+   "date": "2026-12-27",
+   "message": "browser: watch, solve and draw the floating window in the worker, keep going in the background, say what was seen",
+   "commits": 27,
    "files": [
     [
      ".gitattributes",
@@ -54,7 +54,7 @@
     ],
     [
      ".github/workflows/ios.yml",
-     2868
+     2878
     ],
     [
      ".github/workflows/windows.yml",
@@ -523,6 +523,34 @@
     [
      "Tests/tools/tune_elo.cpp",
      1330
+    ],
+    [
+     "Web/build.sh",
+     1684
+    ],
+    [
+     "Web/readme.md",
+     667
+    ],
+    [
+     "Web/site/app.js",
+     6443
+    ],
+    [
+     "Web/site/core.js",
+     14216
+    ],
+    [
+     "Web/site/core.wasm",
+     762795
+    ],
+    [
+     "Web/site/index.html",
+     1463
+    ],
+    [
+     "Web/site/worker.js",
+     5768
     ],
     [
      "Widget/Widget.swift",

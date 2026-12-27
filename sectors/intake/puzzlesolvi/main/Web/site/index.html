@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>chess</title>
+<style>
+body{font:17px system-ui;margin:0 auto;padding:16px;max-width:480px;background:#111;color:#eee}
+button,select,label.b{font:inherit;min-height:44px;padding:8px 14px;background:#2b2b2b;color:#eee;border:1px solid #555;border-radius:6px;box-sizing:border-box;display:inline-block}
+#go{background:#eee;color:#111}p{margin:12px 0}#move{font-size:44px;font-weight:700;margin:16px 0 0}#sub,#log{color:#aaa}#log{font-size:14px;overflow-wrap:anywhere}video{width:100%;background:#000;display:block;margin:12px 0}input[type=file]{display:none}
+</style>
+<p><select id="mode" aria-label="mode"><option value="puzzle">puzzle<option value="rush">puzzle rush<option value="game">bot game</select>
+<label><input type="checkbox" id="say"> say it</label></p>
+<p><button id="go">watch my screen</button> <label class="b">screenshot<input type="file" id="pic" accept="image/*"></label></p>
+<div id="move" aria-live="polite">-</div><div id="sub">loading</div>
+<video id="pip" muted playsinline autoplay></video><canvas id="card" width="640" height="300" hidden></canvas>
+<p><button id="float">float it</button> <button id="flip">flip board</button> <button id="turn">swap turn</button></p>
+<p id="log"></p><canvas id="saw" width="160" height="1"></canvas>
+<script src="app.js"></script>
+</html>

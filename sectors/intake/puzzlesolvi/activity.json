@@ -1,13 +1,27 @@
 {
  "commits": [
   {
+   "sha": "7a257610f467bd169c21f017db7d7e6612152579",
+   "date": "2026-12-27T18:12:21Z",
+   "author": "Claude",
+   "message": "browser: watch, solve and draw the floating window in the worker, keep going in the background, say what was seen",
+   "tips": [
+    "main"
+   ]
+  },
+  {
+   "sha": "3d3beb4abd2d765dd313b973d5bcd6241722d086",
+   "date": "2026-12-27T17:45:16Z",
+   "author": "Claude",
+   "message": "a browser version: watches the screen or takes a screenshot, with puzzle rush",
+   "tips": []
+  },
+  {
    "sha": "00b488758a67c290c66282d445fb8ca45316f721",
    "date": "2026-12-26T20:49:31Z",
    "author": "Claude",
    "message": "bot games: a third of the time, for moves that are as good",
-   "tips": [
-    "main"
-   ]
+   "tips": []
   },
   {
    "sha": "ca75cddbe982aec4db070b560e9c15242d9b0437",

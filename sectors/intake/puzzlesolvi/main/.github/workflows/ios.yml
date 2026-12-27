@@ -1,6 +1,6 @@
 name: ios
 on:
-  push: { branches: [main], paths-ignore: ["**.md", "Tests/*.py", "Windows/**", "Makefile", ".github/workflows/windows.yml"] }
+  push: { branches: [main], paths-ignore: ["**.md", "Tests/*.py", "Windows/**", "Web/**", "Makefile", ".github/workflows/windows.yml"] }
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: ios, cancel-in-progress: true }

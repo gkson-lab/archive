@@ -1,4 +1,6 @@
-00b4887  2026-12-26  Claude  bot games: a third of the time, for moves that are as good (HEAD -> main, tag: pc-19, tag: build-15, origin/main, origin/HEAD)
+7a25761  2026-12-27  Claude  browser: watch, solve and draw the floating window in the worker, keep going in the background, say what was seen (HEAD -> main, origin/main, origin/HEAD)
+3d3beb4  2026-12-27  Claude  a browser version: watches the screen or takes a screenshot, with puzzle rush (tag: build-16)
+00b4887  2026-12-26  Claude  bot games: a third of the time, for moves that are as good (tag: pc-19, tag: build-15)
 ca75cdd  2026-12-26  Claude  bot games: two moves that are as good may swap places without holding up the answer (tag: pc-18, tag: build-14)
 39db7bd  2026-12-26  Claude  bot games: stop as soon as the move is clear, less time on the bot's turn, elo search only as deep as it counts (tag: pc-17, tag: build-13)
 ced7d29  2026-12-26  Claude  puzzles: stop as soon as the answer is clear, one search for a mate, look more often while the board changes (tag: pc-16, tag: build-12)
