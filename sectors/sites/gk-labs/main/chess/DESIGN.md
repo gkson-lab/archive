@@ -1,3 +1,19 @@
+# axiom live design contract
+
+the page changed from a playable game (gk chess) to a live view of the axiom engine. palette, type, board, badges
+(sections 3 and 4) and the grading rules (section 5) are unchanged and still apply. what's different:
+
+- **who it's for:** someone who wants to see what the bot is doing right now, and whether it's getting better.
+- **order:** the live board first, then rating, all-time grades, training, recent games. full-width bands, no cards.
+- **colour:** still spent on grades only. charts use the accent, with a dashed muted line for the second series.
+- **honesty:** nothing is invented. empty, unreachable and out-of-date states each say so in plain words, and
+  provisional ratings keep lichess's `?`.
+- **motion:** only the board's eval bar. off with `prefers-reduced-motion`.
+
+sections 1, 2 and 6 below describe the old game and are kept for its history.
+
+---
+
 # gk chess design contract
 
 local design contract for `chess/`. it follows the antislop template the main site's `DESIGN.md` uses and

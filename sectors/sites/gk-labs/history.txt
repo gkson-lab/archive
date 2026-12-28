@@ -1,4 +1,8 @@
-b7a9502  2026-12-23  gkson  Fix link format and update project description (HEAD -> main, origin/main, origin/HEAD)
+332bb81  2026-12-28  gkson  axiom live data (origin/axiom-data)
+c2ae9b4  2026-12-28  gkson  axiom live: fix wording for bad moves (HEAD -> main, origin/main, origin/claude/quirky-brown-yt1saf, origin/HEAD)
+025b460  2026-12-28  gkson  axiom live: replace gk chess with the engine's live game, grades, rating and training
+0f56c94  2026-12-28  gkson  wip native chess engine: board, eval, search, uci (strength not measured yet)
+b7a9502  2026-12-23  gkson  Fix link format and update project description
 c482662  2026-12-23  gkson  gk chess: full anarchy mode (origin/claude/awesome-dirac-4k4zj7)
 867cd25  2026-12-23  gkson  gk chess: built-in ai in the browser, you vs ai, anything goes for everyone
 ec4eefd  2026-12-23  Claude  gk chess: local ai vs local ai, with an anything-goes mode and illegal grades

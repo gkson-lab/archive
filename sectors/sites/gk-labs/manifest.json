@@ -7,22 +7,22 @@
  "repo": "gkson-lab/gkson-lab",
  "kind": "source",
  "first": "2026-10-16",
- "last": "2026-12-23",
- "commits": 43,
+ "last": "2026-12-28",
+ "commits": 47,
  "pulls": {
   "open": 0,
   "total": 10
  },
- "signature": "f393580ec1d70395826414a0397216e68ed107c7",
+ "signature": "59a0fb988f898963cc6d3c6b5fdc0ed058d321aa",
  "versions": [
   {
    "id": "main",
    "branch": "main",
-   "head": "b7a9502",
-   "sha": "b7a9502dbd13849fcc71c5dbb07ffa6988a9e1f5",
-   "date": "2026-12-23",
-   "message": "Fix link format and update project description",
-   "commits": 37,
+   "head": "c2ae9b4",
+   "sha": "c2ae9b4d09bc7f5c79454b420566027b2eb1794d",
+   "date": "2026-12-28",
+   "message": "axiom live: fix wording for bad moves",
+   "commits": 40,
    "files": [
     [
      ".nojekyll",
@@ -46,7 +46,7 @@
     ],
     [
      "index.html",
-     15173
+     15134
     ],
     [
      ".claude/skills/reanimate/LICENSE",
@@ -338,23 +338,23 @@
     ],
     [
      "chess/DESIGN.md",
-     10463
+     11364
     ],
     [
      "chess/README.md",
-     4446
-    ],
-    [
-     "chess/gk-chess.zip",
-     2408764
+     784
     ],
     [
      "chess/index.html",
-     14670
+     4414
     ],
     [
      "chess/css/chess.css",
      26779
+    ],
+    [
+     "chess/css/live.css",
+     3535
     ],
     [
      "chess/fonts/LICENSE-instrument-serif.txt",
@@ -377,16 +377,12 @@
      99924
     ],
     [
-     "chess/js/app.js",
-     92434
-    ],
-    [
      "chess/js/core.js",
      62763
     ],
     [
-     "chess/js/llm.js",
-     15715
+     "chess/js/live.js",
+     21686
     ],
     [
      "chess/pieces/LICENSE.md",
@@ -439,18 +435,21 @@
     [
      "chess/pieces/wR.svg",
      531
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "axiom-data",
+   "branch": "axiom-data",
+   "head": "332bb81",
+   "sha": "332bb81099ce7fdefaeb6283e3b833bb596e0d61",
+   "date": "2026-12-28",
+   "message": "axiom live data",
+   "commits": 1,
+   "files": [
     [
-     "chess/vendor/web-llm/LICENSE",
-     11726
-    ],
-    [
-     "chess/vendor/web-llm/NOTICE.md",
-     697
-    ],
-    [
-     "chess/vendor/web-llm/web-llm.js",
-     6155353
+     "axiom.json",
+     6892
     ]
    ]
   },
@@ -2061,6 +2060,17 @@
      902
     ]
    ]
+  },
+  {
+   "id": "claude--quirky-brown-yt1saf",
+   "branch": "claude/quirky-brown-yt1saf",
+   "head": "c2ae9b4",
+   "sha": "c2ae9b4d09bc7f5c79454b420566027b2eb1794d",
+   "date": "2026-12-28",
+   "message": "axiom live: fix wording for bad moves",
+   "commits": 40,
+   "files": [],
+   "same_as": "main"
   }
  ]
 }

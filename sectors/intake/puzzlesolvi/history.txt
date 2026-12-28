@@ -1,4 +1,5 @@
-a1d1acf  2026-12-27  Claude  browser: clear the last move's grade when a new position starts (HEAD -> main, origin/main, origin/HEAD)
+988fbf5  2026-12-28  Claude  browser: leave the phone's audio alone so music can keep playing (HEAD -> main, origin/main, origin/HEAD)
+a1d1acf  2026-12-27  Claude  browser: clear the last move's grade when a new position starts
 8bde272  2026-12-27  Claude  browser: grade every move, play at a chosen rating in bot games
 022b42d  2026-12-27  Claude  browser: start again when another app's sound pauses the floating window
 7a25761  2026-12-27  Claude  browser: watch, solve and draw the floating window in the worker, keep going in the background, say what was seen

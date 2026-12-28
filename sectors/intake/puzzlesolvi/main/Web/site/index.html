@@ -8,7 +8,7 @@ button,select,#elo,label.b{font:inherit;min-height:44px;padding:8px 14px;backgro
 #go{background:#eee;color:#111}p{margin:12px 0}#move{font-size:44px;font-weight:700;margin:16px 0 0}#last{min-height:22px}#sub,#log{color:#aaa}#log{font-size:14px;overflow-wrap:anywhere}video{width:100%;background:#000;display:block;margin:12px 0}input[type=file]{display:none}
 </style>
 <p><select id="mode" aria-label="mode"><option value="puzzle">puzzle<option value="rush">puzzle rush<option value="game">bot game</select>
-<label><input type="checkbox" id="say"> say it</label></p>
+<label><input type="checkbox" id="say"> say it</label> <label><input type="checkbox" id="music" checked> let my music play</label></p>
 <p id="rate"><label>play at rating <input id="elo" type="number" inputmode="numeric" min="100" max="3200" value="3200"></label></p>
 <p><button id="go">watch my screen</button> <label class="b">screenshot<input type="file" id="pic" accept="image/*"></label></p>
 <div id="move" aria-live="polite">-</div><div id="grade"></div><div id="sub">loading</div><p id="last"></p>

@@ -1,13 +1,44 @@
 {
  "commits": [
   {
+   "sha": "332bb81099ce7fdefaeb6283e3b833bb596e0d61",
+   "date": "2026-12-28T10:15:35Z",
+   "author": "gkson",
+   "message": "axiom live data",
+   "tips": [
+    "axiom-data"
+   ]
+  },
+  {
+   "sha": "c2ae9b4d09bc7f5c79454b420566027b2eb1794d",
+   "date": "2026-12-28T04:05:08Z",
+   "author": "gkson",
+   "message": "axiom live: fix wording for bad moves",
+   "tips": [
+    "main",
+    "claude/quirky-brown-yt1saf"
+   ]
+  },
+  {
+   "sha": "025b460a58707a03cc4ba1e0a8c65f8fec2e4d5d",
+   "date": "2026-12-28T04:05:01Z",
+   "author": "gkson",
+   "message": "axiom live: replace gk chess with the engine's live game, grades, rating and training",
+   "tips": []
+  },
+  {
+   "sha": "0f56c9448f514315b2450482001e23a8241eea16",
+   "date": "2026-12-28T03:23:58Z",
+   "author": "gkson",
+   "message": "wip native chess engine: board, eval, search, uci (strength not measured yet)",
+   "tips": []
+  },
+  {
    "sha": "b7a9502dbd13849fcc71c5dbb07ffa6988a9e1f5",
    "date": "2026-12-23T21:40:34-06:00",
    "author": "gkson",
    "message": "Fix link format and update project description",
-   "tips": [
-    "main"
-   ]
+   "tips": []
   },
   {
    "sha": "c482662558bbffc71438239af4ffaa49a162b581",

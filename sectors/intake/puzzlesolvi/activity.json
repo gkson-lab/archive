@@ -1,13 +1,20 @@
 {
  "commits": [
   {
+   "sha": "988fbf5a531b164be6008a2a871158ca8a559eeb",
+   "date": "2026-12-28T02:34:19Z",
+   "author": "Claude",
+   "message": "browser: leave the phone's audio alone so music can keep playing",
+   "tips": [
+    "main"
+   ]
+  },
+  {
    "sha": "a1d1acf5a33f1b8d2e4ed56fb9fdc90e69fb50f8",
    "date": "2026-12-27T20:40:06Z",
    "author": "Claude",
    "message": "browser: clear the last move's grade when a new position starts",
-   "tips": [
-    "main"
-   ]
+   "tips": []
   },
   {
    "sha": "8bde272a8e6b6d56cd1c06098c1e0e87435b30b8",

@@ -5,7 +5,7 @@ let stream = null, screen = null, idle = false, can = {}, big = '-', small = 'lo
 function show(a, b, c = '') {
   if (a !== null) grade = c; big = a ?? big; small = b ?? small; $('move').textContent = big; $('sub').textContent = small; $('grade').textContent = grade; $('grade').dataset.g = grade; if (drawn) paint();
   // the same words where the phone shows what's playing
-  if (hum && navigator.mediaSession && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: grade ? `${big}, ${grade}` : big, artist: small });
+  if (hum && !quiet() && navigator.mediaSession && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: grade ? `${big}, ${grade}` : big, artist: small });
 }
 function paint() {        // only where the worker can't draw the floating window itself
   k.fillStyle = '#000'; k.fillRect(0, 0, 640, 300); k.textAlign = 'center'; k.fillStyle = '#fff';
@@ -13,18 +13,22 @@ function paint() {        // only where the worker can't draw the floating windo
 }
 const spoken = m => { const n = { N: 'knight', B: 'bishop', R: 'rook', Q: 'queen', K: 'king', O: 'castle' }[m.san[0]] || 'pawn'; return n === 'castle' ? n : `${n} ${m.uci.slice(0, 2)} to ${m.uci.slice(2, 4)}`; };
 // a phone puts a page to sleep once another app is in front, unless it's playing something. this is too quiet to hear
+// with music on, stay silent instead, or it would cut the music off
+const quiet = () => $('music').checked;
+function mix() { try { navigator.audioSession.type = quiet() ? 'ambient' : 'playback'; } catch { } }
 function hush() {
+  mix(); if (quiet()) return;
   if (hum) return hum.play().catch(() => {});
   const n = 16000, b = new DataView(new ArrayBuffer(44 + n * 2)), w = (o, s) => [...s].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0)));
   w(0, 'RIFF'); b.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, 8000, true); b.setUint32(28, 16000, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); w(36, 'data'); b.setUint32(40, n * 2, true);
   for (let i = 0; i < n; i++) b.setInt16(44 + i * 2, Math.round(12 * Math.sin(i * Math.PI / 40)), true);
-  hum = new Audio(URL.createObjectURL(new Blob([b.buffer], { type: 'audio/wav' }))); hum.loop = true; hum.addEventListener('pause', cut); return hum.play().catch(() => {});
+  hum = new Audio(URL.createObjectURL(new Blob([b.buffer], { type: 'audio/wav' }))); hum.loop = true; hum.addEventListener('pause', () => { if (!quiet()) cut(); }); return hum.play().catch(() => {});
 }
 // another app's sound pauses whatever a page is playing. start it again, and count how often
 let cuts = 0, fails = 0;
 function wake() {
   if (!stream) return;
-  for (const m of [$('pip'), hum, screen]) if (m && m.paused) m.play().catch(() => { fails++; });
+  for (const m of [$('pip'), quiet() ? null : hum, screen]) if (m && m.paused) m.play().catch(() => { fails++; });
 }
 function cut() { if (stream) { cuts++; for (const t of [0, 150, 500, 1500]) setTimeout(wake, t); } }
 $('pip').addEventListener('pause', cut);
@@ -41,7 +45,7 @@ W.onmessage = ({ data: d }) => {
   if (d.show) show(...d.show);
   if ('last' in d) $('last').textContent = d.last;
   if (d.move && d.move.uci !== lastSaid) { lastSaid = d.move.uci; if ($('say').checked) { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(`${spoken(d.move)}, ${d.move.grade}`)); } }
-  if (d.log) { const l = d.log, c = o => Object.entries(o).map(x => x.join(' ')).join(', ') || 'nothing'; $('log').textContent = `${l.looks} looks, ${l.away} while away, longest gap ${(l.gap / 1000).toFixed(1)} s, ${l.size}, ${l.how}${drawn ? ', drawn here' : ''}, paused ${cuts} times, ${fails} failed restarts. here: ${c(l.seen)}. away: ${c(l.seenAway)}${l.error ? '. ' + l.error : ''}`; }
+  if (d.log) { const l = d.log, c = o => Object.entries(o).map(x => x.join(' ')).join(', ') || 'nothing'; $('log').textContent = `${l.looks} looks, ${l.away} while away, longest gap ${(l.gap / 1000).toFixed(1)} s, ${l.size}, ${l.how}${drawn ? ', drawn here' : ''}, music ${quiet() ? 'on' : 'off'}, paused ${cuts} times, ${fails} failed restarts. here: ${c(l.seen)}. away: ${c(l.seenAway)}${l.error ? '. ' + l.error : ''}`; }
   if (d.saw) { const s = $('saw'); s.width = d.saw.width; s.height = d.saw.height; s.getContext('2d').drawImage(d.saw, 0, 0); d.saw.close(); }
   if (d.blind && stream) look();
   if (d.next) { idle = true; tick(); }
@@ -95,6 +99,10 @@ $('elo').onchange = rate;
 const modes = () => { $('rate').hidden = $('mode').value !== 'game'; };
 $('mode').addEventListener('change', modes); modes(); rate();
 $('mode').onchange = e => { W.postMessage({ mode: e.target.value }); W.postMessage({ lost: stream ? 'mode changed' : 'nothing yet' }); if (!stream) W.postMessage({ stop: 'ready' }); };
+$('music').onchange = () => {
+  if (quiet()) { if (hum) hum.pause(); if (navigator.mediaSession) navigator.mediaSession.metadata = null; mix(); } else if (stream) hush(); else mix();
+};
+mix();
 $('flip').onclick = () => W.postMessage({ flip: true });
 $('turn').onclick = () => W.postMessage({ turn: true });
-document.addEventListener('visibilitychange', () => { W.postMessage({ hidden: document.hidden }); if (!document.hidden) { if (screen) screen.play().catch(() => {}); $('pip').play().catch(() => {}); if (stream && hum) hum.play().catch(() => {}); } });
+document.addEventListener('visibilitychange', () => { W.postMessage({ hidden: document.hidden }); if (!document.hidden) { if (screen) screen.play().catch(() => {}); $('pip').play().catch(() => {}); if (stream && hum && !quiet()) hum.play().catch(() => {}); } });

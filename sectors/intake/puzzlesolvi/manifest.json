@@ -7,22 +7,22 @@
  "repo": "gkson-lab/puzzlesolvi",
  "kind": "source",
  "first": "2026-12-24",
- "last": "2026-12-27",
- "commits": 30,
+ "last": "2026-12-28",
+ "commits": 31,
  "pulls": {
   "open": 0,
   "total": 0
  },
- "signature": "a69051380baa6e798fdd5664810439b86c4ab2d6",
+ "signature": "c8effa5105d797855490da2d9d2c8326bc236ad0",
  "versions": [
   {
    "id": "main",
    "branch": "main",
-   "head": "a1d1acf",
-   "sha": "a1d1acf5a33f1b8d2e4ed56fb9fdc90e69fb50f8",
-   "date": "2026-12-27",
-   "message": "browser: clear the last move's grade when a new position starts",
-   "commits": 30,
+   "head": "988fbf5",
+   "sha": "988fbf5a531b164be6008a2a871158ca8a559eeb",
+   "date": "2026-12-28",
+   "message": "browser: leave the phone's audio alone so music can keep playing",
+   "commits": 31,
    "files": [
     [
      ".gitattributes",
@@ -530,11 +530,11 @@
     ],
     [
      "Web/readme.md",
-     667
+     633
     ],
     [
      "Web/site/app.js",
-     7837
+     8371
     ],
     [
      "Web/site/core.js",
@@ -546,7 +546,7 @@
     ],
     [
      "Web/site/index.html",
-     2024
+     2100
     ],
     [
      "Web/site/worker.js",
