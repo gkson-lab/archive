@@ -1,8 +1,8 @@
 {
  "commits": [
   {
-   "sha": "332bb81099ce7fdefaeb6283e3b833bb596e0d61",
-   "date": "2026-12-28T10:15:35Z",
+   "sha": "5f4768bb3a47a899687da16b63db0e0f1615b7d0",
+   "date": "2026-12-28T20:54:40Z",
    "author": "gkson",
    "message": "axiom live data",
    "tips": [
@@ -10,14 +10,35 @@
    ]
   },
   {
-   "sha": "c2ae9b4d09bc7f5c79454b420566027b2eb1794d",
-   "date": "2026-12-28T04:05:08Z",
+   "sha": "50f83fb932b049878d7e566fb9b228c165f0c223",
+   "date": "2026-12-28T19:23:36Z",
    "author": "gkson",
-   "message": "axiom live: fix wording for bad moves",
+   "message": "axiom net 6: in the arena and live on the statistics page",
    "tips": [
     "main",
     "claude/quirky-brown-yt1saf"
    ]
+  },
+  {
+   "sha": "97499e0f86866d273753555a92424f3cac53ad96",
+   "date": "2026-12-28T19:12:14Z",
+   "author": "gkson",
+   "message": "axiom statistics: live neural net, estimated elo from a second engine, exact numbers, training and log",
+   "tips": []
+  },
+  {
+   "sha": "a698e97982ff1c0adb9576c4f8ffd3196ae2b3d0",
+   "date": "2026-12-28T18:59:27Z",
+   "author": "gkson",
+   "message": "axiom arena: play axiom's versions and stockfish against each other in the browser",
+   "tips": []
+  },
+  {
+   "sha": "c2ae9b4d09bc7f5c79454b420566027b2eb1794d",
+   "date": "2026-12-28T04:05:08Z",
+   "author": "gkson",
+   "message": "axiom live: fix wording for bad moves",
+   "tips": []
   },
   {
    "sha": "025b460a58707a03cc4ba1e0a8c65f8fec2e4d5d",

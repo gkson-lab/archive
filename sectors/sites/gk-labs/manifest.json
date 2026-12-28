@@ -8,21 +8,21 @@
  "kind": "source",
  "first": "2026-10-16",
  "last": "2026-12-28",
- "commits": 47,
+ "commits": 50,
  "pulls": {
   "open": 0,
   "total": 10
  },
- "signature": "59a0fb988f898963cc6d3c6b5fdc0ed058d321aa",
+ "signature": "14966c55227367ee8d64ce66a362b0496bd8efbc",
  "versions": [
   {
    "id": "main",
    "branch": "main",
-   "head": "c2ae9b4",
-   "sha": "c2ae9b4d09bc7f5c79454b420566027b2eb1794d",
+   "head": "50f83fb",
+   "sha": "50f83fb932b049878d7e566fb9b228c165f0c223",
    "date": "2026-12-28",
-   "message": "axiom live: fix wording for bad moves",
-   "commits": 40,
+   "message": "axiom net 6: in the arena and live on the statistics page",
+   "commits": 43,
    "files": [
     [
      ".nojekyll",
@@ -342,11 +342,91 @@
     ],
     [
      "chess/README.md",
-     784
+     2082
     ],
     [
      "chess/index.html",
-     4414
+     4509
+    ],
+    [
+     "chess/arena/arena.css",
+     1890
+    ],
+    [
+     "chess/arena/arena.js",
+     12587
+    ],
+    [
+     "chess/arena/index.html",
+     4828
+    ],
+    [
+     "chess/arena/match.js",
+     3839
+    ],
+    [
+     "chess/arena/worker.js",
+     683
+    ],
+    [
+     "chess/arena/engines/classic.js",
+     12446
+    ],
+    [
+     "chess/arena/engines/classic.wasm",
+     139199
+    ],
+    [
+     "chess/arena/engines/net1.js",
+     12444
+    ],
+    [
+     "chess/arena/engines/net1.wasm",
+     345545
+    ],
+    [
+     "chess/arena/engines/net2.js",
+     12444
+    ],
+    [
+     "chess/arena/engines/net2.wasm",
+     546257
+    ],
+    [
+     "chess/arena/engines/net3.js",
+     12444
+    ],
+    [
+     "chess/arena/engines/net3.wasm",
+     546257
+    ],
+    [
+     "chess/arena/engines/net4.js",
+     12444
+    ],
+    [
+     "chess/arena/engines/net4.wasm",
+     546236
+    ],
+    [
+     "chess/arena/engines/net6.js",
+     12445
+    ],
+    [
+     "chess/arena/engines/net6.wasm",
+     1345256
+    ],
+    [
+     "chess/arena/engines/stockfish-license.txt",
+     35821
+    ],
+    [
+     "chess/arena/engines/stockfish.js",
+     21429
+    ],
+    [
+     "chess/arena/engines/stockfish.wasm",
+     7295411
     ],
     [
      "chess/css/chess.css",
@@ -435,21 +515,61 @@
     [
      "chess/pieces/wR.svg",
      531
+    ],
+    [
+     "chess/stats/index.html",
+     6268
+    ],
+    [
+     "chess/stats/net.js",
+     6039
+    ],
+    [
+     "chess/stats/stats.css",
+     6836
+    ],
+    [
+     "chess/stats/stats.js",
+     41126
     ]
    ]
   },
   {
    "id": "axiom-data",
    "branch": "axiom-data",
-   "head": "332bb81",
-   "sha": "332bb81099ce7fdefaeb6283e3b833bb596e0d61",
+   "head": "5f4768b",
+   "sha": "5f4768bb3a47a899687da16b63db0e0f1615b7d0",
    "date": "2026-12-28",
    "message": "axiom live data",
    "commits": 1,
    "files": [
     [
      "axiom.json",
-     6892
+     16574
+    ],
+    [
+     "stats.json",
+     127086
+    ],
+    [
+     "nets/net1.bin",
+     197378
+    ],
+    [
+     "nets/net2.bin",
+     401936
+    ],
+    [
+     "nets/net3.bin",
+     401936
+    ],
+    [
+     "nets/net4.bin",
+     401936
+    ],
+    [
+     "nets/net6.bin",
+     1197584
     ]
    ]
   },
@@ -2064,11 +2184,11 @@
   {
    "id": "claude--quirky-brown-yt1saf",
    "branch": "claude/quirky-brown-yt1saf",
-   "head": "c2ae9b4",
-   "sha": "c2ae9b4d09bc7f5c79454b420566027b2eb1794d",
+   "head": "50f83fb",
+   "sha": "50f83fb932b049878d7e566fb9b228c165f0c223",
    "date": "2026-12-28",
-   "message": "axiom live: fix wording for bad moves",
-   "commits": 40,
+   "message": "axiom net 6: in the arena and live on the statistics page",
+   "commits": 43,
    "files": [],
    "same_as": "main"
   }
