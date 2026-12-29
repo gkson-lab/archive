@@ -8,21 +8,21 @@
  "kind": "source",
  "first": "2026-10-16",
  "last": "2026-12-29",
- "commits": 58,
+ "commits": 59,
  "pulls": {
   "open": 0,
   "total": 10
  },
- "signature": "82d0487e8f6511eb4da6b90a392dd5f025674a55",
+ "signature": "0211ae7b2f9697d5094644ff1d4bfc40d91662a4",
  "versions": [
   {
    "id": "main",
    "branch": "main",
-   "head": "2219c61",
-   "sha": "2219c61b6f12a1e002a3b082385bb489d1590776",
+   "head": "5a6700a",
+   "sha": "5a6700a480e7a0d7f1cdc3f5926c4247fe73a074",
    "date": "2026-12-29",
-   "message": "axiom arena: today's axiom has the second search tuning",
-   "commits": 49,
+   "message": "axiom arena: net 8 is today's axiom, net 6 stays to play against",
+   "commits": 50,
    "files": [
     [
      ".nojekyll",
@@ -362,7 +362,7 @@
     ],
     [
      "chess/arena/match.js",
-     3839
+     3964
     ],
     [
      "chess/arena/worker.js",
@@ -415,6 +415,14 @@
     [
      "chess/arena/engines/net6.wasm",
      1345268
+    ],
+    [
+     "chess/arena/engines/net8.js",
+     12445
+    ],
+    [
+     "chess/arena/engines/net8.wasm",
+     2543472
     ],
     [
      "chess/arena/engines/stockfish-license.txt",
@@ -537,19 +545,19 @@
   {
    "id": "axiom-data",
    "branch": "axiom-data",
-   "head": "96868a0",
-   "sha": "96868a06dc437a716d672ca78099d830ecf8b7fa",
+   "head": "bb5c42f",
+   "sha": "bb5c42fe9cc78e908486e07a0d06f953fdfd4082",
    "date": "2026-12-29",
    "message": "axiom live data",
    "commits": 1,
    "files": [
     [
      "axiom.json",
-     20293
+     27601
     ],
     [
      "stats.json",
-     151439
+     200955
     ],
     [
      "nets/net1.bin",
@@ -570,6 +578,10 @@
     [
      "nets/net6.bin",
      1197584
+    ],
+    [
+     "nets/net8.bin",
+     2395152
     ]
    ]
   },
@@ -3270,11 +3282,11 @@
   {
    "id": "claude--quirky-brown-yt1saf",
    "branch": "claude/quirky-brown-yt1saf",
-   "head": "2219c61",
-   "sha": "2219c61b6f12a1e002a3b082385bb489d1590776",
+   "head": "5a6700a",
+   "sha": "5a6700a480e7a0d7f1cdc3f5926c4247fe73a074",
    "date": "2026-12-29",
-   "message": "axiom arena: today's axiom has the second search tuning",
-   "commits": 49,
+   "message": "axiom arena: net 8 is today's axiom, net 6 stays to play against",
+   "commits": 50,
    "files": [],
    "same_as": "main"
   }

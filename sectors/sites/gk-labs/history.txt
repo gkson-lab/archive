@@ -1,5 +1,6 @@
-2219c61  2026-12-29  gkson  axiom arena: today's axiom has the second search tuning (HEAD -> main, origin/main, origin/claude/quirky-brown-yt1saf, origin/HEAD)
-96868a0  2026-12-29  gkson  axiom live data (origin/axiom-data)
+bb5c42f  2026-12-29  gkson  axiom live data (origin/axiom-data)
+5a6700a  2026-12-29  gkson  axiom arena: net 8 is today's axiom, net 6 stays to play against (HEAD -> main, origin/main, origin/claude/quirky-brown-yt1saf, origin/HEAD)
+2219c61  2026-12-29  gkson  axiom arena: today's axiom has the second search tuning
 26e7e3e  2026-12-29  gkson  facet: the public page for gklabs.studio/facet (origin/claude/clever-albattani-udvinm)
 aeecf2e  2026-12-29  gkson  take mittens off the github site, it lives on gklabs.studio
 8de1274  2026-12-29  gkson  mittens: no portrait, and a packed copy for gklabs.studio (origin/claude/admiring-euler-nl7yqs)

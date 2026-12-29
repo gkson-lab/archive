@@ -1,23 +1,30 @@
 {
  "commits": [
   {
-   "sha": "2219c61b6f12a1e002a3b082385bb489d1590776",
-   "date": "2026-12-29T03:20:47Z",
+   "sha": "bb5c42fe9cc78e908486e07a0d06f953fdfd4082",
+   "date": "2026-12-29T11:21:13Z",
    "author": "gkson",
-   "message": "axiom arena: today's axiom has the second search tuning",
+   "message": "axiom live data",
+   "tips": [
+    "axiom-data"
+   ]
+  },
+  {
+   "sha": "5a6700a480e7a0d7f1cdc3f5926c4247fe73a074",
+   "date": "2026-12-29T07:24:42Z",
+   "author": "gkson",
+   "message": "axiom arena: net 8 is today's axiom, net 6 stays to play against",
    "tips": [
     "main",
     "claude/quirky-brown-yt1saf"
    ]
   },
   {
-   "sha": "96868a06dc437a716d672ca78099d830ecf8b7fa",
-   "date": "2026-12-29T03:19:43Z",
+   "sha": "2219c61b6f12a1e002a3b082385bb489d1590776",
+   "date": "2026-12-29T03:20:47Z",
    "author": "gkson",
-   "message": "axiom live data",
-   "tips": [
-    "axiom-data"
-   ]
+   "message": "axiom arena: today's axiom has the second search tuning",
+   "tips": []
   },
   {
    "sha": "26e7e3efb2743651774d74e1699d3122b21b6f14",

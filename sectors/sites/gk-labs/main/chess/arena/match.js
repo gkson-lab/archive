@@ -3,7 +3,8 @@
   'use strict';
   // elo: the level stockfish is held back to
   const BOTS = [
-    { id: 'net6', name: 'axiom today', note: 'net 6, the one playing on lichess. it also sees what is in danger' },
+    { id: 'net8', name: 'axiom today', note: 'net 8, the one playing on lichess. twice as wide as net 6' },
+    { id: 'net6', name: 'axiom net 6', note: 'the sixth neural net, and the first to see what is in danger. net 7 was not better' },
     { id: 'net4', name: 'axiom net 4', note: 'the fourth neural net. net 5 was never finished' },
     { id: 'net3', name: 'axiom net 3', note: 'the third neural net' },
     { id: 'net2', name: 'axiom net 2', note: 'the second neural net' },

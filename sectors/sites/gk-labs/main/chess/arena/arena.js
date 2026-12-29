@@ -112,7 +112,7 @@
   function start(saved) {
     for (const id of ['bot-a', 'bot-b']) $(id).append(...[['axiom', M.BOTS.filter(b => !b.id.startsWith('sf'))], ['stockfish', M.BOTS.filter(b => b.id.startsWith('sf'))]].map(([t, l]) => { const g = document.createElement('optgroup'); g.label = t; g.append(...l.map(b => new Option(b.name, b.id))); return g; }));
     let p = {}; try { p = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
-    p = { 'bot-a': 'net6', 'bot-b': 'classic', ms: '300', games: '10', ...p, ...(saved && saved.picks) };
+    p = { 'bot-a': 'net8', 'bot-b': 'classic', ms: '300', games: '10', ...p, ...(saved && saved.picks) };
     PICKS.forEach(i => { const s = $(i), old = s.value; s.value = p[i]; if (!s.value) s.value = old; });
     if (saved && saved.score) { past = saved.past; score = { ...saved.score, a: M.bot(saved.score.a), b: M.bot(saved.score.b) }; drawPast(); drawScore(); say('the page was updated, so the match stopped'); }
     notes(); draw();
