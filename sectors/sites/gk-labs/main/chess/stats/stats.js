@@ -43,7 +43,7 @@
   function legend(id, l) { html(id, l.map(function (x) { return '<li style="--c:' + x[1] + '"' + (x[2] ? ' class="spot"' : '') + '>' + esc(x[0]) + '</li>'; }).join('')); }
 
   // ---------- the game on the board ----------
-  function live(m) { var s = m.status && m.status.name || m.status; return s === 'started' || s === 'created'; }
+  function live(m) { var s = m.status && m.status.name || m.status; return !s || s === 'started' || s === 'created'; } // the stream leaves the status out while a game is on
   function name(p) { return p.user ? p.user.name : p.aiLevel ? 'stockfish level ' + p.aiLevel : 'anonymous'; }
   function push(u) {
     var p = G.pos; if (!p.findUci(u)) u = { e1h1: 'e1g1', e1a1: 'e1c1', e8h8: 'e8g8', e8a8: 'e8c8' }[u]; // lichess may write castling as king takes rook

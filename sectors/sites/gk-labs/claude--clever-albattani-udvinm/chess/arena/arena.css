@@ -1,0 +1,21 @@
+/* axiom arena. tokens, board and move list come from the axiom page's chess.css and live.css */
+.setup { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; max-width: 1240px; margin: 0 auto; padding: 24px 32px 0; }
+.pick { flex: 1 1 220px; min-width: 0; }
+.pick.small { flex: 0 1 150px; }
+.pick label { display: block; color: var(--muted); font-size: .875rem; margin-bottom: 4px; }
+.pick select { width: 100%; min-height: 44px; padding: 0 14px; background: var(--raise); border: 1px solid var(--edge); border-radius: 12px; font-size: 1rem; }
+.pick select:disabled { opacity: .6; }
+.pick .sub { font-size: .875rem; }
+.setup > .btn { margin-top: 26px; }
+.score { max-width: 1240px; margin: 0 auto; padding: 16px 32px 0; }
+.score .tally { display: flex; flex-wrap: wrap; gap: 4px 32px; margin: 0; font-size: 1.125rem; }
+.score .tally b { margin-left: 8px; font-size: 1.5rem; font-variation-settings: "MONO" 1; color: var(--accent); }
+.score .sub { font-family: inherit; font-size: 1rem; margin-top: 4px; }
+.past-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.past { list-style: none; margin: 16px 0 0; padding: 0; max-height: 420px; overflow-y: auto; }
+.past li { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.past b { min-width: 5ch; font-weight: 600; font-variation-settings: "MONO" 1; }
+.past span:last-child { color: var(--muted); }
+@media (min-width: 1101px) { :root { --board: min(calc(100vh - 370px), calc(100vw - 540px), 760px); } }
+@media (min-width: 1101px) and (max-height: 780px) { :root { --board: 410px; } }
+@media (max-width: 640px) { #swap { flex: 1 1 100%; border-color: var(--edge); } .setup, .score { padding-left: 16px; padding-right: 16px; } .pick { flex-basis: 100%; } .pick.small { flex: 1 1 40%; } .setup > .btn { margin-top: 0; } #go { flex: 1 1 100%; } }

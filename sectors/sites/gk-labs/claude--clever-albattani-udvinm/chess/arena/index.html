@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Axiom arena</title>
+  <meta name="claude:search" content="A chess engine arena that runs in the browser. Pick two bots from the versions of the Axiom engine and Stockfish at several strengths, set the time per move and the number of games, and watch them play. Dark page with a large board, a move list and a running score. Also: bot vs bot chess, engine match.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="../pieces/wN.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/chess.css">
+  <link rel="stylesheet" href="../css/live.css">
+  <link rel="stylesheet" href="arena.css">
+</head>
+<body>
+  <a class="skip" href="#board">skip to the board</a>
+  <header class="top"><h1 class="mark">axiom arena</h1><p class="status" id="status" role="status">pick two bots and press start</p><nav class="top-actions" aria-label="links"><a class="btn" href="../">live game</a><a class="btn" href="../stats/">statistics</a></nav></header>
+  <main id="main">
+    <form class="setup" id="setup">
+      <div class="pick"><label for="bot-a">bot 1</label><select id="bot-a"></select><p class="sub" id="note-a"></p></div>
+      <button class="btn btn-quiet" type="button" id="swap">swap</button>
+      <div class="pick"><label for="bot-b">bot 2</label><select id="bot-b"></select><p class="sub" id="note-b"></p></div>
+      <div class="pick small"><label for="ms">time per move</label><select id="ms"><option value="100">0.1 seconds</option><option value="300">0.3 seconds</option><option value="1000">1 second</option><option value="3000">3 seconds</option></select></div>
+      <div class="pick small"><label for="games">games</label><select id="games"><option>1</option><option>2</option><option>10</option><option>20</option><option>50</option><option>100</option></select></div>
+      <button class="btn btn-solid" id="go" type="submit">start</button>
+    </form>
+    <div class="score" id="score" aria-live="polite"></div>
+    <div class="stage">
+      <section class="play" aria-label="game">
+        <div class="player player-top"><span class="who" id="name-top"></span><span class="clock" id="info-top"></span></div>
+        <div class="board-row">
+          <div class="evalbar" id="evalbar" role="img" aria-label="evaluation"><div class="evalbar-fill" id="evalbar-fill"></div><span class="evalbar-num" id="evalbar-num"></span></div>
+          <div class="board-wrap"><div class="board" id="board" role="img" aria-label="chess board" tabindex="-1"></div></div>
+        </div>
+        <div class="player player-bottom"><span class="who" id="name-bottom"></span><span class="clock" id="info-bottom"></span></div>
+        <div class="nav" aria-label="move navigation">
+          <button class="btn btn-icon" id="nav-first" type="button" aria-label="first move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M17 6l-7 6 7 6"/></svg></button>
+          <button class="btn btn-icon" id="nav-prev" type="button" aria-label="previous move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-7 6 7 6"/></svg></button>
+          <button class="btn btn-icon" id="nav-next" type="button" aria-label="next move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l7 6-7 6"/></svg></button>
+          <button class="btn btn-icon" id="nav-last" type="button" aria-label="latest move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12M7 6l7 6-7 6"/></svg></button>
+        </div>
+      </section>
+      <aside class="side" aria-label="moves">
+        <h2 class="h" id="game-title">no game yet</h2>
+        <p class="sub" id="game-sub">the bots swap colours after every game, and each opening is played both ways round.</p>
+        <ol class="movelist" id="movelist" aria-label="move list"></ol>
+      </aside>
+    </div>
+    <section class="band" id="past" hidden>
+      <div class="past-head"><h2 class="h">finished games</h2><button class="btn" id="copy" type="button">copy all games</button></div>
+      <ol class="past" id="list"></ol>
+    </section>
+    <section class="band"><p class="sub">everything runs on your own device, so a slower phone means weaker play for both sides. stockfish's ratings are meant for longer games, so read them as a rough guide.</p>
+      <p class="sub">stockfish is made by <a href="https://github.com/official-stockfish/Stockfish">the stockfish team</a> and is not part of axiom. this is the unchanged <a href="https://github.com/nmrugg/stockfish.js/tree/v18.0.0">stockfish.js 18</a>, under the <a href="engines/stockfish-license.txt">gpl v3</a>.</p></section>
+  </main>
+  <script src="../js/core.js"></script>
+  <script src="match.js"></script>
+  <script src="arena.js"></script>
+</body>
+</html>

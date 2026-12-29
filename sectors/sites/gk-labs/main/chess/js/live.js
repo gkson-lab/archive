@@ -42,7 +42,7 @@
     G = { id: meta.id, meta: meta, moves: [], sans: [], fens: [C.START_FEN], grade: {}, ana: {}, wc: null, bc: null, at: 0, over: !live(meta), white: isUs(meta.players.white) };
     view = 0;
   }
-  function live(m) { var s = m.status && m.status.name || m.status; return s === 'started' || s === 'created'; }
+  function live(m) { var s = m.status && m.status.name || m.status; return !s || s === 'started' || s === 'created'; } // the stream leaves the status out while a game is on
   function isUs(p) { return !!(p && p.user && p.user.id === USER); }
   function castle(pos, u) { // lichess may write castling as king takes rook
     if (pos.findUci(u)) return u;

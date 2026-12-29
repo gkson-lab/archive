@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>axiom, statistics</title>
+  <meta name="description" content="axiom in numbers: its neural net running live, an estimated rating for every game from a second engine, exact statistics, training and logs.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="icon" href="../pieces/wN.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/chess.css">
+  <link rel="stylesheet" href="../css/live.css">
+  <link rel="stylesheet" href="stats.css">
+  <script src="../js/core.js" defer></script>
+  <script src="net.js" defer></script>
+  <script src="stats.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#brain">skip to the neural net</a>
+  <header class="top">
+    <h1 class="mark">axiom statistics</h1>
+    <p class="status" id="status" role="status">loading</p>
+    <nav class="top-actions" aria-label="links"><a class="btn" href="../">live game</a><a class="btn" href="../arena/">arena</a></nav>
+  </header>
+  <main id="main">
+    <section class="band first" id="brain" aria-labelledby="h-brain">
+      <div class="band-head"><h2 class="h" id="h-brain">the neural net, live</h2><p class="sub" id="brain-sub">this is axiom's real net, running in your browser on the position on the board.</p></div>
+      <div class="brain">
+        <div class="brain-board">
+          <div class="player"><span class="who" id="b-top"></span></div>
+          <div class="board" id="board" role="img" aria-label="chess board"></div>
+          <div class="player"><span class="who" id="b-bottom"></span></div>
+          <div class="nav" aria-label="move navigation">
+            <button class="btn btn-icon" id="nav-first" type="button" aria-label="first move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M17 6l-7 6 7 6"/></svg></button>
+            <button class="btn btn-icon" id="nav-prev" type="button" aria-label="previous move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-7 6 7 6"/></svg></button>
+            <button class="btn btn-icon" id="nav-next" type="button" aria-label="next move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l7 6-7 6"/></svg></button>
+            <button class="btn btn-icon" id="nav-last" type="button" aria-label="latest move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12M7 6l7 6-7 6"/></svg></button>
+            <span class="sub" id="at"></span>
+          </div>
+          <label class="check"><input type="checkbox" id="worth" checked> show what each piece is worth here, in the net's own points</label>
+        </div>
+        <div class="brain-net">
+          <div class="netpick" id="netpick" role="group" aria-label="which net"></div>
+          <p class="verdict" id="verdict"></p>
+          <div class="grids">
+            <figure><figcaption id="cap-0">neurons looking from white's side</figcaption><canvas id="grid-0" tabindex="0" role="img" aria-label="neurons looking from white's side"></canvas></figure>
+            <figure><figcaption id="cap-1">neurons looking from black's side</figcaption><canvas id="grid-1" tabindex="0" role="img" aria-label="neurons looking from black's side"></canvas></figure>
+          </div>
+          <p class="key"><span class="kw">helps white</span><span class="kb">helps black</span> each square is one neuron. brighter means it pushes the score harder. pick one to see what it looks for.</p>
+          <div class="neuron" id="neuron" hidden></div>
+          <h3>its 8 output sets</h3>
+          <p class="sub">the net keeps separate final weights for full and empty boards. the marked one is in use, picked by how many pieces are left.</p>
+          <ol class="sets" id="sets"></ol>
+        </div>
+      </div>
+      <h3>every net's opinion of this game</h3>
+      <div class="chart" id="opinion"></div><ul class="legend" id="opinion-key"></ul>
+    </section>
+
+    <section class="band" id="elo" aria-labelledby="h-elo">
+      <div class="band-head"><h2 class="h" id="h-elo">estimated elo, by a second engine</h2><p class="sub" id="elo-sub"></p></div>
+      <dl class="nums" id="elo-nums"></dl>
+      <div class="chart" id="elo-chart"></div><ul class="legend" id="elo-key"></ul>
+      <details class="how"><summary>how the estimate works, and how far off it can be</summary><div id="elo-how"></div><div class="chart" id="curve"></div></details>
+    </section>
+
+    <section class="band" id="numbers" aria-labelledby="h-numbers">
+      <div class="band-head"><h2 class="h" id="h-numbers">exact numbers</h2><p class="sub" id="numbers-sub"></p></div>
+      <div class="filters" id="filters"></div>
+      <div class="facts" id="facts"></div>
+      <div class="splits" id="splits"></div>
+    </section>
+
+    <section class="band" id="nets" aria-labelledby="h-nets">
+      <div class="band-head"><h2 class="h" id="h-nets">training, live</h2><p class="sub" id="train-sub"></p></div>
+      <dl class="nums" id="train-nums"></dl>
+      <div class="chart" id="loss"></div>
+      <h3>every net so far</h3>
+      <div class="tablewrap"><table class="games"><thead><tr><th>net</th><th>learned from</th><th>size</th><th>test match against the net before it</th><th>elo gained</th><th>kept</th></tr></thead><tbody id="net-rows"></tbody></table></div>
+    </section>
+
+    <section class="band" id="games" aria-labelledby="h-games">
+      <div class="band-head"><h2 class="h" id="h-games">every game</h2><p class="sub">follows the filters above. pick a column to sort by it, or a game's number to run the net on it.</p></div>
+      <div class="tablewrap tall"><table class="games wide"><thead id="g-head"></thead><tbody id="g-rows"></tbody></table></div>
+      <button class="btn" type="button" id="csv">copy as a spreadsheet</button>
+    </section>
+
+    <section class="band" id="log" aria-labelledby="h-log">
+      <div class="band-head"><h2 class="h" id="h-log">log</h2><p class="sub" id="log-sub"></p></div>
+      <div class="filters" id="log-kinds"></div>
+      <ol class="log" id="log-lines" tabindex="0" aria-label="log lines"></ol>
+    </section>
+  </main>
+  <noscript><p class="sub">this page needs javascript.</p></noscript>
+</body>
+</html>

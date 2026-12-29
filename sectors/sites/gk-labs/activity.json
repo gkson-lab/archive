@@ -1,8 +1,18 @@
 {
  "commits": [
   {
-   "sha": "5f4768bb3a47a899687da16b63db0e0f1615b7d0",
-   "date": "2026-12-28T20:54:40Z",
+   "sha": "2219c61b6f12a1e002a3b082385bb489d1590776",
+   "date": "2026-12-29T03:20:47Z",
+   "author": "gkson",
+   "message": "axiom arena: today's axiom has the second search tuning",
+   "tips": [
+    "main",
+    "claude/quirky-brown-yt1saf"
+   ]
+  },
+  {
+   "sha": "96868a06dc437a716d672ca78099d830ecf8b7fa",
+   "date": "2026-12-29T03:19:43Z",
    "author": "gkson",
    "message": "axiom live data",
    "tips": [
@@ -10,14 +20,64 @@
    ]
   },
   {
+   "sha": "26e7e3efb2743651774d74e1699d3122b21b6f14",
+   "date": "2026-12-29T02:33:52Z",
+   "author": "gkson",
+   "message": "facet: the public page for gklabs.studio/facet",
+   "tips": [
+    "claude/clever-albattani-udvinm"
+   ]
+  },
+  {
+   "sha": "aeecf2e066e8a2ead5a04ab0a14726846759a5bf",
+   "date": "2026-12-29T02:21:18Z",
+   "author": "gkson",
+   "message": "take mittens off the github site, it lives on gklabs.studio",
+   "tips": []
+  },
+  {
+   "sha": "8de12742ac0224700fcd070cc6492b9b7c6426ec",
+   "date": "2026-12-29T02:21:07Z",
+   "author": "gkson",
+   "message": "mittens: no portrait, and a packed copy for gklabs.studio",
+   "tips": [
+    "claude/admiring-euler-nl7yqs"
+   ]
+  },
+  {
+   "sha": "6494ab3397e262b914ff27533a3ac90e7fba2419",
+   "date": "2026-12-29T02:16:48Z",
+   "author": "gkson",
+   "message": "mittens: talk like the original, redraw her as a grey kitten",
+   "tips": []
+  },
+  {
+   "sha": "79c61dc83d1e0e543d42403dfd342ce0dde82332",
+   "date": "2026-12-29T02:13:29Z",
+   "author": "gkson",
+   "message": "mittens: endless chess against a small mean cat, in the browser",
+   "tips": []
+  },
+  {
+   "sha": "ff53ba459b50f0dc382834899475b0ce1f4df605",
+   "date": "2026-12-28T22:31:37Z",
+   "author": "gkson",
+   "message": "axiom arena: today's axiom has the tuned search",
+   "tips": []
+  },
+  {
+   "sha": "343d1fa684f21842abf2a31030e4bb577abe104e",
+   "date": "2026-12-28T22:18:24Z",
+   "author": "gkson",
+   "message": "axiom live and statistics: say a game is live from its first moment",
+   "tips": []
+  },
+  {
    "sha": "50f83fb932b049878d7e566fb9b228c165f0c223",
    "date": "2026-12-28T19:23:36Z",
    "author": "gkson",
    "message": "axiom net 6: in the arena and live on the statistics page",
-   "tips": [
-    "main",
-    "claude/quirky-brown-yt1saf"
-   ]
+   "tips": []
   },
   {
    "sha": "97499e0f86866d273753555a92424f3cac53ad96",

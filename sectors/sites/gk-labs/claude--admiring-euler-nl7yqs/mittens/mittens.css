@@ -1,0 +1,51 @@
+/* mittens. tokens, board, buttons and move list come from the axiom page's chess.css and live.css. contract: README.md */
+:root { --board: min(calc(100vh - 340px), calc(100vw - 540px), 760px); }
+@media (min-width: 1101px) and (max-height: 740px) { :root { --board: 400px; } }
+
+/* her corner, right above the board */
+.perch { display: flex; align-items: flex-end; width: var(--board); min-height: 92px; }
+.talk { flex: 1; min-width: 0; padding-bottom: 4px; }
+.talk .who { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; min-height: 24px; }
+.talk .taken { margin-left: 8px; }
+.says { margin: 0; font-family: "instrument", serif; font-size: 1.5rem; line-height: 1.15; min-height: 2.3em; }
+.says em { color: var(--muted); }
+.play .player, .play .nav { padding-left: 0; width: var(--board); }
+.sq { cursor: default; }
+.sq.mine { cursor: grab; }
+.board.waiting .sq.mine { cursor: default; }
+.promo { width: calc(var(--board) / 8); }
+
+.side { max-height: none; }
+.tally { display: flex; gap: 32px; margin: 12px 0 0; }
+.tally dt { color: var(--muted); font-size: .875rem; }
+.tally dd { margin: 0; font-family: "instrument", serif; font-size: 3.5rem; line-height: 1; }
+.over { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; }
+.side .movelist { margin-top: 16px; padding-top: 8px; border-top: 1px solid var(--line); max-height: 264px; min-height: 60px; align-content: start; }
+.play .nav .btn { flex: none; }
+.play .over { width: var(--board); margin: 0; padding: 4px 0 12px; border: 0; border-bottom: 1px solid var(--line); }
+.over .result-sub { margin-bottom: 8px; }
+.taken { padding-right: 6px; }
+.prefs { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.prefs .field legend { margin-bottom: 6px; }
+.seg span { border-color: var(--edge); }
+.past-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.past { list-style: none; margin: 16px 0 0; padding: 0; max-height: 420px; overflow-y: auto; }
+.past:empty { display: none; }
+.past li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 6px 0; border-top: 1px solid var(--line); }
+.past b { min-width: 5ch; font-weight: 600; }
+.past li span { flex: 1 1 24ch; color: var(--muted); }
+.band .sub + .sub { margin-top: 12px; }
+
+@media (max-width: 1100px) { :root { --board: min(calc(100vw - 64px), calc(100vh - 260px), 680px); } .side { width: var(--board); } }
+@media (max-width: 640px) {
+  :root { --board: min(calc(100vw - 16px), calc(100vh - 230px)); }
+  .stage { padding: 8px 8px 32px; }
+  .top { padding: 8px 16px; }
+  .perch { min-height: 80px; padding: 0 8px; }
+  .says { font-size: 1.25rem; }
+  .play .nav { flex-wrap: nowrap; gap: 2px; }
+  .play .nav .btn-danger { padding: 0 10px; }
+  .play .player, .play .nav, .play .over { padding-left: 8px; padding-right: 8px; }
+  .side { padding-left: 8px; padding-right: 8px; }
+  .seg span { padding: 0 14px; }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>mittens · gk-labs</title>
+  <meta name="description" content="endless chess against a bot with a rating of one. she is lying about the rating.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="mittens">
+  <meta property="og:description" content="endless chess against a bot with a rating of one. she is lying about the rating.">
+  <link rel="icon" href="../chess/pieces/bQ.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../chess/css/chess.css">
+  <link rel="stylesheet" href="../chess/css/live.css">
+  <link rel="stylesheet" href="mittens.css">
+</head>
+<body>
+  <a class="skip" href="#board">skip to the board</a>
+  <header class="top">
+    <h1 class="mark">mittens</h1>
+    <p class="status" id="status" role="status">waking her up</p>
+    <nav class="top-actions" aria-label="links"><a class="btn" href="../">gk-labs</a></nav>
+  </header>
+  <main id="main">
+    <noscript><p class="band">mittens needs javascript to play.</p></noscript>
+    <div class="stage">
+      <section class="play" aria-label="game">
+        <div class="perch">
+          <div class="talk">
+            <p class="who"><span class="name">mittens</span> <span class="elo-small">1</span><span class="taken" id="taken-top"></span></p>
+            <p class="says" id="says" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="board-wrap" id="wrap"><div class="board" id="board" role="group" aria-label="chess board"></div></div>
+        <div class="player"><span class="who">you <span class="elo-small" id="you-side"></span></span><span class="taken" id="taken-bottom"></span></div>
+        <div class="nav" role="group" aria-label="move navigation">
+          <button class="btn btn-icon" id="nav-first" type="button" aria-label="first move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M17 6l-7 6 7 6"/></svg></button>
+          <button class="btn btn-icon" id="nav-prev" type="button" aria-label="previous move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-7 6 7 6"/></svg></button>
+          <button class="btn btn-icon" id="nav-next" type="button" aria-label="next move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l7 6-7 6"/></svg></button>
+          <button class="btn btn-icon" id="nav-last" type="button" aria-label="latest move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12M7 6l7 6-7 6"/></svg></button>
+          <span class="nav-gap"></span>
+          <button class="btn btn-quiet btn-danger" id="resign" type="button">resign</button>
+        </div>
+      </section>
+      <aside class="side" aria-label="the series">
+        <h2 class="h" id="round">game 1 of infinity</h2>
+        <dl class="tally"><div><dt>you</dt><dd id="n-win">0</dd></div><div><dt>draws</dt><dd id="n-draw">0</dd></div><div><dt>mittens</dt><dd id="n-loss">0</dd></div></dl>
+        <p class="sub" id="run"></p>
+        <div class="over" id="over" hidden>
+          <p class="result-title" id="over-title"></p>
+          <p class="result-sub" id="over-sub"></p>
+          <div class="result-actions"><button class="btn btn-solid" id="next" type="button">next game</button><button class="btn" id="look" type="button">let me look</button></div>
+        </div>
+        <div class="over" id="broken" hidden>
+          <p class="result-title">she won't wake up</p>
+          <p class="result-sub" id="broken-sub"></p>
+          <div class="result-actions"><button class="btn btn-solid" id="retry" type="button">try again</button></div>
+        </div>
+        <ol class="movelist" id="movelist" aria-label="move list"></ol>
+        <form class="prefs" id="prefs">
+          <fieldset class="field"><legend>you play</legend><div class="seg"><label><input type="radio" name="side" value="swap"><span>take turns</span></label><label><input type="radio" name="side" value="w"><span>white</span></label><label><input type="radio" name="side" value="b"><span>black</span></label></div></fieldset>
+          <fieldset class="field"><legend>she thinks for</legend><div class="seg"><label><input type="radio" name="ms" value="300"><span>0.3 s</span></label><label><input type="radio" name="ms" value="1000"><span>1 s</span></label><label><input type="radio" name="ms" value="4000"><span>4 s</span></label></div></fieldset>
+          <label class="switch"><input type="checkbox" name="auto"><span class="switch-track"><span class="switch-knob"></span></span><span class="switch-text"><span class="switch-title">never stop</span><span class="switch-sub">the next game starts by itself</span></span></label>
+        </form>
+      </aside>
+    </div>
+    <section class="band" aria-labelledby="past-title">
+      <div class="past-head"><h2 class="h" id="past-title">finished games</h2><div class="result-actions"><button class="btn" id="copy" type="button">copy all as pgn</button><button class="btn btn-quiet btn-danger" id="wipe" type="button">start over from zero</button></div></div>
+      <p class="sub" id="past-note"></p>
+      <ol class="past" id="past"></ol>
+    </section>
+    <section class="band">
+      <h2 class="h">is this the real mittens?</h2>
+      <p class="sub">no. the real one lives on chess.com, which comes and goes with her and has no way for another site to play her. this is a fan-made version. she talks like the original and borrows a few of her best known lines, but she isn't made by or connected to chess.com.</p>
+      <p class="sub">she thinks with stockfish 18, right here on your device. when several moves are about as good, she takes the quiet one that leaves you the least room, which is the slow squeeze the original was known for. the rating of one is a joke. she plays far above any human.</p>
+      <p class="sub">your record and games are saved in this browser only. stockfish is made by <a href="https://github.com/official-stockfish/Stockfish">the stockfish team</a>. this is the unchanged <a href="https://github.com/nmrugg/stockfish.js/tree/v18.0.0">stockfish.js 18</a>, under the <a href="../chess/arena/engines/stockfish-license.txt">gpl v3</a>. pieces by <a href="https://en.wikipedia.org/wiki/User:Cburnett">colin m.l. burnett</a>.</p>
+    </section>
+  </main>
+  <script src="../chess/js/core.js"></script>
+  <script src="brain.js"></script>
+  <script src="mittens.js"></script>
+</body>
+</html>
