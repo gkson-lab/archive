@@ -1,6 +1,15 @@
 {
  "commits": [
   {
+   "sha": "0934feaa58513204241196344a635ddc01b13469",
+   "date": "2027-01-02T00:19:06Z",
+   "author": "gkson",
+   "message": "browser: stay awake on an iphone, find boards next to a score bar, never guess under the floating window",
+   "tips": [
+    "claude/quirky-brown-yt1saf"
+   ]
+  },
+  {
    "sha": "988fbf5a531b164be6008a2a871158ca8a559eeb",
    "date": "2026-12-28T02:34:19Z",
    "author": "Claude",

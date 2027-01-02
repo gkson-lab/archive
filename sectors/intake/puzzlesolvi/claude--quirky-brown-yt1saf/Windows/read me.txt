@@ -1,0 +1,17 @@
+puzzlesolvi for windows
+
+1. right-click the zip and choose "extract all".
+2. open the new folder and double-click start.bat.
+   if windows warns you: more info, then run anyway. it asks because the app isn't code signed. leave defender on, the app doesn't need it off.
+3. open a chess puzzle or a game against a bot. a small dark bar docks to the board and an arrow shows the move.
+
+keep all the files together: stockfish.exe is the engine.
+
+plays like: drag the slider, 100 to 3200. all the way right is full strength.
+bullet: for fast games against bots. answers in a fraction of a second.
+for puzzles, turn on "puzzle mode" on the bar. it reads the words next to the board and shows the whole solution.
+it only looks at display 1, so open chess there. keep the whole board visible. nothing to install, and no screenshots are saved.
+
+it is for bots, puzzles and practice. sites ban people for using an engine against other players.
+
+stockfish 19 is free software (gpl v3). its source: https://github.com/official-stockfish/Stockfish/tree/sf_19

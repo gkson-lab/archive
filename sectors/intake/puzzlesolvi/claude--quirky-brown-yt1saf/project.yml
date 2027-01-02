@@ -1,0 +1,69 @@
+name: puzzlesolvi
+options: { bundleIdPrefix: studio.gklabs, deploymentTarget: { iOS: "17.0" }, createIntermediateGroups: true }
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    USE_HEADERMAP: "NO"
+    CLANG_CXX_LANGUAGE_STANDARD: c++17
+    GENERATE_INFOPLIST_FILE: "NO"
+targets:
+  puzzlesolvi:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+      - path: Core
+        excludes: ["stockfish/AUTHORS", "stockfish/Copying.txt"]
+    dependencies: [{ target: Broadcast }, { target: MovesWidget }]
+    info:
+      path: build/App-Info.plist
+      properties:
+        CFBundleDisplayName: puzzlesolvi
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSSupportsLiveActivities: true
+        NSSupportsLiveActivitiesFrequentUpdates: true
+        UIBackgroundModes: [audio]
+        UILaunchScreen: { UIColorName: canvas }
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: studio.gklabs.puzzlesolvi
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_OBJC_BRIDGING_HEADER: Core/include/puzzlesolvi.h
+        GCC_PREPROCESSOR_DEFINITIONS: ["$(inherited)", NDEBUG, IS_64BIT, USE_PTHREADS]
+        GCC_OPTIMIZATION_LEVEL: "3"
+        GCC_WARN_INHIBIT_ALL_WARNINGS: "YES"
+  Broadcast:
+    type: app-extension
+    platform: iOS
+    sources: [Broadcast, Shared/Wire.swift]
+    info:
+      path: build/Broadcast-Info.plist
+      properties:
+        CFBundleDisplayName: puzzlesolvi
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
+          RPBroadcastProcessMode: RPBroadcastProcessModeSampleBuffer
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: studio.gklabs.puzzlesolvi.broadcast } }
+  MovesWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared]
+    info:
+      path: build/Widget-Info.plist
+      properties:
+        CFBundleDisplayName: puzzlesolvi
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: studio.gklabs.puzzlesolvi.widget } }

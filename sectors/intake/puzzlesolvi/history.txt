@@ -1,3 +1,4 @@
+0934fea  2027-01-02  gkson  browser: stay awake on an iphone, find boards next to a score bar, never guess under the floating window (origin/claude/quirky-brown-yt1saf)
 988fbf5  2026-12-28  Claude  browser: leave the phone's audio alone so music can keep playing (HEAD -> main, origin/main, origin/HEAD)
 a1d1acf  2026-12-27  Claude  browser: clear the last move's grade when a new position starts
 8bde272  2026-12-27  Claude  browser: grade every move, play at a chosen rating in bot games
